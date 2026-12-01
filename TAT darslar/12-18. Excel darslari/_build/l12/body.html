@@ -1,0 +1,388 @@
+<body>
+
+  <!-- MUQOVA -->
+  <div class="splash-overlay" id="splash" onclick="scrollToLesson()">
+    <div class="splash-content">
+      <div class="splash-kicker">12-mavzu • Microsoft Excel • 1-dars</div>
+      <h1 class="splash-title">Excel bilan tanishuv:<br>interfeys va ma’lumot kiritish</h1>
+      <p class="splash-date" id="splash-date-text">Bugun</p>
+    </div>
+  </div>
+
+  <!-- YUQORI MENYU -->
+  <header class="top-nav" id="lesson-start">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../../index.html" class="nav-brand" title="Bosh Mundarijaga qaytish">
+          <div class="nav-logo-box"><img src="./images/excel.svg" alt=""></div>
+          <div class="nav-title-block">
+            <h1>12-Dars: Excel bilan tanishuv</h1>
+            <p>Shahrisabz Tibbiyot Texnikumi • Hamshiralik ishi</p>
+          </div>
+        </a>
+        <div class="nav-actions">
+          <a href="../../index.html" class="nav-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span>Mundarija</span></a>
+          <a href="#sec-practice" class="nav-btn nav-btn-primary"><span>Amaliy ish</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg> 12-Dars • Excel 1-dars</span>
+        <span class="hero-date" id="hero-live-date">Bugun</span>
+      </div>
+      <h1 class="hero-title"><span>Excel</span> bilan tanishuv: interfeys va ma’lumot kiritish</h1>
+      <p class="hero-desc">Excel — <strong>jadval</strong> bilan ishlaydigan dastur: bemorlar ro‘yxati, dori qoldig‘i, harorat varag‘i, navbatchilik jadvali. Bu darsda Excel oynasining qismlarini, <strong>katak manzili</strong>ni, matn, son va sanani to‘g‘ri kiritishni, <strong>avtoto‘ldirish</strong>ni, ustun kengligini moslash, varaq nomini o‘zgartirish va faylni saqlashni o‘rganamiz. Oxirida 4 variantli amaliy ish: har bir talaba tibbiy ro‘yxat jadvalini tuzadi.</p>
+      <div class="hero-quick-links">
+<a href="#sec-intro" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg> 1. Excel nima?</a>
+<a href="#sec-window" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/></svg> 2. Excel oynasi</a>
+<a href="#sec-addr" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg> 3. Katak manzili</a>
+<a href="#sec-input" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> 4. Ma’lumot kiritish</a>
+<a href="#sec-fill" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><line x1="12" y1="4" x2="12" y2="18"/></svg> 5. Avtoto‘ldirish</a>
+<a href="#sec-file" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg> 6. Varaq va saqlash</a>
+<a href="#sec-train" class="hero-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> 7. Trenajyor</a>
+<a href="#sec-practice" class="hero-chip chip-practice"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> 8. Amaliy ish: 4 variant</a>
+<a href="#sec-plan" class="hero-chip teacher-only"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 9. Dars rejasi</a>
+<a href="#sec-check" class="hero-chip teacher-only"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/></svg> 10. Tekshirish</a>
+<a href="#sec-qa" class="hero-chip teacher-only"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 11. Savol-javob</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+
+<!-- ============ 1. EXCEL NIMA ============ -->
+<section id="sec-intro" class="section-block">
+<div class="section-head">
+<span class="section-num">1-Qism</span>
+<h2 class="section-title">Excel nima va u hamshiraga nima uchun kerak?</h2>
+<p class="section-desc"><strong>Microsoft Excel</strong> (Эксель) — elektron jadvallar dasturi. Word’da biz <em>matn</em> yozamiz, Excel’da esa <em>ma’lumotni jadvalga</em> joylaymiz: Excel uni o‘zi saralaydi, hisoblaydi, diagramma chizadi. Fayl kengaytmasi — <span class="key-cap">.xlsx</span>.</p>
+</div>
+<div class="xl-terms">
+  <div class="xl-term"><div class="xl-term-ic">📗</div><h4>Ish kitobi</h4><div class="xl-en">Workbook / Книга</div><p>Excel fayli. Bitta kitob ichida bir nechta varaq bo‘ladi.</p></div>
+  <div class="xl-term"><div class="xl-term-ic">📄</div><h4>Varaq</h4><div class="xl-en">Sheet / Лист</div><p>Kitobning bitta “sahifasi”. Pastda yorliq ko‘rinishida: <b>Varaq1</b> (Лист1).</p></div>
+  <div class="xl-term"><div class="xl-term-ic">⬇</div><h4>Ustun</h4><div class="xl-en">Column / Столбец</div><p>Tik qator. <b>Harf</b> bilan belgilanadi: A, B, C … Z, AA, AB …</p></div>
+  <div class="xl-term"><div class="xl-term-ic">➡</div><h4>Qator</h4><div class="xl-en">Row / Строка</div><p>Yotiq qator. <b>Raqam</b> bilan belgilanadi: 1, 2, 3 …</p></div>
+  <div class="xl-term"><div class="xl-term-ic">▣</div><h4>Katak</h4><div class="xl-en">Cell / Ячейка</div><p>Ustun va qator kesishgan joy. Har bir katakning <b>manzili</b> bor: <b>B3</b>.</p></div>
+  <div class="xl-term"><div class="xl-term-ic">▦</div><h4>Diapazon</h4><div class="xl-en">Range / Диапазон</div><p>Bir nechta katak: <b>A3:E11</b> — A3 dan E11 gacha bo‘lgan to‘rtburchak.</p></div>
+</div>
+<h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Tibbiyotda Excel qayerda ishlatiladi?</h3>
+<div class="table-container"><table class="ext-table">
+<thead><tr><th>Vazifa</th><th>Jadval misoli</th><th>Excel nima yordam beradi</th></tr></thead><tbody>
+<tr><td><strong>Bemorlar ro‘yxati</strong></td><td>F.I.Sh., tug‘ilgan sana, palata</td><td>familiya bo‘yicha saralash, palata bo‘yicha filtr</td></tr>
+<tr><td><strong>Harorat varag‘i</strong></td><td>sana, ertalab, kechqurun</td><td>o‘rtacha harorat, grafik (diagramma)</td></tr>
+<tr><td><strong>Dori qoldig‘i</strong></td><td>nomi, soni, narxi, yaroqlilik muddati</td><td>jami summa, muddati o‘tganlarni ajratish</td></tr>
+<tr><td><strong>Emlash ro‘yxati</strong></td><td>bola, vaksina, sana</td><td>sanasi yaqinlashganlarni topish</td></tr>
+<tr><td><strong>Navbatchilik jadvali</strong></td><td>hamshira, kun, smena</td><td>oy oxirida soatlarni hisoblash</td></tr>
+</tbody></table></div>
+<div class="callout xc"><b>Word yoki Excel?</b> Agar ma’lumot <b>ustun va qatorlarga</b> bo‘linsa va keyin uni <b>hisoblash, saralash</b> kerak bo‘lsa — Excel. Agar asosan <b>matn</b> (ariza, hisobot) bo‘lsa — Word.</div>
+</section>
+
+<!-- ============ 2. EXCEL OYNASI ============ -->
+<section id="sec-window" class="section-block">
+<div class="section-head">
+<span class="section-num">2-Qism</span>
+<h2 class="section-title">Excel oynasi: qismlari va vazifasi</h2>
+<p class="section-desc">Excel ochilganda <b>Bo‘sh kitob</b> (Blank workbook / Пустая книга) ni tanlang. Quyidagi oynaning istalgan qismini <b>bosing</b> — u <b>kattalashib</b> ko‘rinadi, o‘ng tomonda nomi va vazifasi chiqadi. Darsda proyektorga <b>⛶ To‘liq ekran</b> bilan chiqaring va <b>Keyingi ▶</b> bilan qismma-qism tushuntiring.</p>
+</div>
+<div class="xz" id="xz">
+<div class="xz-bar">
+  <button type="button" class="nav-btn" id="xz-prev" title="Oldingi qism (←)">◀ Oldingi</button>
+  <span class="xz-count" id="xz-count">Tanlanmagan</span>
+  <button type="button" class="nav-btn nav-btn-primary" id="xz-next" title="Keyingi qism (→)">Keyingi ▶</button>
+  <span class="xz-sep"></span>
+  <label class="xz-tog"><input type="checkbox" id="xz-zoom" checked> 🔍 Yaqinlashtirish</label>
+  <button type="button" class="nav-btn" id="xz-all" title="Butun oynani ko‘rsatish (0)">⤢ Butun oyna</button>
+  <button type="button" class="nav-btn" id="xz-full" title="To‘liq ekran (F)">⛶ To‘liq ekran</button>
+</div>
+<div class="xw-layout">
+<div class="xz-stage" id="xz-stage"><div class="xs-wrap" id="xw"><img src="./images/excel-oyna.png" alt="Haqiqiy Microsoft Excel oynasi: 1-variant jadvali" width="1180" height="700"><button type="button" class="xs-spot" data-p="title" style="left:0.000%;top:0.000%;width:100.000%;height:5.143%"><i class="xs-pin">1</i></button><button type="button" class="xs-spot" data-p="file" style="left:0.678%;top:5.571%;width:3.559%;height:3.429%"><i class="xs-pin">2</i></button><button type="button" class="xs-spot" data-p="tabs" style="left:4.746%;top:5.429%;width:81.356%;height:3.714%"><i class="xs-pin">2</i></button><button type="button" class="xs-spot" data-p="ribbon" style="left:0.000%;top:9.143%;width:100.000%;height:14.286%"><i class="xs-pin">3</i></button><button type="button" class="xs-spot" data-p="name" style="left:0.339%;top:24.857%;width:9.153%;height:3.857%"><i class="xs-pin">4</i></button><button type="button" class="xs-spot" data-p="fx" style="left:18.644%;top:24.857%;width:2.373%;height:3.857%"><i class="xs-pin">5</i></button><button type="button" class="xs-spot" data-p="formula" style="left:21.356%;top:24.857%;width:78.305%;height:3.857%"><i class="xs-pin">5</i></button><button type="button" class="xs-spot" data-p="cells" style="left:3.729%;top:38.429%;width:94.407%;height:52.286%"></button><button type="button" class="xs-spot" data-p="corner" style="left:0.000%;top:34.429%;width:3.729%;height:4.000%"><i class="xs-pin">6</i></button><button type="button" class="xs-spot" data-p="colhead" style="left:3.729%;top:34.429%;width:94.407%;height:4.000%"><i class="xs-pin">6</i></button><button type="button" class="xs-spot" data-p="rowhead" style="left:0.000%;top:38.429%;width:3.729%;height:52.286%"><i class="xs-pin">7</i></button><button type="button" class="xs-spot" data-p="active" style="left:9.407%;top:52.571%;width:17.627%;height:4.857%"><i class="xs-pin">8</i></button><button type="button" class="xs-spot" data-p="handle" style="left:26.271%;top:56.143%;width:1.186%;height:2.000%"></button><button type="button" class="xs-spot" data-p="sheets" style="left:8.475%;top:92.714%;width:12.712%;height:3.714%"><i class="xs-pin">9</i></button><button type="button" class="xs-spot" data-p="status" style="left:0.000%;top:96.571%;width:72.881%;height:3.429%"><i class="xs-pin">10</i></button><button type="button" class="xs-spot" data-p="zoom" style="left:73.559%;top:96.571%;width:26.441%;height:3.429%"><i class="xs-pin">10</i></button></div></div>
+<div class="xw-info" id="xw-info"><h4>Oynaning qismini bosing</h4><p>Bu — <b>haqiqiy Excel</b> oynasi (rus tilidagi interfeys). Qizil raqamli joyni bosing yoki <b>Keyingi ▶</b> bilan birma-bir ko‘ring — tanlangan qism <b>kattalashib</b> ko‘rsatiladi. Qayta bossangiz — butun oyna.</p><p class="xz-keys">Klaviatura: <span class="key-cap">←</span> <span class="key-cap">→</span> qismlar, <span class="key-cap">0</span> butun oyna, <span class="key-cap">F</span> to‘liq ekran, <span class="key-cap">Esc</span> chiqish.</p></div>
+</div>
+<div class="xw-legend" id="xw-legend"></div>
+</div>
+</section>
+
+<!-- ============ 3. KATAK MANZILI ============ -->
+<section id="sec-addr" class="section-block">
+<div class="section-head">
+<span class="section-num">3-Qism</span>
+<h2 class="section-title">Katak manzili: avval harf, keyin raqam</h2>
+<p class="section-desc">Har bir katakning o‘z “uy manzili” bor: <strong>ustun harfi + qator raqami</strong>. <b>C5</b> — C ustun va 5-qator kesishgan katak. Aksincha (<b>5C</b>) yozilmaydi! Faol katak manzili doim <b>Nom maydoni</b>da ko‘rinadi.</p>
+</div>
+<div class="grid-2">
+<div class="op-card">
+<div class="op-head"><div class="card-icon green">🎯</div><h4>O‘yin: katakni toping</h4></div>
+<p class="xa-task">Toping: <b id="xa-target">C5</b> <span class="xa-score" id="xa-score">0 / 0</span></p>
+<div class="xa-namebox">Nom maydoni: <b id="xa-name">—</b></div>
+<div class="xa-wrap"><table class="xa-grid" id="xa-grid"></table></div>
+<div class="xa-msg" id="xa-msg">Jadvaldagi kerakli katakni bosing.</div>
+</div>
+<div class="op-card">
+<div class="op-head"><div class="card-icon">⌨</div><h4>Kataklar bo‘ylab yurish</h4></div>
+<div class="op-row"><span class="op-label mouse">Sichqoncha</span><span>Katakni <b>bir marta bosing</b> — u faol bo‘ladi (yashil ramka).</span></div>
+<div class="op-row"><span class="op-label keys">Strelkalar</span><span><span class="key-cap">←</span> <span class="key-cap">→</span> <span class="key-cap">↑</span> <span class="key-cap">↓</span> — qo‘shni katakka.</span></div>
+<div class="op-row"><span class="op-label keys">Enter / Tab</span><span><span class="key-cap">Enter</span> — pastga, <span class="key-cap">Tab</span> — o‘ngga. <span class="key-cap">Shift</span>+<span class="key-cap">Enter</span> — tepaga.</span></div>
+<div class="op-row"><span class="op-label keys">Ctrl+Home</span><span>Jadval boshiga — <b>A1</b> katakka.</span></div>
+<div class="op-row"><span class="op-label mouse">Nom maydoni</span><span>Unga <b>E11</b> yozib <span class="key-cap">Enter</span> bosing — darhol shu katakka o‘tadi.</span></div>
+<div class="op-row"><span class="op-label keys">Diapazon</span><span>Sichqonchani bosib torting yoki <span class="key-cap">Shift</span>+strelka. Natija: <b>A3:E11</b> (ikki nuqta — “dan … gacha”).</span></div>
+</div>
+</div>
+<h3 class="sub-title">Haqiqiy Excel’da qanday ko‘rinadi?</h3><div class="xshot-2"><figure class="xshot"><img src="./images/excel-manzil.png" alt="C7 katagi tanlangan: Nom maydonida <b>C7</b>, C ustun sarlavhasi va 7-qator raqami yashil rangda ajralgan. Formula qatorida katak ichidagi qiymat." loading="lazy" width="1180" height="700"><figcaption>C7 katagi tanlangan: Nom maydonida <b>C7</b>, C ustun sarlavhasi va 7-qator raqami yashil rangda ajralgan. Formula qatorida katak ichidagi qiymat.</figcaption></figure><figure class="xshot"><img src="./images/excel-diapazon.png" alt="A3:E11 diapazoni belgilangan. Pastki holat satrida Excel o‘zi hisoblaydi: <b>Количество: 45</b> — 45 ta to‘ldirilgan katak." loading="lazy" width="1180" height="700"><figcaption>A3:E11 diapazoni belgilangan. Pastki holat satrida Excel o‘zi hisoblaydi: <b>Количество: 45</b> — 45 ta to‘ldirilgan katak.</figcaption></figure></div>
+<div class="callout warn xc"><b>Esda tuting:</b> Excel varag‘ida 1 048 576 ta qator va 16 384 ta ustun bor (oxirgi ustun — <b>XFD</b>). Biz faqat chap yuqori burchakdagi kichik qismdan foydalanamiz.</div>
+</section>
+
+<!-- ============ 4. MA'LUMOT KIRITISH ============ -->
+<section id="sec-input" class="section-block">
+<div class="section-head">
+<span class="section-num">4-Qism</span>
+<h2 class="section-title">Ma’lumot kiritish: matn, son va sana</h2>
+<p class="section-desc">Katakni tanlang va yozishni boshlang. Kiritishni <span class="key-cap">Enter</span> bilan tugating. Excel siz yozgan narsaning <strong>turini</strong> o‘zi aniqlaydi: <b>matn</b> chapga, <b>son va sana</b> o‘ngga tekislanadi. Shu belgi bo‘yicha xatoni darhol ko‘rasiz.</p>
+</div>
+<div class="grid-2">
+<div class="op-card">
+<div class="op-head"><div class="card-icon green">✎</div><h4>Simulyator: katakka yozing</h4></div>
+<p class="xi-hint">Quyidagi misollarni sinab ko‘ring: <button type="button" class="xi-ex">Rustamova Feruza</button> <button type="button" class="xi-ex">36,6</button> <button type="button" class="xi-ex">36.6</button> <button type="button" class="xi-ex">05.03.1985</button> <button type="button" class="xi-ex">5/3/1985</button> <button type="button" class="xi-ex">12 kg</button> <button type="button" class="xi-ex">=2+3</button></p>
+<div class="xi-bar"><span class="xw-name">B2</span><span class="xw-fx">fx</span><input type="text" id="xi-input" placeholder="Shu yerga yozing va Enter bosing…" autocomplete="off"></div>
+<table class="xi-cell"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td id="xi-out" class="xi-active"></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td></tr></table>
+<div class="xi-res" id="xi-res">Excel natijani shu yerda tushuntiradi.</div>
+</div>
+<div class="op-card">
+<div class="op-head"><div class="card-icon yellow">⚑</div><h4>Uch tur — uch qoida</h4></div>
+<div class="op-row"><span class="op-label mouse">Matn</span><span>Harflar bor bo‘lsa — matn. <b>Chapga</b> tekislanadi. Hisoblanmaydi. <em>“12 kg”</em> ham matn! Birlikni ustun nomiga yozing: <b>Vazni (kg)</b>.</span></div>
+<div class="op-row"><span class="op-label keys">Son</span><span><b>O‘ngga</b> tekislanadi. Kasr ajratgichi Windows sozlamasiga bog‘liq: o‘zbek/rus sozlamada <b>vergul</b> (36,6), ingliz sozlamada <b>nuqta</b> (36.6). Son chapga tekislansa — u matn bo‘lib qolgan.</span></div>
+<div class="op-row"><span class="op-label mouse">Sana</span><span><b>kun.oy.yil</b>: <b>05.03.1985</b>. O‘ngga tekislanadi. Excel sanani aslida <b>son</b> sifatida saqlaydi (1.01.1900 dan beri kunlar), shuning uchun sanalarni ayirish mumkin.</span></div>
+<div class="op-row"><span class="op-label keys">Formula</span><span><b>=</b> belgisi bilan boshlanadi: <b>=2+3</b> → 5. Formulalar 14-darsda.</span></div>
+</div>
+</div>
+<h3 class="sub-title">Haqiqiy Excel’da: bir xil ko‘ringan, lekin har xil qiymatlar</h3><figure class="xshot"><img src="./images/excel-turlar.png" alt="Rus tilidagi Excel’da kiritilgan qiymatlar. <b>36,6</b> va <b>05.03.1985</b> o‘ngga tekislandi (son va sana). <b>36.6</b>, <b>05,03,1985</b> va <b>12 kg</b> chapda qoldi — bular matn, hisoblanmaydi. A8 da formula: katakda natija <b>5</b>, formula qatorida <b>=2+3</b>." loading="lazy" width="1180" height="700"><figcaption>Rus tilidagi Excel’da kiritilgan qiymatlar. <b>36,6</b> va <b>05.03.1985</b> o‘ngga tekislandi (son va sana). <b>36.6</b>, <b>05,03,1985</b> va <b>12 kg</b> chapda qoldi — bular matn, hisoblanmaydi. A8 da formula: katakda natija <b>5</b>, formula qatorida <b>=2+3</b>.</figcaption></figure>
+<h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Tahrirlash va o‘chirish</h3>
+<div class="table-container"><table class="ext-table">
+<thead><tr><th>Nima qilmoqchisiz</th><th>Qanday</th><th>Izoh</th></tr></thead><tbody>
+<tr><td>Kiritishni tasdiqlash</td><td><span class="key-cap">Enter</span> / <span class="key-cap">Tab</span></td><td>Enter — pastki katakka, Tab — o‘ngdagi katakka o‘tadi</td></tr>
+<tr><td>Kiritishni bekor qilish</td><td><span class="key-cap">Esc</span></td><td>Enter bosilmagan bo‘lsa, katak avvalgi holiga qaytadi</td></tr>
+<tr><td>Katakdagi matnni <b>to‘liq almashtirish</b></td><td>katakni tanlab, darhol yozing</td><td>eski qiymat o‘chadi</td></tr>
+<tr><td>Katakdagi matnni <b>tuzatish</b></td><td><span class="key-cap">F2</span> yoki katakka 2 marta bosish, yoki formula qatorida</td><td>kursor matn ichida paydo bo‘ladi</td></tr>
+<tr><td>Katakni tozalash</td><td><span class="key-cap">Delete</span></td><td>formatlash qoladi, faqat qiymat o‘chadi</td></tr>
+<tr><td>Xatoni qaytarish</td><td><span class="key-cap">Ctrl</span>+<span class="key-cap">Z</span></td><td>oxirgi amalni bekor qiladi</td></tr>
+<tr><td>Katak ichida yangi qator</td><td><span class="key-cap">Alt</span>+<span class="key-cap">Enter</span></td><td>uzun ustun nomlari uchun: “Tug‘ilgan↵sana”</td></tr>
+</tbody></table></div>
+<div class="callout warn xc"><b>##### nima?</b> Son yoki sana ustunga sig‘masa, Excel uni <b>#####</b> qilib ko‘rsatadi. Ma’lumot yo‘qolmagan — ustunni kengaytiring (ustun chegarasiga <b>2 marta bosing</b>). Matn sig‘masa, u qo‘shni bo‘sh katak ustiga chiqib ko‘rinadi yoki kesiladi. <button type="button" class="nav-btn xi-hash-btn" id="xi-hash-btn">Ko‘rsatish</button>
+<div class="xi-hash" id="xi-hash"><table><tr><th>C</th></tr><tr><td id="xi-hash-cell">24.07.1972</td></tr></table><span id="xi-hash-txt">Ustun kengligi yetarli</span></div></div>
+<figure class="xshot"><img src="./images/excel-panjara.png" alt="Haqiqiy Excel: C ustuni toraytirildi — sanalar <b>######</b> bo‘lib qoldi. C5 tanlanganda formula qatorida sana to‘liq ko‘rinadi: <b>24.02.1990</b>. Demak, ma’lumot joyida." loading="lazy" width="1180" height="700"><figcaption>Haqiqiy Excel: C ustuni toraytirildi — sanalar <b>######</b> bo‘lib qoldi. C5 tanlanganda formula qatorida sana to‘liq ko‘rinadi: <b>24.02.1990</b>. Demak, ma’lumot joyida.</figcaption></figure>
+</section>
+
+<!-- ============ 5. AVTOTO'LDIRISH ============ -->
+<section id="sec-fill" class="section-block">
+<div class="section-head">
+<span class="section-num">5-Qism</span>
+<h2 class="section-title">Avtoto‘ldirish: markerni torting — Excel davom ettiradi</h2>
+<p class="section-desc">Faol katakning o‘ng pastki burchagidagi kichik kvadrat — <strong>avtoto‘ldirish markeri</strong> (Fill Handle / Маркер заполнения). Sichqoncha unga borganda <b>qora +</b> ko‘rinadi. Uni pastga tortsangiz Excel ketma-ketlikni o‘zi davom ettiradi. Boshlang‘ich qiymatni tanlang va natijani ko‘ring.</p>
+</div>
+<div class="xf-box">
+  <div class="xf-ctrl">
+    <div class="xf-starts" id="xf-starts">
+      <button type="button" data-s="n1">1</button><button type="button" data-s="n12">1 va 2</button><button type="button" data-s="day">Понедельник</button><button type="button" data-s="mon">Январь</button><button type="button" data-s="date">01.12.2026</button><button type="button" data-s="txtn">Palata 1</button><button type="button" data-s="txt">Hamshira</button>
+    </div>
+    <label class="xf-ctrlkey"><input type="checkbox" id="xf-ctrl"> <span class="key-cap">Ctrl</span> bosib turib tortish</label>
+    <label class="xf-count">Necha qatorga: <input type="range" id="xf-n" min="3" max="10" value="8"> <b id="xf-nv">8</b></label>
+    <button type="button" class="nav-btn nav-btn-primary" id="xf-go">Markerni torting ▼</button>
+  </div>
+  <div class="xf-sheet"><table id="xf-table"></table></div>
+  <div class="xf-info" id="xf-info"></div>
+</div>
+<figure class="xshot"><img src="./images/excel-avto.png" alt="Haqiqiy Excel’da avtoto‘ldirish natijasi (yashil qator — boshlang‘ich qiymat). A: Ctrl bilan 1…8; B: Ctrl siz — hammasi 1; C, D: hafta kunlari va oylar Excel tilida; E: sana har qatorda +1 kun; F: “Palata 1” dagi son oshadi; G: oddiy matn nusxalanadi." loading="lazy" width="1180" height="700"><figcaption>Haqiqiy Excel’da avtoto‘ldirish natijasi (yashil qator — boshlang‘ich qiymat). A: Ctrl bilan 1…8; B: Ctrl siz — hammasi 1; C, D: hafta kunlari va oylar Excel tilida; E: sana har qatorda +1 kun; F: “Palata 1” dagi son oshadi; G: oddiy matn nusxalanadi.</figcaption></figure>
+<div class="callout xc"><b>Amaliy ishda kerak bo‘ladi:</b> A4 ga <b>1</b> yozing va markerni <span class="key-cap">Ctrl</span> bosib turib A11 gacha torting — 1 dan 8 gacha chiqadi. Ctrl siz tortsangiz hammasi <b>1</b> bo‘lib qoladi; unda paydo bo‘lgan <b>Avtoto‘ldirish parametrlari</b> (⊞) tugmasidan <b>To‘ldirish (Fill Series)</b> ni tanlang.</div>
+</section>
+
+<!-- ============ 6. VARAQ VA SAQLASH ============ -->
+<section id="sec-file" class="section-block">
+<div class="section-head">
+<span class="section-num">6-Qism</span>
+<h2 class="section-title">Ustun kengligi, varaq nomi va faylni saqlash</h2>
+<p class="section-desc">Jadval to‘ldirildi — endi uni tartibga keltiramiz: matn kesilmasin, varaq tushunarli nom olsin, fayl to‘g‘ri joyga saqlansin.</p>
+</div>
+<div class="grid-2">
+<div class="op-card"><div class="op-head"><div class="card-icon">↔</div><h4>1. Ustun kengligi</h4></div>
+<div class="op-row"><span class="op-label mouse">Tez</span><span>Ustun sarlavhalari orasidagi chegaraga (masalan B va C orasiga) <b>2 marta bosing</b> — kenglik eng uzun matnga moslanadi.</span></div>
+<div class="op-row"><span class="op-label mouse">Qo‘lda</span><span>Chegarani sichqoncha bilan o‘ngga torting.</span></div>
+<div class="op-row"><span class="op-label keys">Hammasi</span><span>A–E ustun sarlavhalarini belgilab, istalgan chegaraga 2 marta bosing — hammasi birdan moslanadi.</span></div>
+<div class="op-row"><span class="op-label keys">Menyu</span><span><span class="crumb"><b>Bosh sahifa</b> › <b>Format</b> › <b>Ustun kengligini avtomatik moslash</b></span></span></div>
+</div>
+<div class="op-card"><div class="op-head"><div class="card-icon green">🏷</div><h4>2. Varaq nomini o‘zgartirish</h4></div>
+<div class="op-row"><span class="op-label mouse">Tez</span><span>Pastdagi <b>Varaq1</b> yorlig‘iga <b>2 marta bosing</b> → yangi nom → <span class="key-cap">Enter</span>.</span></div>
+<div class="op-row"><span class="op-label mouse">Menyu</span><span>Yorliqqa o‘ng tugma › <b>Nomini o‘zgartirish</b> (Rename / Переименовать).</span></div>
+<div class="op-row"><span class="op-label keys">Yangi varaq</span><span>Yorliqlar yonidagi <b>⊕</b> tugmasi yoki <span class="key-cap">Shift</span>+<span class="key-cap">F11</span>.</span></div>
+<div class="op-row"><span class="op-label keys">Cheklov</span><span>Nom 31 belgigacha; <b>/ \ ? * [ ] :</b> belgilari bo‘lmaydi.</span></div>
+</div>
+<div class="op-card"><div class="op-head"><div class="card-icon yellow">💾</div><h4>3. Faylni saqlash</h4></div>
+<div class="op-row"><span class="op-label keys">Birinchi marta</span><span><span class="key-cap">Ctrl</span>+<span class="key-cap">S</span> yoki <span class="key-cap">F12</span> → <b>Ko‘rib chiqish</b> → papka → fayl nomi → <b>Saqlash</b>.</span></div>
+<div class="op-row"><span class="op-label mouse">Nom</span><span>Amaliy ishda: <b>Familiya_12-dars</b> (masalan <em>Karimova_12-dars.xlsx</em>).</span></div>
+<div class="op-row"><span class="op-label keys">Tur</span><span><b>Excel kitobi (*.xlsx)</b>. Eski Excel 2003 uchun — <em>*.xls</em>.</span></div>
+<div class="op-row"><span class="op-label mouse">Keyin</span><span>Har o‘zgarishdan so‘ng <span class="key-cap">Ctrl</span>+<span class="key-cap">S</span> — fayl shu nom bilan yangilanadi.</span></div>
+</div>
+<div class="op-card"><div class="op-head"><div class="card-icon rose">⚠</div><h4>4. Ko‘p uchraydigan xatolar</h4></div>
+<div class="op-row"><span class="op-label mouse">Bo‘sh qator</span><span>Jadval ichida bo‘sh qator qoldirmang — keyin saralash va filtr buziladi.</span></div>
+<div class="op-row"><span class="op-label keys">Bitta katak</span><span>Familiya va ismni <b>bitta</b> katakka yozing (B ustun), ikkiga bo‘lmang — variantdagi namunaga qarang.</span></div>
+<div class="op-row"><span class="op-label mouse">Probel</span><span>Raqamni “bo‘sh joy” bilan surmang — Excel o‘zi o‘ngga tekislaydi.</span></div>
+<div class="op-row"><span class="op-label keys">Sana</span><span>“05,03,1985” yoki “05 03 1985” — <b>matn</b> bo‘lib qoladi. Nuqta bilan yozing.</span></div>
+</div>
+</div>
+<h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 16h8"/></svg> Bu darsning tezkor tugmalari</h3>
+<div class="table-container"><table class="ext-table">
+<thead><tr><th>Tugma</th><th>Amal</th><th>Tugma</th><th>Amal</th></tr></thead><tbody>
+<tr><td><span class="key-cap">Ctrl</span>+<span class="key-cap">N</span></td><td>yangi kitob</td><td><span class="key-cap">F2</span></td><td>katakni tahrirlash</td></tr>
+<tr><td><span class="key-cap">Ctrl</span>+<span class="key-cap">S</span></td><td>saqlash</td><td><span class="key-cap">Esc</span></td><td>kiritishni bekor qilish</td></tr>
+<tr><td><span class="key-cap">F12</span></td><td>boshqacha saqlash</td><td><span class="key-cap">Alt</span>+<span class="key-cap">Enter</span></td><td>katak ichida yangi qator</td></tr>
+<tr><td><span class="key-cap">Ctrl</span>+<span class="key-cap">Home</span></td><td>A1 katakka</td><td><span class="key-cap">Ctrl</span>+<span class="key-cap">Z</span></td><td>bekor qilish</td></tr>
+<tr><td><span class="key-cap">Ctrl</span>+<span class="key-cap">↓</span></td><td>ustunning oxirgi to‘ldirilgan katagiga</td><td><span class="key-cap">Shift</span>+<span class="key-cap">F11</span></td><td>yangi varaq</td></tr>
+<tr><td><span class="key-cap">Ctrl</span>+<span class="key-cap">A</span></td><td>butun jadvalni belgilash</td><td><span class="key-cap">Ctrl</span>+<span class="key-cap">;</span></td><td>bugungi sanani qo‘yish</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ 7. TRENAJYOR ============ -->
+<section id="sec-train" class="section-block">
+<div class="section-head">
+<span class="section-num">7-Qism</span>
+<h2 class="section-title">Trenajyor: o‘zingizni tekshiring</h2>
+<p class="section-desc">10 ta savol. Javobni bosing — darhol to‘g‘ri yoki noto‘g‘ri ekani va izohi chiqadi.</p>
+</div>
+<div class="xq" id="xq">
+  <div class="xq-top"><span id="xq-step">1 / 10</span><span class="xq-bar"><i id="xq-fill"></i></span><span id="xq-ball">0 ball</span></div>
+  <div class="xq-q" id="xq-q"></div>
+  <div class="xq-opts" id="xq-opts"></div>
+  <div class="xq-exp" id="xq-exp"></div>
+  <div class="xq-nav"><button type="button" class="nav-btn nav-btn-primary" id="xq-next" disabled>Keyingi savol →</button></div>
+</div>
+</section>
+
+<!-- ============ 8. AMALIY ISH ============ -->
+<section id="sec-practice" class="section-block">
+<div class="section-head">
+<span class="section-num">8-Qism</span>
+<h2 class="section-title">Amaliy ish: tibbiy ro‘yxat jadvali (4 variant)</h2>
+<p class="section-desc">Har bir talaba o‘z variantidagi jadvalni Excel’da <strong>aynan namunadagidek</strong> tuzadi. Varaqcha A4 ning yarmida: bitta A4 dan ikki talaba uchun variant chiqadi (qirqish chizig‘i ✂ bo‘yicha). Vaqt: <b>25 daqiqa</b>.</p>
+</div>
+<div class="xp-vars">
+  <div class="xp-var" style="--vc:#22c55e"><div class="xp-num">1</div><div><h4>Terapiya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Palata</p><span class="xp-sheet">Varaq: «Bemorlar»</span></div></div>
+  <div class="xp-var" style="--vc:#38bdf8"><div class="xp-num">2</div><div><h4>Pediatriya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Vazni (kg)</p><span class="xp-sheet">Varaq: «Bolalar»</span></div></div>
+  <div class="xp-var" style="--vc:#f59e0b"><div class="xp-num">3</div><div><h4>Poliklinika xodimlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Lavozimi, Ishga kirgan sana</p><span class="xp-sheet">Varaq: «Xodimlar»</span></div></div>
+  <div class="xp-var" style="--vc:#f43f5e"><div class="xp-num">4</div><div><h4>Emlash ro‘yxati</h4><p>№, F.I.Sh., Tug‘ilgan sana, Vaksina, Emlash sanasi</p><span class="xp-sheet">Varaq: «Emlash»</span></div></div>
+</div>
+<div class="var-all"><a href="./12-dars - variantlar (talabaga).pdf" class="nav-btn nav-btn-primary" target="_blank"><span>Variantlar — PDF (chop etish uchun)</span></a><a href="./12-dars - variantlar (talabaga).html" class="nav-btn" target="_blank"><span>Variantlarni brauzerda ochish</span></a><a href="./12-dars - javoblar (o'qituvchi).xlsx" class="nav-btn teacher-only" download><span>O‘qituvchi kaliti (tayyor .xlsx)</span></a></div>
+<h3 class="sub-title">Natija qanday bo‘lishi kerak (1-variant namunasi, haqiqiy Excel)</h3><figure class="xshot"><img src="./images/excel-oyna.png" alt="Tayyor ish: sarlavha A1 da, ustun nomlari 3-qatorda, № 1…8 avtoto‘ldirish bilan, sanalar va sonlar o‘ngga tekislangan, ustunlar kengligi moslangan, varaq nomi <b>Bemorlar</b>." loading="lazy" width="1180" height="700"><figcaption>Tayyor ish: sarlavha A1 da, ustun nomlari 3-qatorda, № 1…8 avtoto‘ldirish bilan, sanalar va sonlar o‘ngga tekislangan, ustunlar kengligi moslangan, varaq nomi <b>Bemorlar</b>.</figcaption></figure>
+<h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Bajarish tartibi — bajarganingizni belgilang</h3>
+<div class="xp-steps" id="xp-steps">
+  <label><input type="checkbox"> <span><b>Excel</b>ni oching → <b>Bo‘sh kitob</b>.</span></label>
+  <label><input type="checkbox"> <span><b>A1</b> katakka sarlavhani yozing (variantingizdagi «…» ichidagi matn).</span></label>
+  <label><input type="checkbox"> <span><b>3-qator</b>ga ustun nomlarini kiriting: A3 dan E3 gacha (<span class="key-cap">Tab</span> bilan o‘ngga yuring).</span></label>
+  <label><input type="checkbox"> <span><b>A4</b> ga <b>1</b> yozing, markerni <span class="key-cap">Ctrl</span> bosib turib <b>A11</b> gacha torting — 1…8 chiqsin.</span></label>
+  <label><input type="checkbox"> <span>B–E ustunlarini namunadagidek to‘ldiring. Sanani <b>kun.oy.yil</b> ko‘rinishida yozing (05.03.1985). Sana va sonlar o‘ngga tekislanganini tekshiring.</span></label>
+  <label><input type="checkbox"> <span>Ustunlar kengligini matnga moslang (chegaraga 2 marta bosish). <b>#####</b> qolmasin.</span></label>
+  <label><input type="checkbox"> <span>Varaq nomini o‘zgartiring: «Bemorlar» / «Bolalar» / «Xodimlar» / «Emlash».</span></label>
+  <label><input type="checkbox"> <span>Faylni <b>Familiya_12-dars.xlsx</b> nomi bilan saqlang (<span class="key-cap">Ctrl</span>+<span class="key-cap">S</span>).</span></label>
+</div>
+<div class="xp-progress"><span class="xq-bar"><i id="xp-fill"></i></span><b id="xp-count">0 / 8</b></div>
+<h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Ish qanday baholanadi? (5 ball)</h3>
+<div class="table-container"><table class="ext-table">
+<thead><tr><th>Mezon</th><th>Ball</th><th>Qanday tekshiriladi</th></tr></thead><tbody>
+<tr><td>Sarlavha A1 da, ustun nomlari A3:E3 da</td><td>1</td><td>katakni bosib Nom maydoniga qaraladi</td></tr>
+<tr><td>№ ustuni 1…8 avtoto‘ldirish bilan</td><td>1</td><td>A4:A11 da sonlar, o‘ngga tekislangan</td></tr>
+<tr><td>Ma’lumotlar to‘liq va xatosiz, sanalar <b>sana</b> sifatida</td><td>1</td><td>sana o‘ngga tekislangan, formula qatorida 05.03.1985</td></tr>
+<tr><td>Ustun kengligi moslangan, ##### yo‘q</td><td>1</td><td>ko‘z bilan</td></tr>
+<tr><td>Varaq nomi to‘g‘ri, fayl “Familiya_12-dars.xlsx”</td><td>1</td><td>yorliq va fayl nomi</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ 9. DARS REJASI (O'QITUVCHI) ============ -->
+<section id="sec-plan" class="section-block teacher-only">
+<div class="section-head">
+<span class="section-num">9-Qism • Faqat o‘qituvchi</span>
+<h2 class="section-title">Darsni qanday o‘tkazish: reja va tushuntirish</h2>
+<p class="section-desc">Bu — Excel bo‘yicha <strong>birinchi</strong> dars. Maqsad: talaba Excel oynasidan qo‘rqmasin, katak manzilini “o‘qiy” olsin va ma’lumotni to‘g‘ri <em>turda</em> kirita olsin. Har blok: <strong>ko‘rsatish → birga qilish → o‘zi qiladi</strong>.</p>
+</div>
+<div class="table-container"><table class="ext-table plan-table"><thead><tr><th>Daqiqa</th><th>Blok</th><th>O‘qituvchi nima qiladi</th><th>Talaba nima qiladi</th></tr></thead><tbody>
+<tr><td>0–5</td><td>Kirish</td><td>Qog‘ozda yozilgan bemorlar ro‘yxatini va xuddi shu ro‘yxatni Excel’da ko‘rsating. Excel’da bir bosishda familiya bo‘yicha saralang. <em>“Qog‘ozda buni qancha vaqtda qilasiz?”</em></td><td>Javob beradi, Excel’ni ochadi.</td></tr>
+<tr><td>5–12</td><td><b>1. Oyna</b></td><td>2-qismdagi xarita bo‘yicha 10 ta qismni ko‘rsating. Eng muhimlari: <b>Nom maydoni</b>, <b>formula qatori</b>, <b>varaq yorlig‘i</b>.</td><td>O‘z kompyuterida har bir qismni topib, sichqoncha bilan ko‘rsatadi.</td></tr>
+<tr><td>12–18</td><td><b>2. Manzil</b></td><td>“Katakni toping” o‘yinini proyektorda o‘ynang; keyin teskarisi: katakni bosing, talabalar manzilini aytadi. Nom maydoniga <b>E11</b> yozib o‘tishni ko‘rsating.</td><td>Daftarga yozadi: <em>manzil = harf + raqam</em>.</td></tr>
+<tr><td>18–28</td><td><b>3. Kiritish</b></td><td>Simulyatorda <b>36,6</b> va <b>36.6</b> ni yozing — qaysi biri o‘ngga ketdi? Sanani to‘g‘ri va noto‘g‘ri yozib ko‘rsating. <b>F2</b>, <b>Esc</b>, <b>Delete</b>.</td><td>O‘z kompyuterida 3 ta katakka matn, son, sana yozadi va tekislanishini tekshiradi.</td></tr>
+<tr><td>28–35</td><td><b>4. Avtoto‘ldirish</b></td><td>Markerni ko‘rsating (qora +). 1 → Ctrl bilan va Ctrl siz; Dushanba; yanvar; sana.</td><td>A ustuniga 1…10, B ustuniga hafta kunlarini to‘ldiradi.</td></tr>
+<tr><td>35–40</td><td><b>5. Varaq va saqlash</b></td><td>Ustun kengligini 2 marta bosib moslash, varaq nomi, <b>Ctrl+S</b> va fayl nomi qoidasi.</td><td>Takrorlaydi.</td></tr>
+<tr><td>40–65</td><td><b>Amaliy ish</b></td><td>Variantlarni tarqating (1–4 navbatma-navbat, yonma-yon o‘tirganlar har xil). Aylanib yurib yordam bering.</td><td>Variantni bajaradi, 8 qadamni belgilab boradi.</td></tr>
+<tr><td>65–75</td><td>Tekshirish va xulosa</td><td>10-qismdagi tezkor tekshiruv bo‘yicha baholang. Trenajyorni birga yeching.</td><td>Faylni topshiradi, trenajyor savollariga javob beradi.</td></tr>
+<tr><td>75–80</td><td>Uyga vazifa</td><td>Uyda (yoki telefonda Excel / Google Sheets’da) o‘z oilasi a’zolari ro‘yxati: F.I.Sh., tug‘ilgan sana, yoshi bo‘lmagan holda — 5 qator.</td><td>Yozib oladi.</td></tr>
+</tbody></table></div>
+<div class="say-box"><h4>Bitta jumlada ayting</h4><ul>
+<li><em>Katak</em> — ustun va qator kesishgan quti; manzili: avval harf, keyin raqam.</li>
+<li><em>Nom maydoni</em> — “men hozir qaysi katakdaman?” savoliga javob.</li>
+<li><em>Formula qatori</em> — katak ichida aslida nima yozilganini ko‘rsatadi.</li>
+<li><em>Matn chapda, son o‘ngda</em> — shu qoida bilan xatoni darhol ko‘rasiz.</li>
+<li><em>Marker</em> — o‘ng pastki burchakdagi kvadrat; tortsangiz Excel davom ettiradi.</li></ul></div>
+<div class="say-box"><h4>Amaliy ish paytida eng ko‘p so‘raladigan savollar</h4><ul>
+<li><em>“Hammasi 1 bo‘lib qoldi!”</em> — Ctrl bosilmagan. Paydo bo‘lgan ⊞ tugmasidan <b>To‘ldirish</b> ni tanlang yoki A5 ga 2 yozib, ikkala katakni belgilab torting.</li>
+<li><em>“Sana o‘rniga 31079 chiqdi.”</em> — katak formati “Umumiy/Son”. <b>Bosh sahifa › Son › Qisqa sana</b>.</li>
+<li><em>“Sana chapga tekislandi.”</em> — matn bo‘lib qolgan: vergul yoki probel bilan yozilgan. Nuqta bilan qayta yozing.</li>
+<li><em>“##### chiqyapti.”</em> — ustun tor. Chegaraga 2 marta bosing.</li>
+<li><em>“Yozgan narsam yo‘qoldi.”</em> — katakka qaytib kirib yozish eski qiymatni almashtiradi. <b>Ctrl+Z</b>; tuzatish uchun <b>F2</b>.</li>
+<li><em>“Kasr 36.6 o‘rniga sana bo‘lib qoldi (36.июн).”</em> — rus/o‘zbek sozlamada kasr ajratgich — vergul: <b>36,6</b>.</li></ul></div>
+</section>
+
+<!-- ============ 10. TEKSHIRISH ============ -->
+<section id="sec-check" class="section-block teacher-only">
+<div class="section-head">
+<span class="section-num">10-Qism • Faqat o‘qituvchi</span>
+<h2 class="section-title">Ishlarni tekshirish va baholash</h2>
+<p class="section-desc">Bitta ishni <strong>1 daqiqada</strong> tekshirish mumkin. Faylni oching va quyidagi 5 harakatni bajaring.</p>
+</div>
+<div class="grid-2">
+<div class="op-card"><div class="op-head"><div class="card-icon green">1</div><h4>Tezkor tekshiruv</h4></div>
+<div class="op-row"><span class="op-label keys">A1</span><span><span class="key-cap">Ctrl</span>+<span class="key-cap">Home</span> — A1 da sarlavha bormi?</span></div>
+<div class="op-row"><span class="op-label mouse">Tekislash</span><span>A, C, E ustunlariga qarang: sonlar va sanalar <b>o‘ngda</b>mi? Chapda bo‘lsa — matn sifatida kiritilgan.</span></div>
+<div class="op-row"><span class="op-label keys">Sana</span><span>Bitta sanani bosing — formula qatorida <b>24.07.1972</b> ko‘rinishida bo‘lishi kerak.</span></div>
+<div class="op-row"><span class="op-label mouse">Yorliq</span><span>Pastda varaq nomi to‘g‘rimi, fayl nomi “Familiya_12-dars”mi?</span></div>
+<div class="op-row"><span class="op-label keys">Kalit</span><span>Kalit fayldagi variant bilan solishtiring (o‘qituvchi kaliti .xlsx da har variant alohida varaqda).</span></div>
+</div>
+<div class="op-card"><div class="op-head"><div class="card-icon yellow">5</div><h4>Baholash shkalasi</h4></div>
+<div class="op-row"><span class="op-label keys">5</span><span>5 mezon bajarilgan, xatosiz.</span></div>
+<div class="op-row"><span class="op-label mouse">4</span><span>1 ta kamchilik (masalan, varaq nomi yoki bitta sana matn).</span></div>
+<div class="op-row"><span class="op-label keys">3</span><span>Jadval to‘liq, lekin № qo‘lda yozilgan yoki sanalar matn.</span></div>
+<div class="op-row"><span class="op-label mouse">2</span><span>Jadval yarmidan kam to‘ldirilgan yoki fayl saqlanmagan.</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 11. SAVOL-JAVOB ============ -->
+<section id="sec-qa" class="section-block teacher-only" style="margin-bottom: 1rem;">
+<div class="section-head">
+<span class="section-num">11-Qism • Faqat o‘qituvchi</span>
+<h2 class="section-title">Nazorat savollari va javoblari</h2>
+<p class="section-desc">Savol ustiga bosing, javobi ochiladi. Avval javobni o‘zingiz eslashga harakat qiling, so‘ng tekshiring.</p>
+</div>
+<div class="qa-toolbar"><span class="qa-count" id="qa-count">ta savol</span>
+<button type="button" class="nav-btn" id="qa-toggle" onclick="toggleAllAnswers()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Barcha javoblarni ochish</span></button></div>
+<div class="qa-list" id="qa-list"></div>
+</section>
+
+    </div>
+  </main>
+
+  <div class="xlb" id="xlb" hidden><img alt=""><p></p></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Shahrisabz Tibbiyot Texnikumi</strong> — Tibbiyotda axborot texnologiyalari fani</div>
+        <div><span>100% Offline rejim • 12-Dars</span> • <a href="../../index.html">Mundarija</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./dars.js"></script>
+</body>
+</html>

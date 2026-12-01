@@ -212,7 +212,7 @@ def dars12():
         s.steps = [f"A1 ga «{nom}» deb yozing. A1:E1 ni belgilab «Объединить и поместить в центре» bosing; shrift 14, qalin.",
                    "3-qatordan boshlab jadvalni kiriting.",
                    "A3:E11 ni belgilab Ctrl+T bosing (Smart jadval), «Таблица с заголовками» belgilangan bo'lsin.",
-                   "Narxi ustuniga son formati bering: Формат ячеек → (все форматы) → # ##0 \"so'm\".",
+                   "Narxi ustuniga son formati bering: Формат ячеек → (все форматы) → # ##0\" so'm\".",
                    "Sana ustuniga «Краткая дата» formatini bering.",
                    "Jadvalga «Все границы» chegarasini bering, sarlavha qatorini qalin qiling, ustunlarni moslang."]
         tot = sum(s.c[(r, 3)]["val"] for r in range(4, 12))

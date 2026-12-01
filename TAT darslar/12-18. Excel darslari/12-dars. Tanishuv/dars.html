@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>12-Dars: Excel bilan tanishuv — interfeys va ma’lumot kiritish — Tibbiyotda Axborot Texnologiyalari</title>
-  <meta name="description" content="Excel bilan tanishuv: oyna qismlari, katak manzili, matn, son va sanani kiritish, avtoto‘ldirish, varaq nomi va saqlash. Interaktiv xarita, o‘yin, simulyator, trenajyor va 4 variantli amaliy ish.">
+  <meta name="description" content="Excel bilan tanishuv: oyna qismlari, katak manzili, matn, son va sana, avtoto‘ldirish, varaq nomi va saqlash.">
   <link rel="icon" type="image/svg+xml" href="./images/excel.svg">
   <script>
     // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida savol-javob bo'limi ochiladi
@@ -2775,7 +2775,58 @@
       .xw-layout, .xf-box { grid-template-columns: 1fr; }
       .xw-info { position: static; min-height: 0; }
     }
-  </style>
+    /* --- Umumiy (13-18): matn, oldin/keyin, formula o'yini --- */
+    .xz-text p { margin: 0 0 0.55rem; color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; }
+    .xz-text p b, .xz-text li b { color: var(--text-main); }
+    .xz-text ul { margin: 0 0 0.55rem 1.1rem; padding: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; }
+    .xz-text code, .xfx-res code, .xshot figcaption code, .xz-text kbd { font-family: var(--font-mono); background: #fff1; padding: 0.05rem 0.4rem; border-radius: 4px; color: #86efac; font-size: 0.9em; }
+    .xz .xw-legend { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .xc { margin: 1rem 0 1.2rem; }
+    .xc-stage { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.45); line-height: 0; border: 1px solid var(--border-color); }
+    .xc-stage img { width: 100%; height: auto; display: block; }
+    .xc-stage .xc-b { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
+    .xc-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #f59e0b; box-shadow: 0 0 0 1px #0007; pointer-events: none; }
+    .xc-tag { position: absolute; top: 8px; font: 700 12px/1 var(--font-sans); padding: 5px 10px; border-radius: 99px; background: #0009; color: #fff; }
+    .xc-tag-a { left: 8px; } .xc-tag-b { right: 8px; background: rgba(33,163,102,0.9); }
+    .xc-ctrl { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.6rem; }
+    .xc-ctrl .nav-btn { white-space: nowrap; }
+    .xc-range { flex: 1; accent-color: #f59e0b; }
+    .xc figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
+    .xc figcaption b { color: var(--text-main); }
+    .xfx { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem; margin-top: 1rem; }
+    .xfx-top { display: flex; justify-content: space-between; align-items: center; color: var(--text-main); margin-bottom: 0.7rem; }
+    .xfx-score { font-size: 0.85rem; background: rgba(33,163,102,0.15); color: #86efac; padding: 0.2rem 0.7rem; border-radius: 999px; }
+    .xfx-task { color: var(--text-main); font-size: 1.02rem; line-height: 1.55; margin-bottom: 0.8rem; }
+    .xfx-n { display: inline-block; font-size: 0.75rem; font-weight: 800; color: #86efac; background: rgba(33,163,102,0.18); padding: 0.1rem 0.55rem; border-radius: 999px; margin-right: 0.6rem; }
+    .xfx-row { display: flex; align-items: stretch; background: #fff; border-radius: 8px; overflow: hidden; gap: 0; flex-wrap: wrap; }
+    .xfx-row .xw-fx { padding: 8px 12px; color: #777; font: italic 14px "Segoe UI", Arial, sans-serif; border-right: 1px solid #ddd; display: flex; align-items: center; }
+    .xfx-input { flex: 1; min-width: 160px; border: 0; outline: none; padding: 8px 10px; font: 15px/1.2 Consolas, "Courier New", monospace; color: #111; }
+    .xfx-row .nav-btn { border-radius: 0; margin: 0; }
+    .xfx-res { margin-top: 0.7rem; font-size: 0.93rem; color: var(--text-muted); line-height: 1.5; min-height: 1.6em; }
+    .xfx-res.good { color: #86efac; } .xfx-res.bad { color: #fda4af; }
+    .xfx-hint { color: var(--text-subtle); font-size: 0.86rem; }
+    .xfx-next[disabled], .xfx-check[disabled] { opacity: 0.45; pointer-events: none; }
+    .xz-fs .xz-text p { font-size: 1.15rem; }
+  
+    /* format kodi tekshirgichi (13-dars) */
+    .xfmt { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem; margin-top: 0.8rem; }
+    .xfmt-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; color: var(--text-muted); }
+    .xfmt-row input { background: #fff; color: #111; border: 1px solid #cfd4da; border-radius: 6px; padding: 0.45rem 0.6rem; font: 15px Consolas, monospace; min-width: 8rem; }
+    .xfmt-row #xfmt-code { min-width: 15rem; flex: 1; }
+    .xfmt-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.7rem 0; }
+    .xfmt-out { display: flex; gap: 0.8rem; align-items: center; color: var(--text-muted); }
+    .xfmt-out b { background: #fff; color: #111; padding: 0.4rem 0.9rem; border-radius: 6px; font: 600 1.15rem Calibri, "Segoe UI", sans-serif; min-width: 10rem; text-align: right; }
+    .xfmt-note { color: #fbbf24; margin: 0.5rem 0 0; min-height: 1.2em; font-size: 0.9rem; }
+
+    /* saralash/filtr mashqi (16-dars) */
+    .xsrt { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem; margin-top: 0.8rem; }
+    .xsrt-note { color: var(--text-muted); margin: 0 0 0.7rem; font-size: 0.92rem; }
+    .xsrt-ctrl { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; color: var(--text-muted); margin-bottom: 0.8rem; }
+    .xsrt-ctrl select, .xsrt-ctrl input { background: #fff; color: #111; border: 1px solid #cfd4da; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.95rem; }
+    .xsrt-ctrl input { width: 5rem; }
+    .xsrt-table th:hover { background: rgba(33,163,102,0.25); }
+    .xsrt-count { color: #86efac; margin: 0.6rem 0 0; font-size: 0.9rem; }
+</style>
 
 </head>
 <body>
