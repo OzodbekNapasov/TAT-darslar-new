@@ -31,17 +31,20 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-xizmat", "2-Qism", "Uchta mashhur xizmat",
-    "Uchalasi ham brauzerda ochiladi va chat ko'rinishida ishlaydi. Quyida ularning kirish sahifalari (hisobga kirmagan holat).",
+    "sec-xizmat", "2-Qism", "To'rtta mashhur xizmat",
+    "Hammasi brauzerda ochiladi va chat ko'rinishida ishlaydi. Quyida ularning kirish sahifalari (hisobga kirmagan holat).",
     shot("ai-1-gemini.jpg", "<b>1-rasm.</b> <b>Gemini</b> (Google). Sahifada \"Здравствуйте, я Gemini. С чего начнем?\" va so'rov yoziladigan maydon. Foydalanish uchun Google hisobiga \"Войти\" (kirish) tugmasi bor.") +
     shot("ai-2-chatgpt.jpg", "<b>2-rasm.</b> <b>ChatGPT</b> (OpenAI). Chap tomonda \"Новый чат\" va boshqa bo'limlar, markazda so'rov maydoni (\"Спросите ChatGPT\"). Hisobga kirmasdan ham cheklangan foydalanish mumkin.") +
     shot("ai-3-claude.jpg", "<b>3-rasm.</b> <b>Claude</b> (Anthropic): kirish sahifasi. Google, Apple yoki elektron pochta orqali kiriladi.") +
+    shot("ai-4-deepseek.jpg", "<b>4-rasm.</b> <b>DeepSeek</b>: kirish sahifasi. Foydalanish uchun telefon raqami yoki elektron pochta bilan ro'yxatdan o'tiladi (yoki Google, Apple orqali).") +
     table(["Xizmat", "Kim yaratgan", "Sayt"], [
         ["<b>Gemini</b>", "Google", "gemini.google.com"],
         ["<b>ChatGPT</b>", "OpenAI", "chatgpt.com"],
         ["<b>Claude</b>", "Anthropic", "claude.ai"],
+        ["<b>DeepSeek</b>", "DeepSeek (Xitoy kompaniyasi)", "chat.deepseek.com"],
     ]) +
-    callout("", "Xizmatlarning imkoniyatlari, bepul va pullik rejimlari <b>tez o'zgaradi</b>. Dars vaqtida qaysi biri sizda ochilishini tekshiring. Ishlash tamoyili esa uchalasida bir xil: yaxshi so'rov yozsangiz, yaxshi javob olasiz.")
+    callout("warn", "Har bir xizmat yozganlaringizni o'z serverlarida qayta ishlaydi. Qaysi mamlakatda va qanday saqlanishi <b>foydalanish shartlarida</b> yozilgan: ularni o'qimasdan hech qanday shaxsiy yoki tibbiy ma'lumot kiritmang. Bu qoida to'rttalasiga ham tegishli.") +
+    callout("", "Xizmatlarning imkoniyatlari, bepul va pullik rejimlari <b>tez o'zgaradi</b>. Dars vaqtida qaysi biri sizda ochilishini tekshiring. Ishlash tamoyili esa hammasida bir xil: yaxshi so'rov yozsangiz, yaxshi javob olasiz.")
 ))
 
 S.append(section(
@@ -83,7 +86,7 @@ S.append(section(
     "Quyidagi so'rovlarni nusxalab, <b>[qavs ichidagi]</b> joyini o'zgartirib ishlating.",
     '<h3 style="margin:0.2rem 0 0.4rem">1. Rasmdan matn olish (OCR)</h3>' +
     '<p class="section-desc">Skanerlangan yoki suratga olingan hujjatni AI\'ga biriktiring (rasm yoki PDF) va shu so\'rovni yozing.</p>' +
-    shot("namuna-hujjat.jpg", "<b>4-rasm.</b> Mashq uchun namuna hujjat (fayl: <b>namuna_hujjat.png</b>). Haqiqiy dori emas, o'quv misoli.") +
+    shot("namuna-hujjat.jpg", "<b>5-rasm.</b> Mashq uchun namuna hujjat (fayl: <b>namuna_hujjat.png</b>). Haqiqiy dori emas, o'quv misoli.") +
     prompt("Ilova qilingan rasmdagi matnni <b>aynan o'zidek</b> ko'chirib yoz.\nHech narsani o'zgartirma, qo'shma va tushirib qoldirma.\nO'qib bo'lmaydigan joyni [o'qilmadi] deb belgila.\nNatijani oddiy matn ko'rinishida ber.") +
     '<h3 style="margin:1.2rem 0 0.4rem">2. Qisqa konspekt</h3>' +
     prompt("Quyidagi matnni <b>5 ta qisqa jumlaga</b> keltir. Asosiy raqamlarni saqla. 1-kurs tibbiyot talabasi tushunadigan sodda tilda yoz.\n\n[matn shu yerga]") +
@@ -175,7 +178,7 @@ QUIZ = [
      "e": "Tashxis va davo qarori shifokor ishi. AI faqat yordamchi."},
     {"q": "AI ba'zan o'ylab topilgan javob berishi qanday atalishi mumkin?", "o": ["Kompilyatsiya", "Gallyutsinatsiya", "Arxivlash", "Formatlash"], "a": 1,
      "e": "Gallyutsinatsiya: AI ishonchli ko'rinadigan, lekin noto'g'ri ma'lumot yozadi."},
-    {"q": "Qaysi biri AI xizmati EMAS?", "o": ["Gemini", "ChatGPT", "Claude", "WinRAR"], "a": 3,
+    {"q": "Qaysi biri AI xizmati EMAS?", "o": ["Gemini", "DeepSeek", "Claude", "WinRAR"], "a": 3,
      "e": "WinRAR arxivlash dasturi."},
     {"q": "OCR nima?", "o": ["Rasmdagi matnni taniy olish", "Rasmni chizish", "Faylni arxivlash", "Printerni sozlash"], "a": 0,
      "e": "OCR rasm yoki skanerdagi matnni tahrirlanadigan matnga aylantiradi."},
@@ -203,8 +206,8 @@ CHIPS = [("sec-nima", "1. AI nima", False), ("sec-xizmat", "2. Xizmatlar", False
 PAGE = {
     "n": 25, "title": "Sun'iy intellektdan foydalanish", "short": "Sun'iy intellekt",
     "cover": "Sun'iy intellektdan<br>foydalanish",
-    "badge": "25-Dars • Gemini, ChatGPT, Claude",
-    "hero_title": "<span>Sun'iy intellekt</span>: Gemini, ChatGPT va Claude bilan ishlash",
+    "badge": "25-Dars • Gemini, ChatGPT, Claude, DeepSeek",
+    "hero_title": "<span>Sun'iy intellekt</span>: Gemini, ChatGPT, Claude va DeepSeek bilan ishlash",
     "hero_desc": "AI nima qila oladi va nima qila olmaydi, <strong>yaxshi so'rov (prompt)</strong> qanday yoziladi va rasmdan matn olish (OCR) kabi tayyor shablonlar. Eng muhimi: <strong>bemor ma'lumotini kiritmaslik</strong> va javobni tekshirish.",
     "desc": "Gemini, ChatGPT, Claude: imkoniyatlari, so'rov yozish, OCR va boshqa tayyor shablonlar, xavfsizlik.",
     "color": "#a78bfa", "icon": ICON, "chips": CHIPS, "sections": S, "quiz": QUIZ, "quiz_num": "11-Qism",

@@ -93,6 +93,16 @@ S.append(section(
         ["Multiple Pages per Sheet", "Bitta varaqqa 2 yoki 4 betni joylaydi", "Qog'oz tejash, qoralama"],
         ["None / Actual size", "Hech narsa o'zgarmaydi", "Rasmiy blank, o'lchami muhim hujjat"],
     ]) +
+    "<h3 style=\"margin:1.4rem 0 0.4rem\">C. PDF'ni Chrome'dan chop etish</h3>" +
+    "<p class=\"section-desc\">PDF-XChange o'rnatilmagan kompyuterda PDF fayl <b>Google Chrome</b>'da ham chop etiladi: faylni brauzer oynasiga sudrab tashlang yoki PDF faylni sichqonchaning o'ng tugmasi bilan bosib <b>Открыть с помощью > Chrome</b> ni tanlang.</p>" +
+    shot("chrome-pdf-1.jpg", "<b>13-rasm.</b> Chrome'da ochilgan PDF. Yuqorida varaq raqami (1 / 2), kattalashtirish, o'ng tomonda <b>yuklab olish</b> va <b>chop etish</b> (printer belgisi) tugmalari. Chap tomonda betlarning kichik ko'rinishi.") +
+    steps(
+        "PDF'ni Chrome'da oching.",
+        "Printer belgisini bosing yoki " + kc("Ctrl + P") + " tugmasini bosing: chop etish oynasi ochiladi.",
+        "<b>Принтер</b> ro'yxatidan printerni tanlang (qog'ozsiz PDF uchun \"Сохранить как PDF\").",
+        "<b>Страницы</b> bo'limida kerakli betlarni va nusxa sonini tanlang, keyin <b>Печать</b> (yoki <b>Сохранить</b>) ni bosing."
+    ) +
+    callout("", "Chrome'ning chop etish oynasida o'ng tomonda hujjatning ko'rinishi turadi, chapda printer, betlar, nusxa va yo'nalish sozlamalari bor: bu oyna Word'dagidan ko'rinishi bilan farq qiladi, lekin vazifasi bir xil (shu dars 1-qismidagi to'rt tekshiruv).") +
     callout("warn", "Bir varaqqa 2 bet joylanganda matn <b>kichik</b> bo'ladi, shuning uchun bunday varaq ariza yoki bemor ma'lumoti uchun yaramaydi. Oldingi odam o'zgartirgan sozlama saqlanib qolishi mumkin: har gal oynani tekshiring.")
 ))
 

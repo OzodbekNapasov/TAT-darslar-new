@@ -20,10 +20,10 @@ Ushbu platforma talabalar va o'qituvchilar uchun mo'ljallangan bo'lib, 100% offl
 - 12-18-Darslar: Microsoft Excel (har bir dars uchun 4 variantli tarqatma PDF va o'qituvchi uchun javoblar fayli):
   12 — tanishuv va ma'lumot kiritish; 13 — formatlash va Smart jadval; 14 — sodda formulalar; 15 — funksiyalar (SUM, AVERAGE, MAX, MIN, COUNT, COUNTA); 16 — saralash, filtr, shartli formatlash; 17 — diagrammalar va sparklaynlar; 18 — yakuniy amaliy ish (oraliq nazorat). Fayllar `yasash.py` skripti bilan yaratiladi.
 - 19-Dars: Hujjatlarni printerdan chop etish (Word, Excel, PDF), Microsoft Print to PDF.
-- 20-Dars: Skanerlash, PDF yaratish, PDF va Word o'rtasida o'tkazish.
+- 20-Dars: Adobe Scan (Android) bilan skanerlash, PDF yaratish, PDF va Word o'rtasida o'tkazish (Word, PDF-XChange, ilovepdf, Smallpdf).
 - 21-23-Darslar: PowerPoint (1: slayd, maket, dizayn; 2: rasm, jadval, diagramma, SmartArt; 3: animatsiya, o'tish, ssilka, namoyish).
-- 24-Dars: Google Chrome va Telegram Desktop.
-- 25-Dars: Sun'iy intellekt (Gemini, ChatGPT, Claude): so'rov yozish, OCR va boshqa shablonlar, xavfsizlik.
+- 24-Dars: Google Chrome, Opera GX va Telegram Desktop.
+- 25-Dars: Sun'iy intellekt (Gemini, ChatGPT, Claude, DeepSeek): so'rov yozish, OCR va boshqa shablonlar, xavfsizlik.
   19-25-darslar `TAT darslar/_build/qolip.py` qolipi bilan yig'iladi: har bir papkada `_build/dars.py` va haqiqiy dasturlardan olingan skrinshotlar (`images/shots`).
 - O'yin markazi: "Kompyuter ustasi" — sichqoncha va klaviatura bo'yicha 7 bosqichli o'yin (nishon arenasi, basketbol, sudrab tashlash, scroll, tez yozish, tezkor tugmalar), ball, yulduz va sertifikat.
 - Word amaliyoti: MS Word bo'yicha 6 ta to'liq amaliy mashg'ulot darslari va tarqatma materiallar (PDF).

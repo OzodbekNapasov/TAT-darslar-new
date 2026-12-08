@@ -81,7 +81,22 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-tg", "5-Qism", "Telegram Desktop: kirish",
+    "sec-opera", "5-Qism", "Opera GX brauzeri",
+    "Kompyuterda Chrome'dan tashqari <strong>Opera GX</strong> brauzeri ham bor. U Chrome kabi <strong>Chromium</strong> asosida ishlaydi, shuning uchun asosiy ishlar (varaq ochish, qidiruv, xatcho'p, yuklab olish) bir xil bajariladi.",
+    table(["", "Chrome", "Opera GX"], [
+        ["Varaq, manzil satri, qidiruv", "Bor", "Bor, ko'rinishi biroz boshqacha"],
+        ["Tezkor tugmalar (Ctrl + T, W, L, F, D)", "Ishlaydi", "Ko'pchiligi shunday ishlaydi, o'zingiz sinab ko'ring"],
+        ["Xabar almashish dasturlari", "Brauzer ichida yo'q", "Yon panelda Telegram va boshqalarni ochish mumkin (versiyaga qarab)"],
+        ["Resurs cheklovlari", "Yo'q", "\"GX Control\": xotira, protsessor va tarmoqni cheklash (versiyaga qarab)"],
+        ["Reklama to'sgichi, VPN", "Qo'shimcha o'rnatiladi", "Ichiga qurilgan bo'lishi mumkin (sozlamalardan yoqiladi)"],
+    ]) +
+    callout("warn", "Brauzerning VPN yoki proksi imkoniyatini <b>tibbiy axborot tizimiga kirishdan oldin o'chiring</b>: tizim kutilmagan manzildan kirishni bloklashi mumkin. Dars uchun asosiy brauzer qilib <b>Chrome</b> ishlatiladi, Opera GX esa qo'shimcha."
+    ) +
+    callout("", "Opera GX'da yon paneldagi Telegram va boshqa messenjerlarga kirgan bo'lsangiz, ommaviy kompyuterda ishdan keyin <b>chiqing</b> va brauzer tarixini tozalang (4-qismdagi qoidalar shu yerda ham amal qiladi).")
+))
+
+S.append(section(
+    "sec-tg", "6-Qism", "Telegram Desktop: kirish",
     "Telegram Desktop — telefondagi Telegram'ning kompyuter varianti. Dastur <b>desktop.telegram.org</b> rasmiy saytidan olinadi. Hisob telefon raqamingizga bog'liq.",
     shots(("tg-3-start.jpg", "<b>3-rasm.</b> Telegram Desktop birinchi ochilganda. \"Start Messaging\" tugmasi kirishni boshlaydi."),
           ("tg-4-kirish.jpg", "<b>4-rasm.</b> Kirish usuli: telefondagi Telegram bilan <b>QR-kodni skanerlash</b> yoki \"Log in using phone number\" (telefon raqami orqali). Rasmda QR-kod yashirilgan.")) +
@@ -94,7 +109,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-menyu", "6-Qism", "Menyu va sozlamalar",
+    "sec-menyu", "7-Qism", "Menyu va sozlamalar",
     "Chap yuqoridagi uch chiziqli tugma menyuni ochadi. Quyidagi rasmlar Telegram'ning o'zbekcha interfeysidan olingan.",
     shots(("tg-1-menyu.jpg", "<b>5-rasm.</b> Menyu: Yangi guruh, Yangi kanal, Kontaktlar, Chaqiruvlar, Saqlangan xabarlar, Sozlamalar, Tungi rejim."),
           ("tg-2-sozlamalar.jpg", "<b>6-rasm.</b> Sozlamalar bo'limlari: bildirishnomalar, maxfiylik va xavfsizlik, chat sozlamalari, chat jildlari, til.")) +
@@ -109,7 +124,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-fayl", "7-Qism", "Fayl yuborish: guruh va kanal",
+    "sec-fayl", "8-Qism", "Fayl yuborish: guruh va kanal",
     "Telegram'da hujjat, rasm va taqdimot yuborish mumkin.",
     steps(
         "Chatni oching va xabar maydonidagi <b>skrepka</b> tugmasini bosing.",
@@ -127,7 +142,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-xato", "8-Qism", "Tez-tez uchraydigan xatolar",
+    "sec-xato", "9-Qism", "Tez-tez uchraydigan xatolar",
     "Quyidagi holatlarni oldindan biling.",
     table(["Xato", "Nima qilish kerak"], [
         ["Qidiruvdagi birinchi javobga ishonib qolish", "Manbani oching, rasmiy sayt bilan solishtiring"],
@@ -140,7 +155,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-amaliy", "9-Qism", "Amaliy topshiriq",
+    "sec-amaliy", "10-Qism", "Amaliy topshiriq",
     "Har bir talaba o'z variantini bajaradi (4 variant).",
     downloads([
         ("tarqatma/24-dars - variantlar (talabaga).pdf", "4 variantli tarqatma", "A4, o'rtasidan qirqiladi"),
@@ -149,7 +164,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-reja", "10-Qism • Faqat o'qituvchi", "Dars rejasi (2 soat, 90 daqiqa)",
+    "sec-reja", "11-Qism • Faqat o'qituvchi", "Dars rejasi (2 soat, 90 daqiqa)",
     "Har bir blokda o'qituvchi ko'rsatadi, talaba darhol takrorlaydi.",
     table(["Daqiqa", "Blok", "O'qituvchi", "Talaba"], [
         ["0-10", "Kirish", "Brauzer nima ekanini aytadi", "Chrome'ni ochadi"],
@@ -164,7 +179,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-baho", "11-Qism • Faqat o'qituvchi", "Baholash mezoni",
+    "sec-baho", "12-Qism • Faqat o'qituvchi", "Baholash mezoni",
     "Variantdagi 4 ta vazifa bo'yicha.",
     table(["Baho", "Shart"], [
         ["5", "4 ta vazifa to'g'ri, manbani tekshirish va xavfsizlik savoliga to'g'ri javob"],
@@ -201,25 +216,25 @@ for q in QUIZ:
     assert 0 <= q["a"] < len(q["o"]), q["q"]
 
 CHIPS = [("sec-chrome", "1. Chrome", False), ("sec-qidiruv", "2. Qidiruv", False), ("sec-tab", "3. Tugmalar", False),
-         ("sec-xavfsiz", "4. Xavfsizlik", False), ("sec-tg", "5. Telegram", False), ("sec-menyu", "6. Menyu", False),
-         ("sec-fayl", "7. Fayl", False), ("sec-xato", "8. Xatolar", False), ("sec-amaliy", "9. Amaliy ish", False),
-         ("sec-reja", "10. Dars rejasi", True), ("sec-baho", "11. Baholash", True)]
+         ("sec-xavfsiz", "4. Xavfsizlik", False), ("sec-opera", "5. Opera GX", False), ("sec-tg", "6. Telegram", False), ("sec-menyu", "7. Menyu", False),
+         ("sec-fayl", "8. Fayl", False), ("sec-xato", "9. Xatolar", False), ("sec-amaliy", "10. Amaliy ish", False),
+         ("sec-reja", "11. Dars rejasi", True), ("sec-baho", "12. Baholash", True)]
 
 PAGE = {
     "n": 24, "title": "Google Chrome va Telegram Desktop", "short": "Chrome va Telegram",
     "cover": "Google Chrome va<br>Telegram Desktop",
     "badge": "24-Dars • Chrome, Telegram",
     "hero_title": "<span>Chrome</span> va <span>Telegram</span> Desktop bilan ishlash",
-    "hero_desc": "Brauzerda qidirish va manbani tekshirish, tezkor tugmalar, xavfsizlik qoidalari. Telegram Desktop'ga kirish, menyu, fayl yuborish va <strong>tibbiy sirni saqlash</strong>. Rasmlar haqiqiy dasturlardan olingan, shaxsiy ma'lumotlar yashirilgan.",
+    "hero_desc": "Brauzerda (Chrome, Opera GX) qidirish va manbani tekshirish, tezkor tugmalar, xavfsizlik qoidalari. Telegram Desktop'ga kirish, menyu, fayl yuborish va <strong>tibbiy sirni saqlash</strong>. Rasmlar haqiqiy dasturlardan olingan, shaxsiy ma'lumotlar yashirilgan.",
     "desc": "Google Chrome: qidiruv, tezkor tugmalar, xavfsizlik. Telegram Desktop: kirish, menyu, fayl yuborish, tibbiy sir.",
-    "color": "#60a5fa", "icon": ICON, "chips": CHIPS, "sections": S, "quiz": QUIZ, "quiz_num": "12-Qism",
+    "color": "#60a5fa", "icon": ICON, "chips": CHIPS, "sections": S, "quiz": QUIZ, "quiz_num": "13-Qism",
 }
 
 VARIANTS = [
     {"intro": "Dastur: Google Chrome. Hech qanday hisobga kirmang.",
      "tasks": ["Chrome'da <b>gipertoniya profilaktikasi</b> deb qidiring va birinchi 3 natijaning manbasini aniqlang.",
                "Qidiruvni <b>site:who.int</b> bilan takrorlang. Natijalar nimasi bilan farq qildi?",
-               "<b>Ctrl + T</b>, <b>Ctrl + L</b>, <b>Ctrl + W</b> tugmalarini ketma-ket sinab ko'ring.",
+               "<b>Ctrl + T</b>, <b>Ctrl + L</b>, <b>Ctrl + W</b> tugmalarini Chrome'da, so'ng <b>Opera GX</b>'da ketma-ket sinab ko'ring.",
                "Qaysi manbaga ko'proq ishonasiz va nega?"],
      "answers": ["Ishonchli manba:", "site: farqi:"]},
     {"intro": "Dastur: Google Chrome.",
