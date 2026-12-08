@@ -8,6 +8,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT.parent / "_build"))
 from qolip import (I_CHECK, I_CLOCK, build_page, callout, crumb, downloads, kc, section, shot, shots, steps, table)  # noqa: E402
 from tarqatma import make_pdf  # noqa: E402
+from panel import SITUATIONS, widget  # noqa: E402
 
 ICON = '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'
 
@@ -29,7 +30,16 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-word", "2-Qism", "Word hujjatini chop etish",
+    "sec-panel", "2-Qism", "Chop etish paneli: har bir tugma nima qiladi",
+    "Quyida Word'ning chop etish paneli. <strong>Tugmani bosing</strong>: nima qilishi, hayotiy misollar va maslahat chiqadi. Excel, PowerPoint va PDF dasturlarida ham panel shunga o'xshash.",
+    widget() +
+    '<h3 style="margin:1.4rem 0 0.4rem">Vaziyatga qarab qaysi sozlama</h3>' +
+    table(["Vaziyat", "Nimalarni tanlaysiz"], SITUATIONS) +
+    callout("good", "Bosishdan oldin <b>yuqoridan pastga</b> bir marta ko'z yugurtiring: printer, nusxa, betlar, yo'nalish, o'lcham, maydon, bir varaqdagi bet soni. Shu odat ko'p qog'oz va vaqtni tejaydi.")
+))
+
+S.append(section(
+    "sec-word", "3-Qism", "Word hujjatini chop etish",
     "Namuna fayl: <strong>Namuna_hisobot.docx</strong> (2 betli hisobot). Quyidagi rasmlar haqiqiy Word oynasidan olingan.",
     steps(
         "Hujjatni oching va " + kc("Ctrl + P") + " bosing. Chap tomonda sozlamalar, o'ngda hujjatning ko'rinishi turadi.",
@@ -51,7 +61,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-excel", "3-Qism", "Excel jadvalini chop etish",
+    "sec-excel", "4-Qism", "Excel jadvalini chop etish",
     "Excel'da eng ko'p uchraydigan muammo: jadval qog'ozga <strong>sig'maydi</strong> va o'ng ustunlari boshqa betga o'tib ketadi. Namuna fayl: <strong>Namuna_jadval.xlsx</strong> (10 ustun, 40 qator).",
     shot("excel-1-jadval.jpg", "<b>5-rasm.</b> Ekranda jadval chiroyli ko'rinadi: 10 ustun, 40 qator.") +
     shot("excel-2-pechat-2-bet.jpg", "<b>6-rasm.</b> Ctrl + P bosganda ko'rinadi: jadval o'ngdan kesilgan (\"Izoh\" va boshqa ustunlar yo'q) va hujjat <b>2 betga</b> bo'lingan (\"из 2\"). Bunday varaq tayyor emas.") +
@@ -72,7 +82,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-pdf", "4-Qism", "PDF yasash va PDF'ni chop etish",
+    "sec-pdf", "5-Qism", "PDF yasash va PDF'ni chop etish",
     "PDF fayl telefon, kompyuter va printerda <strong>bir xil</strong> ko'rinadi. Shuning uchun tayyor hujjat odatda PDF qilib yuboriladi.",
     "<h3 style=\"margin:0.2rem 0 0.4rem\">A. Word'dan PDF yasash (qog'ozsiz chop etish)</h3>" +
     steps(
@@ -107,7 +117,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-xato", "5-Qism", "Tez-tez uchraydigan xatolar",
+    "sec-xato", "6-Qism", "Tez-tez uchraydigan xatolar",
     "Quyidagi holatlarda varaqni chiqarishdan oldin to'xtang.",
     table(["Nima bo'ldi", "Sabab", "Nima qilasiz"], [
         ["Chop etish tugmasi bosiladi, lekin hech narsa chiqmaydi", "Printer \"Не подключен\" yoki o'chiq", "USB kabel va quvvatni tekshiring, keyin qayta urining"],
@@ -120,7 +130,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-amaliy", "6-Qism", "Amaliy topshiriq",
+    "sec-amaliy", "7-Qism", "Amaliy topshiriq",
     "Har bir talaba o'z variantini oladi (4 variant). Quyida fayllar va tarqatma.",
     downloads([
         ("namuna/Namuna_hisobot.docx", "Namuna_hisobot.docx", "Word, 2 bet"),
@@ -133,7 +143,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-reja", "7-Qism • Faqat o'qituvchi", "Dars rejasi (2 soat, 90 daqiqa)",
+    "sec-reja", "8-Qism • Faqat o'qituvchi", "Dars rejasi (2 soat, 90 daqiqa)",
     "Har bir blokda o'qituvchi ko'rsatadi, talaba darhol o'zi takrorlaydi.",
     table(["Daqiqa", "Blok", "O'qituvchi", "Talaba"], [
         ["0-10", "Kirish", "Ctrl + P ni ko'rsatadi, to'rtta tekshiruvni aytadi", "Word'da namunani ochib, oynani ko'radi"],
@@ -147,7 +157,7 @@ S.append(section(
 ))
 
 S.append(section(
-    "sec-baho", "8-Qism • Faqat o'qituvchi", "Baholash mezoni",
+    "sec-baho", "9-Qism • Faqat o'qituvchi", "Baholash mezoni",
     "Har bir variantda 5 ta vazifa. Baho shu bo'yicha qo'yiladi.",
     table(["Baho", "Shart"], [
         ["5", "5 ta vazifa to'liq, PDF fayllar to'g'ri nom bilan saqlangan, savollarga javob to'g'ri"],
@@ -185,9 +195,9 @@ QUIZ = [
 for q in QUIZ:
     assert isinstance(q["o"], list) and 0 <= q["a"] < len(q["o"]), q["q"]
 
-CHIPS = [("sec-umumiy", "1. Tekshiruvlar", False), ("sec-word", "2. Word", False), ("sec-excel", "3. Excel", False),
-         ("sec-pdf", "4. PDF", False), ("sec-xato", "5. Xatolar", False), ("sec-amaliy", "6. Amaliy ish", False),
-         ("sec-reja", "7. Dars rejasi", True), ("sec-baho", "8. Baholash", True)]
+CHIPS = [("sec-umumiy", "1. Tekshiruvlar", False), ("sec-panel", "2. Tugmalar", False), ("sec-word", "3. Word", False),
+         ("sec-excel", "4. Excel", False), ("sec-pdf", "5. PDF", False), ("sec-xato", "6. Xatolar", False),
+         ("sec-amaliy", "7. Amaliy ish", False), ("sec-reja", "8. Dars rejasi", True), ("sec-baho", "9. Baholash", True)]
 
 PAGE = {
     "n": 19, "title": "Hujjatlarni printerdan chop etish", "short": "Chop etish",
@@ -196,7 +206,7 @@ PAGE = {
     "hero_title": "<span>Hujjatni</span> printerdan chop etish: Word, Excel, PDF",
     "hero_desc": "Chop etish oynasi hamma dasturda bir xil: <strong>Ctrl + P</strong>. Dars davomida printer va nusxa sonini tanlaysiz, kerakli betlarni ajratasiz, Excel jadvalini bitta betga sig'dirasiz va hujjatdan PDF fayl yasaysiz. Hamma rasm haqiqiy dasturdan olingan.",
     "desc": "Word, Excel va PDF hujjatlarni printerdan chop etish, bet oralig'i, nusxa soni, Excel jadvalini bitta betga sig'dirish, Microsoft Print to PDF.",
-    "color": "#38bdf8", "icon": ICON, "chips": CHIPS, "sections": S, "quiz": QUIZ, "quiz_num": "9-Qism",
+    "color": "#38bdf8", "icon": ICON, "chips": CHIPS, "sections": S, "quiz": QUIZ, "quiz_num": "10-Qism",
 }
 
 VARIANTS = [
