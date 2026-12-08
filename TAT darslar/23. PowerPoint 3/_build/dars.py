@@ -6,8 +6,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT.parent / "_build"))
+sys.path.insert(0, str(ROOT.parent / "19. Chop etish" / "_build"))
 from qolip import (build_page, callout, crumb, downloads, kc, section, shot, shots, steps, table)  # noqa: E402
 from tarqatma import make_pdf  # noqa: E402
+from panel import PPT, PPT_SITUATIONS, PPT_SIZE, widget  # noqa: E402
 
 ICON = '<polygon points="5 3 19 12 5 21 5 3"/>'
 
@@ -109,7 +111,12 @@ S.append(section(
     shot("exp-2-video.jpg", "<b>12-rasm.</b> \"Создать видео\": sifat (Full HD 1080p), har bir slayd uchun vaqt (5 soniya) tanlanadi.") +
     '<h3 style="margin:1.4rem 0 0.4rem">Qog\'ozga chiqarish (19-dars bilan bog\'liq)</h3>' +
     '<p class="section-desc">Slaydlarni chop etganda ularning har birini alohida varaqqa emas, <b>bir varaqqa 3, 4 yoki 6 tadan</b> joylashtirish qulay: qog\'oz tejaladi va tomoshabinga qo\'lyozma uchun joy qoladi.</p>' +
-    shot("exp-3-pechat-maket.jpg", "<b>13-rasm.</b> \"Файл > Печать\" ichida \"Раздаточные материалы\": 1, 2, 3, 4, 6, 9 slayd bir varaqda. Printer sifatida PDF printeri tanlansa, natija PDF fayl bo'ladi.")
+    shot("exp-3-pechat-maket.jpg", "<b>13-rasm.</b> \"Файл > Печать\" ichida \"Раздаточные материалы\": 1, 2, 3, 4, 6, 9 slayd bir varaqda. Printer sifatida PDF printeri tanlansa, natija PDF fayl bo'ladi.") +
+    "<h3 style=\"margin:1.6rem 0 0.4rem\">PowerPoint chop etish paneli: har bir tugma nima qiladi</h3>" +
+    "<p class=\"section-desc\">Tugmani bosing: vazifasi, hayotiy misollar va maslahat chiqadi. Bu panel Word va Excel'nikiga o'xshaydi, lekin unda <b>slayd maketi</b> (bir varaqqa nechta slayd) va slayd oralig'i bor.</p>" +
+    widget("ppt", "images/panel-powerpoint.png", PPT_SIZE, PPT, "PowerPoint chop etish paneli") +
+    "<h3 style=\"margin:1.4rem 0 0.4rem\">Taqdimotda vaziyatga qarab qaysi sozlama</h3>" +
+    table(["Vaziyat", "Nimalarni tanlaysiz"], PPT_SITUATIONS)
 ))
 
 S.append(section(

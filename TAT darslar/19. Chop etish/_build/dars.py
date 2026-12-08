@@ -8,7 +8,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT.parent / "_build"))
 from qolip import (I_CHECK, I_CLOCK, build_page, callout, crumb, downloads, kc, section, shot, shots, steps, table)  # noqa: E402
 from tarqatma import make_pdf  # noqa: E402
-from panel import SITUATIONS, widget  # noqa: E402
+from panel import (EXCEL, EXCEL_SITUATIONS, EXCEL_SIZE, SITUATIONS, WORD, WORD_SIZE, widget)  # noqa: E402
 
 ICON = '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'
 
@@ -32,7 +32,7 @@ S.append(section(
 S.append(section(
     "sec-panel", "2-Qism", "Chop etish paneli: har bir tugma nima qiladi",
     "Quyida Word'ning chop etish paneli. <strong>Tugmani bosing</strong>: nima qilishi, hayotiy misollar va maslahat chiqadi. Excel, PowerPoint va PDF dasturlarida ham panel shunga o'xshash.",
-    widget() +
+    widget("word", "images/panel-pechat.png", WORD_SIZE, WORD, "Word chop etish paneli") +
     '<h3 style="margin:1.4rem 0 0.4rem">Vaziyatga qarab qaysi sozlama</h3>' +
     table(["Vaziyat", "Nimalarni tanlaysiz"], SITUATIONS) +
     callout("good", "Bosishdan oldin <b>yuqoridan pastga</b> bir marta ko'z yugurtiring: printer, nusxa, betlar, yo'nalish, o'lcham, maydon, bir varaqdagi bet soni. Shu odat ko'p qog'oz va vaqtni tejaydi.")
@@ -78,7 +78,12 @@ S.append(section(
         ["Вписать все строки на одну страницу", "Juda kam ishlatiladi: qatorlar kam, ustunlar ko'p bo'lsa"],
     ]) +
     callout("", "Jadval juda keng bo'lsa, avval <b>Альбомная ориентация</b> (varaq yotiq) ni tanlang, keyin masshtabni sozlang. Jadval ko'p betga chiqsa, sarlavha har betda takrorlanishi uchun: " +
-            crumb("Разметка страницы", "Печатать заголовки"))
+            crumb("Разметка страницы", "Печатать заголовки")) +
+    '<h3 style="margin:1.6rem 0 0.4rem">Excel chop etish paneli: har bir tugma nima qiladi</h3>' +
+    "<p class=\"section-desc\">Excel paneli Word'nikiga o'xshaydi, lekin unda <b>masshtab</b>, \"Страницы\" (dan - gacha) va \"Напечатать активные листы\" kabi Excel uchun xos tugmalar bor. Tugmani bosing.</p>" +
+    widget("excel", "images/panel-excel.png", EXCEL_SIZE, EXCEL, "Excel chop etish paneli", css=False) +
+    "<h3 style=\"margin:1.4rem 0 0.4rem\">Excel'da vaziyatga qarab qaysi sozlama</h3>" +
+    table(["Vaziyat", "Nimalarni tanlaysiz"], EXCEL_SITUATIONS)
 ))
 
 S.append(section(
