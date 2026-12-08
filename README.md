@@ -25,7 +25,11 @@ Ushbu platforma talabalar va o'qituvchilar uchun mo'ljallangan bo'lib, 100% offl
 - 24-Dars: Google Chrome, Opera GX va Telegram Desktop.
 - 25-Dars: Sun'iy intellekt (Gemini, ChatGPT, Claude, DeepSeek): so'rov yozish, OCR va boshqa shablonlar, xavfsizlik.
   19-25-darslar `TAT darslar/_build/qolip.py` qolipi bilan yig'iladi: har bir papkada `_build/dars.py` va haqiqiy dasturlardan olingan skrinshotlar (`images/shots`).
-- Yakuniy ishlar uchun 35 variantli tarqatma: Excel 18-dars (`18-dars. Yakuniy ish/18-dars - 35 variantli tarqatma (talabaga).pdf`, `yasash_35.py`) va PowerPoint 23-dars (`23. PowerPoint 3/tarqatma/`, `_build/variantlar_35.py`); o'qituvchi uchun javoblar va ro'yxat xlsx fayllari shu yerda.
+- Yakuniy ishlar uchun 35 variant (ko'rsatmasiz, oddiy jadval va bitta qator izoh):
+  - Word 11-dars: `11. .../tarqatma/11-dars - 35 variantli yakuniy ish (talabaga).pdf` (`_build/variantlar_35.py`), havola `/11-dars-35`.
+  - Excel 18-dars: `18-dars. Yakuniy ish/18-dars - 35 variantli tarqatma (talabaga).pdf`, tayyor xlsx fayllar `18-dars - tayyor fayllar/` va zip (`yasash_35.py`), havolalar `/18-dars-35`, `/18-dars-fayllar`.
+  - PowerPoint 23-dars: 35 ta taqdimot mavzusi jadvali, bitta bet (`23. PowerPoint 3/tarqatma/`, `_build/variantlar_35.py`), havola `/23-dars-35`.
+  - O'qituvchi uchun javoblar va ro'yxat xlsx fayllari shu papkalarda.
 - O'yin markazi: "Kompyuter ustasi" — sichqoncha va klaviatura bo'yicha 7 bosqichli o'yin (nishon arenasi, basketbol, sudrab tashlash, scroll, tez yozish, tezkor tugmalar), ball, yulduz va sertifikat.
 - Word amaliyoti: MS Word bo'yicha 6 ta to'liq amaliy mashg'ulot darslari va tarqatma materiallar (PDF).
 - Testlar banki: 200 ta saralangan test savollari (JSON, Excel, MyTestX va matnli formatlarda).

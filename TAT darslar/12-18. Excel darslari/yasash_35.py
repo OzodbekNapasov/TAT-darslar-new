@@ -2,13 +2,16 @@
 """Excel 18-dars (yakuniy ish): 35 ta variant.
 
 Natija (18-dars papkasida):
-  18-dars - 35 variantli tarqatma (talabaga).pdf     A4, o'rtasidan qirqiladi: yuqorida 1-, pastda 2-variant
+  18-dars - 35 variantli tarqatma (talabaga).pdf     A4 ikki yarim: mavzu, jadval va bitta qator izoh (ko'rsatmasiz)
   18-dars - 35 variant javoblari (o'qituvchi).xlsx   har bir variant uchun kutilgan natijalar va ma'lumotlar
+  18-dars - tayyor fayllar/18-variant-NN.xlsx       ma'lumot kiritilgan tayyor fayl (formula va formatsiz)
+  18-dars - tayyor fayllar (35 variant).zip         shu 35 fayl bitta arxivda
 Ishga tushirish:  python yasash_35.py
 Tasodifiy sonlar har doim bir xil chiqadi (seed), shuning uchun qayta yaratish xavfsiz.
 """
 import random
 import sys
+import zipfile
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -83,21 +86,33 @@ def make_variant(k, spec):
 
 def card_variant(v):
     k = v["k"]
-    tbl = ('<table class="dt"><tr><th>№</th><th>Nomi</th><th>Narxi (so\'m)</th><th>Soni</th></tr>' +
-           "".join(f'<tr><td class="n">{i}</td><td>{n}</td><td class="n">{som(p)}</td><td class="n">{q}</td></tr>'
-                   for i, (n, p, q, _) in enumerate(v["rows"], 1)) + "</table>")
+    tbl = ('<table class="dt"><tr><th>№</th><th>Nomi</th><th>Narxi (so\'m)</th><th>Soni</th><th>Jami (so\'m)</th></tr>' +
+           "".join(f'<tr><td class="n">{i}</td><td>{n}</td><td class="n">{som(p)}</td><td class="n">{q}</td><td class="e"></td></tr>'
+                   for i, (n, p, q, _) in enumerate(v["rows"], 1)) +
+           "".join(f'<tr><td></td><td colspan="3"><b>{t}</b></td><td class="e"></td></tr>'
+                   for t in ("Umumiy summa", "O'rtacha", "Eng katta", "Eng kichik")) + "</table>")
     return {
-        "intro": f"Mavzu: <b>{v['mavzu']}</b>. Jadvalni Excel'ga A3 dan boshlab kiriting (ustunlar: №, Nomi, Narxi, Soni, <b>Jami</b>).",
+        "mavzu": v["mavzu"],
         "extra": tbl,
-        "tasks": [
-            "<b>3 baho:</b> A1:E1 ni birlashtirib sarlavha yozing, chegara bering, narxga son formati bering. <b>E4: =C4*D4</b> yozib, E9 gacha torting (Jami).",
-            "<b>4 baho:</b> <b>E11: =СУММ(E4:E9)</b>, <b>E12: =СРЗНАЧ(E4:E9)</b>. Jadvalni Jami bo'yicha kamayish tartibida saralang.",
-            "<b>5 baho:</b> <b>E13: =МАКС(E4:E9)</b>, <b>E14: =МИН(E4:E9)</b>. Jami ustunida o'rtachadan katta summalarni qizil qiling.",
-            "<b>5 baho:</b> Nomi va Jami bo'yicha ustunli diagramma (Гистограмма) qo'shing, sarlavha yozing.",
-            f"Faylni <b>Familiya_18_{k}.xlsx</b> nomi bilan saqlang.",
-        ],
-        "answers": ["Umumiy summa (E11):", "Eng katta summa (E13):"],
+        "note": f"Jami = Narxi × Soni; СУММ, СРЗНАЧ, МАКС, МИН; ustunli diagramma. Fayl: <b>Familiya_18_{k}.xlsx</b>",
     }
+
+
+def ready_xlsx(v, path):
+    """Talabaga tayyor fayl: ma'lumot kiritilgan, formula va format yo'q."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = f"{v['k']}-variant"
+    ws.append([v["mavzu"]])
+    ws.append([])
+    ws.append(["№", "Nomi", "Narxi (so'm)", "Soni", "Jami (so'm)"])
+    for i, (n, p, q, _) in enumerate(v["rows"], 1):
+        ws.append([i, n, p, q])
+    for t, r in (("Umumiy summa", 11), ("O'rtacha", 12), ("Eng katta", 13), ("Eng kichik", 14)):
+        ws.cell(row=r, column=2, value=t)
+    for col, w in zip("ABCDE", [5, 24, 14, 8, 16]):
+        ws.column_dimensions[col].width = w
+    wb.save(path)
 
 
 def teacher_xlsx(vs, path):
@@ -136,6 +151,14 @@ def teacher_xlsx(vs, path):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     vs = [make_variant(k, T[k - 1]) for k in range(1, 36)]
-    pdf = make_pdf(OUT / "18-dars - 35 variantli tarqatma (talabaga).pdf", "18", "Excel: yakuniy amaliy ish", [card_variant(v) for v in vs])
+    pdf = make_pdf(OUT / "18-dars - 35 variantli tarqatma (talabaga).pdf", "18", "Excel: yakuniy amaliy ish",
+                   [card_variant(v) for v in vs], plain=True)
     teacher_xlsx(vs, OUT / "18-dars - 35 variant javoblari (o'qituvchi).xlsx")
+    rd = OUT / "18-dars - tayyor fayllar"
+    rd.mkdir(exist_ok=True)
+    for v in vs:
+        ready_xlsx(v, rd / f"18-variant-{v['k']:02d}.xlsx")
+    with zipfile.ZipFile(OUT / "18-dars - tayyor fayllar (35 variant).zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(rd.glob("*.xlsx")):
+            z.write(f, f.name)
     print("tayyor:", pdf.name)

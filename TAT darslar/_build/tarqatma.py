@@ -59,14 +59,37 @@ def card(dars, mavzu, k, v):
             % (dars, html.escape(mavzu), k, v["intro"], v.get("extra", ""), tasks, ans))
 
 
-def make_pdf(out_pdf, dars, mavzu, variants):
+PLAIN_CSS = """
+.pmavzu { font-size: calc(13pt * var(--s)); margin: 0 0 2mm; }
+.half table.dt { width: 100%; }
+.half table.dt td.e { min-width: 30mm; }
+.note { font-size: calc(11.5pt * var(--s)); margin: 1.5mm 0 0; }
+"""
+
+
+def plain_card(dars, mavzu, k, v):
+    """Izohsiz varaqcha: sarlavha, F.I.Sh., mavzu, jadval va bitta qator izoh."""
+    note = '<p class="note"><b>Izoh:</b> %s</p>' % v["note"] if v.get("note") else ""
+    return ('<div class="half"><div class="top"><span><b>%s-dars.</b> %s</span><span class="var">%d-variant</span></div>'
+            '<div class="who">F.I.Sh.: ____________________________ &nbsp; Guruh: ______ &nbsp; Sana: ________</div>'
+            '<p class="pmavzu">Mavzu: <b>%s</b></p>%s%s</div>'
+            % (dars, html.escape(mavzu), k, v["mavzu"], v.get("extra", ""), note))
+
+
+def make_pdf(out_pdf, dars, mavzu, variants, plain=False):
     out_pdf = Path(out_pdf)
     pages = []
+    mk = plain_card if plain else card
     for i in range(0, len(variants), 2):
-        halves = [card(dars, mavzu, i + j + 1, v) for j, v in enumerate(variants[i:i + 2])]
+        halves = [mk(dars, mavzu, i + j + 1, v) for j, v in enumerate(variants[i:i + 2])]
         pages.append('<div class="page">%s<div class="cut"><span>\u2702</span></div></div>' % "".join(halves))
     doc = ('<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>%s-dars variantlar</title><style>%s</style></head>'
-           '<body>%s%s</body></html>' % (dars, CSS, "".join(pages), FIT_JS))
+           '<body>%s%s</body></html>' % (dars, CSS + (PLAIN_CSS if plain else ""), "".join(pages), FIT_JS))
+    return html_to_pdf(doc, out_pdf)
+
+
+def html_to_pdf(doc, out_pdf):
+    out_pdf = Path(out_pdf)
     hp = Path(tempfile.mkdtemp()) / "varaqcha.html"
     hp.write_text(doc, encoding="utf-8")
     if EDGE:

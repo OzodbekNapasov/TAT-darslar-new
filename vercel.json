@@ -166,6 +166,16 @@
       "permanent": false
     },
     {
+      "source": "/18-dars-fayllar",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/18-dars.%20Yakuniy%20ish/18-dars%20-%20tayyor%20fayllar%20(35%20variant).zip",
+      "permanent": false
+    },
+    {
+      "source": "/11-dars-35",
+      "destination": "/TAT%20darslar/11.%20Rasmlar,%20shakllar,%20WordArt%20va%20kolontitul/tarqatma/11-dars%20-%2035%20variantli%20yakuniy%20ish%20(talabaga).pdf",
+      "permanent": false
+    },
+    {
       "source": "/23-dars-35",
       "destination": "/TAT%20darslar/23.%20PowerPoint%203/tarqatma/23-dars%20-%2035%20variantli%20yakuniy%20ish%20(talabaga).pdf",
       "permanent": false
