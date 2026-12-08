@@ -64,6 +64,10 @@ PLAIN_CSS = """
 .half table.dt { width: 100%; }
 .half table.dt td.e { min-width: 30mm; }
 .note { font-size: calc(11.5pt * var(--s)); margin: 1.5mm 0 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+table.dt td.f { background: #e3e3e3; }
+table.dt .fh { font-weight: normal; font-size: calc(10pt * var(--s)); }
+table.dt td.rn, table.dt tr.cl td { border: none; color: #555; font-size: calc(9pt * var(--s)); text-align: center; padding: 0 1mm; background: none; }
 """
 
 

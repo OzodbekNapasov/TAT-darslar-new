@@ -86,15 +86,19 @@ def make_variant(k, spec):
 
 def card_variant(v):
     k = v["k"]
-    tbl = ('<table class="dt"><tr><th>№</th><th>Nomi</th><th>Narxi (so\'m)</th><th>Soni</th><th>Jami (so\'m)</th></tr>' +
-           "".join(f'<tr><td class="n">{i}</td><td>{n}</td><td class="n">{som(p)}</td><td class="n">{q}</td><td class="e"></td></tr>'
-                   for i, (n, p, q, _) in enumerate(v["rows"], 1)) +
-           "".join(f'<tr><td></td><td colspan="3"><b>{t}</b></td><td class="e"></td></tr>'
-                   for t in ("Umumiy summa", "O'rtacha", "Eng katta", "Eng kichik")) + "</table>")
+    # Excel ko'rinishi: ustun harflari, qator raqamlari; formula kataklari bo'sh va kulrang, funksiya qavs ichida
+    rows = ['<tr class="cl"><td></td>' + "".join(f"<td>{c}</td>" for c in "ABCDE") + "</tr>",
+            '<tr><td class="rn">3</td><th>№</th><th>Nomi</th><th>Narxi (so\'m)</th><th>Soni</th>'
+            '<th>Jami (so\'m)<br><span class="fh">(C × D)</span></th></tr>']
+    rows += [f'<tr><td class="rn">{3 + i}</td><td class="n">{i}</td><td>{n}</td><td class="n">{som(p)}</td>'
+             f'<td class="n">{q}</td><td class="f"></td></tr>' for i, (n, p, q, _) in enumerate(v["rows"], 1)]
+    rows += ['<tr><td class="rn">10</td><td colspan="5" style="border:none"></td></tr>']
+    rows += [f'<tr><td class="rn">{r}</td><td></td><td colspan="3"><b>{t}</b> <span class="fh">({f})</span></td><td class="f"></td></tr>'
+             for r, t, f in ((11, "Umumiy summa", "СУММ"), (12, "O'rtacha", "СРЗНАЧ"), (13, "Eng katta", "МАКС"), (14, "Eng kichik", "МИН"))]
     return {
         "mavzu": v["mavzu"],
-        "extra": tbl,
-        "note": f"Jami = Narxi × Soni; СУММ, СРЗНАЧ, МАКС, МИН; ustunli diagramma. Fayl: <b>Familiya_18_{k}.xlsx</b>",
+        "extra": '<table class="dt">' + "".join(rows) + "</table>",
+        "note": f"kulrang kataklarga formula yoziladi, qaysi formula ekani qavs ichida; ustunli diagramma. Fayl: <b>Familiya_18_{k}.xlsx</b>",
     }
 
 

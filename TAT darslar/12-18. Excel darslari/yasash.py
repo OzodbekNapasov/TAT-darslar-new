@@ -13,6 +13,7 @@ import datetime as dt
 import html
 import math
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -84,6 +85,7 @@ class Varaq:
         self.extra = ""        # varaqchaga qo'shimcha HTML (savollar, diagramma eskizlari)
         self.card_rows = None  # varaqchada ko'rsatiladigan qatorlar (None = hammasi)
         self.card_note = ""
+        self.izoh = ""         # varaqchaning pastidagi bitta qator izoh (steps varaqchaga chiqmaydi)
 
     def put(self, r, c, v, val=None, fmt=None, bold=False, align=None):
         self.c[(r, c)] = dict(v=v, val=v if val is None else val, fmt=fmt, bold=bold, align=align)
@@ -170,6 +172,7 @@ def dars11():
                    "Jadvalni to'ldiring. Sanani kun.oy.yil ko'rinishida yozing (masalan 05.03.1985).",
                    "Ustunlar kengligini matnga moslang (ustun chegarasiga 2 marta bosing).",
                    f"Varaq nomini «{varaq}» qiling va faylni «Familiya_12-dars» nomi bilan saqlang."]
+        s.izoh = f"№ ustuni avtoto'ldirish bilan, sana kun.oy.yil ko'rinishida. Varaq nomi: {varaq}. Fayl: Familiya_12-dars."
         s.nazorat = [("Oxirgi № (A11)", "=A11", 8, "Avtoto'ldirish to'g'ri bo'lsa 8"),
                      ("Kiritilgan qatorlar", "=COUNTA(B4:B11)", 8, "B4:B11 to'ldirilgan"),
                      ("Sana sifatida kiritilgan", "=COUNT(C4:C11)", 8, "Sana matn bo'lib qolsa kamroq chiqadi")]
@@ -215,6 +218,7 @@ def dars12():
                    "Narxi ustuniga son formati bering: Формат ячеек → (все форматы) → # ##0 \"so'm\".",
                    "Sana ustuniga «Краткая дата» formatini bering.",
                    "Jadvalga «Все границы» chegarasini bering, sarlavha qatorini qalin qiling, ustunlarni moslang."]
+        s.izoh = "A1:E1 birlashtirilgan (shrift 14, qalin); A3:E11 Smart jadval (Ctrl+T); Narxi: so'm formati; sana: Краткая дата; Все границы."
         tot = sum(s.c[(r, 3)]["val"] for r in range(4, 12))
         s.nazorat = [("Qatorlar soni", "=COUNTA(A4:A11)", 8, "8 ta qator"),
                      ("Narxlar yig'indisi", "=SUM(C4:C11)", tot, "Narxlar son bo'lib kiritilgan bo'lsa to'g'ri chiqadi")]
@@ -279,6 +283,7 @@ def dars13():
                "E4 ga =D4/(C4*C4) yozing va E11 gacha torting. Qavsni unutmang!",
                "C ustuniga 2 ta, E ustuniga 1 ta kasr xona qoldiring (Уменьшить разрядность).",
                "Qavssiz =D4/C4*C4 yozib ko'ring — natija nega boshqacha?"]
+    s.izoh = "C ustunida 2 ta, E ustunida 1 ta kasr xona."
     s.nazorat = [("3-bemor TVI (E6)", "=ROUND(E6,1)", round(s.c[(6, 5)]["val"], 1), "Qavs to'g'ri qo'yilgan bo'lsa"),
                  ("8-bemor bo'yi, m (C11)", "=C11", s.c[(11, 3)]["val"], "=B11/100")]
     V.append(s)
@@ -341,6 +346,7 @@ def dars14():
                    "A13:F13 ni birlashtiring, «Ro'yxatdagilar soni:» yozing; G13: =СЧЁТЗ(A4:A11).",
                    "G14: =СЧЁТ(B4:F11)  (nechta son kiritilgan);  G15: =СУММ(G4:G11).",
                    "Formulani qo'lda yozish o'rniga fx tugmasidan (Мастер функций) ham foydalanib ko'ring."]
+        s.izoh = "O'rtacha ustunida 1 ta kasr xona."
         s.nazorat = [("Hafta jami (G15)", "=G15", jami, "Hamma sonlar yig'indisi"),
                      ("1-qator o'rtacha (H4)", "=ROUND(H4,1)", round(s.c[(4, 8)]["val"], 1), "СРЗНАЧ(B4:F4)"),
                      ("СЧЁТ natijasi (G14)", "=G14", 40, "8 qator × 5 kun")]
@@ -390,6 +396,8 @@ def dars15():
                            f"«{cols[cf[0]]}» ustunida {cf[3]} — qizil rangga bo'yang (Условное форматирование → Правила выделения ячеек).",
                            f"«{cols[dv_col]}» ustuniga ochiladigan ro'yxat qo'ying (Данные → Проверка данных → Список).",
                            "Sarlavhani qotiring: A4 ni tanlab Вид → Закрепить области."]
+                s.izoh = (f"Saralash: {cols[sort_col]}, {sort_text}. Filtr: {flt_text(cols, flt)} "
+                          f"Qizil: {cf[3]}. Ro'yxat: {cols[dv_col]} ustuni. Sarlavha qotiriladi (A4).")
                 s.extra = '<p class="javob">Filtr savoliga javob: ________ ta</p>'
                 V.append(s)
             else:
@@ -485,6 +493,8 @@ def dars16():
                    f"A{b.pr}:B{b.pr + len(pv)} bo'yicha doiraviy (Круговая) diagramma qo'shing, foizlarni ko'rsating (Подписи данных).",
                    f"G4:G{last} ga sparklayn qo'ying: Вставка → Спарклайны → График, diapazon B4:F{last}.",
                    "Sparklaynda eng yuqori nuqtani belgilang (Конструктор → Максимальная точка)."]
+        b.izoh = (f"{typ[0].upper() + typ[1:]} diagramma: {what}; doiraviy diagramma: A{b.pr}:B{b.pr + len(pv)}, foizlar bilan; "
+                  f"G4:G{last}: sparklayn (График), eng yuqori nuqta belgilangan. Diagrammalarga sarlavha.")
         b.nazorat = [("Doiraviy diagramma ma'lumoti jami", f"=SUM(B{b.pr + 1}:B{b.pr + len(pv)})", sum(pv), "Ma'lumot o'zgarmaganini tekshiradi")]
         b.extra = eskiz(b)
         b.card_rows, b.card_more = (1, last), False
@@ -598,13 +608,13 @@ def dars17():
         s.cf.append(("F4:F11", ">", round(sum(jami) / 8), "FFC7CE"))
         s.widths = {1: 5, 2: 20, 3: 18, 4: 17, 5: 12, 6: 16}
         s.charts.append(("bar17", dict(title=nom)))
-        s.card_hide = True     # nazorat ishi: varaqchada formula natijalari ko'rsatilmaydi
-        s.card_note = "F ustuni va F13:F16 kataklarini formulalar bilan o'zingiz hisoblaysiz."
         s.steps = ["A daraja («3»): jadvalni tuzing, A1:F1 ni birlashtiring, chegara bering, narxga son formati. F4: =D4*E4, F11 gacha torting.",
                    "B daraja («4»): F13: =СУММ(F4:F11), F14: =СРЗНАЧ(F4:F11). Jadvalni «Jami» bo'yicha kamayish tartibida saralang, filtr qo'ying.",
                    "C daraja («5»): F15: =МАКС(F4:F11), F16: =МИН(F4:F11). F ustunida o'rtachadan katta summalarni qizil qiling.",
                    "C daraja («5»): B va F ustunlari bo'yicha ustunli diagramma (Гистограмма) qo'shing, sarlavha yozing.",
                    "Faylni «Familiya_18-dars_" + str(k) + "-variant» nomi bilan saqlang."]
+        s.izoh = (f"\"Jami\" bo'yicha kamayish tartibida saralash, filtr; F ustunida o'rtachadan katta summalar qizil; "
+                  f"B va F bo'yicha ustunli diagramma. Fayl: Familiya_18-dars_{k}-variant.")
         s.nazorat = [("A: umumiy summa (F13)", "=F13", sum(jami), "F ustuni to'g'ri bo'lsa"),
                      ("B: o'rtacha (F14)", "=ROUND(F14,0)", math.floor(sum(jami) / 8 + 0.5), "СРЗНАЧ (Excel 0,5 ni yuqoriga yaxlitlaydi)"),
                      ("C: eng katta (F15)", "=F15", max(jami), "МАКС")]
@@ -762,9 +772,10 @@ table.x td.t { font-weight: bold; font-size: calc(14pt * var(--s)); text-align: 
 table.x td.rn, table.x tr.cl td { color: #555; font-size: calc(9pt * var(--s)); text-align: center; padding: 0 1mm; }
 table.x tr.cl td { height: calc(4mm * var(--s)); }
 .note { font-size: calc(11.5pt * var(--s)); font-style: italic; margin: 0 0 1.5mm; }
-.vz { font-size: calc(12.5pt * var(--s)); margin: 1.5mm 0 0; }
-.vz ol { margin: 0.5mm 0 0 5mm; padding: 0; }
-.vz li { margin-bottom: 0.8mm; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+table.x td.f { background: #e3e3e3; }
+table.x .fh { font-weight: normal; font-size: calc(10.5pt * var(--s)); }
+.iz { font-size: calc(12pt * var(--s)); margin: 1.5mm 0 0; }
 .javob { font-size: calc(12.5pt * var(--s)); margin: 1.5mm 0 0; }
 .eskiz { display: flex; gap: 4mm; margin: 0.5mm 0 1mm; }
 .dots { color: #000; }
@@ -796,9 +807,56 @@ def Q(t):
     return t.replace("«", '"').replace("»", '"')
 
 
+FN = {"SUM": "СУММ", "AVERAGE": "СРЗНАЧ", "MAX": "МАКС", "MIN": "МИН", "COUNT": "СЧЁТ", "COUNTA": "СЧЁТЗ"}
+
+
+def is_f(d):
+    return bool(d) and isinstance(d["v"], str) and d["v"].startswith("=")
+
+
+def hint(f, col=False):
+    """Formula qisqa ko'rinishi: =SUM(B4:F4) -> СУММ, =B4*C4 -> B × C (ustun uchun)."""
+    m = re.fullmatch(r"=([A-Z]+)\(.*\)", f)
+    if m and m.group(1) in FN:
+        return FN[m.group(1)]
+    body = f[1:]
+    terms = body.split("+")
+    if len(terms) > 3 and all(re.fullmatch(r"[A-Z]+\d+", t) for t in terms):
+        body = f"{terms[0]}+{terms[1]}+…+{terms[-1]}"
+    if col:
+        body = re.sub(r"([A-Z]+)\d+", r"\1", body)
+    for a, b in (("*", " × "), ("/", " / "), ("+", " + "), ("-", " − ")):
+        body = body.replace(a, b)
+    return body
+
+
+def formula_hints(s):
+    """Ustun bo'yicha takrorlanadigan formula -> sarlavhaga; yakka formula -> chapdagi yozuvga."""
+    add, colrun = {}, set()
+    for c in range(1, s.maxc + 1):
+        d = s.c.get((4, c))
+        if not is_f(d):
+            continue
+        pat = re.sub(r"\d+", "#", d["v"])
+        r = 4
+        while is_f(s.c.get((r, c))) and re.sub(r"\d+", "#", s.c[(r, c)]["v"]) == pat:
+            colrun.add((r, c)); r += 1
+        add[(3, c)] = hint(d["v"], col=True)
+    for (r, c), d in s.c.items():
+        if is_f(d) and (r, c) not in colrun:
+            for cc in range(c - 1, 0, -1):
+                lab = s.c.get((r, cc))
+                if lab and isinstance(lab["v"], str) and not is_f(lab):
+                    add[(r, cc)] = hint(d["v"])
+                    break
+    return add
+
+
 def card(s, dars, mavzu, k):
     r1, r2 = (1, s.maxr) if not s.card_rows else s.card_rows
     c2 = s.maxc
+    hints = formula_hints(s)
+    has_f = any(is_f(d) for d in s.c.values())
     in_box = lambda r, c: any(a <= r <= b and x <= c <= y for a, x, b, y in s.boxes)
     merged = {}
     for a, x, b, y in s.merges:
@@ -821,9 +879,13 @@ def card(s, dars, mavzu, k):
                 continue
             d = s.c.get((r, c))
             txt = html.escape(ko_rinish(d["val"], d["fmt"])) if d else ""
-            if d and getattr(s, "card_hide", False) and isinstance(d["v"], str) and d["v"].startswith("="):
-                txt = ""
             cls = []
+            if is_f(d):             # formula katagi: bo'sh, kulrang
+                txt = ""
+                cls.append("f")
+            if (r, c) in hints:
+                sep = "<br>" if r == 3 else " "
+                txt += f'{sep}<span class="fh">({html.escape(hints[(r, c)])})</span>'
             if in_box(r, c):
                 cls.append("b")
             if r == 1 and d:
@@ -832,20 +894,20 @@ def card(s, dars, mavzu, k):
                 cls.append("h")
             elif d and d["bold"]:
                 txt = f"<b>{txt}</b>"
-            if d and not isinstance(d["val"], str) and r != 1:
+            if d and not isinstance(d["val"], str) and r != 1 and not is_f(d):
                 cls.append("n")
             sp = f' colspan="{span}"' if span > 1 else ""
             tds.append(f'<td class="{" ".join(cls)}"{sp}>{txt}</td>')
         rows.append("<tr>" + "".join(tds) + "</tr>")
     if s.card_rows and getattr(s, "card_more", True):
         rows.append(f'<tr><td class="rn">…</td><td colspan="{c2}" class="note">… (jadval davom etadi)</td></tr>')
-    steps = "".join(f"<li>{html.escape(Q(t))}</li>" for t in s.steps)
     note = f'<p class="note">{html.escape(Q(s.card_note))}</p>' if s.card_note else ""
+    iz = (["Kulrang kataklarga formula yoziladi, qaysi formula ekani qavs ichida."] if has_f else []) + ([s.izoh] if s.izoh else [])
+    izoh = f'<p class="iz"><b>Izoh:</b> {html.escape(Q(" ".join(iz)))}</p>' if iz else ""
     return (f'<div class="half"><div class="top"><span><b>Excel. {dars}-dars.</b> {html.escape(mavzu)}</span>'
             f'<span class="var">{k}-variant</span></div>'
             f'<div class="who">F.I.Sh.: ______________________________ &nbsp; Guruh: ________ &nbsp; Sana: ___________</div>'
-            f'{note}<table class="x">{"".join(rows)}</table>{s.extra}'
-            f'<div class="vz"><b>Vazifa:</b><ol>{steps}</ol></div></div>')
+            f'{note}<table class="x">{"".join(rows)}</table>{s.extra}{izoh}</div>')
 
 
 def pdf(path, varaqlar, dars, mavzu):
