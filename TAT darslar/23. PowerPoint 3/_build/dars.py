@@ -139,6 +139,7 @@ S.append(section(
         ("namuna/Qol_yuvish_tayyor.pptx", "Qol_yuvish_tayyor.pptx", "Boshlang'ich fayl"),
         ("namuna/Qol_yuvish_animatsiya.pptx", "Qol_yuvish_animatsiya.pptx", "Tayyor namuna (animatsiya, o'tish, ssilka)"),
         ("tarqatma/23-dars - variantlar (talabaga).pdf", "4 variantli tarqatma", "A4, o'rtasidan qirqiladi"),
+        ("tarqatma/23-dars - 35 variantli yakuniy ish (talabaga).pdf", "35 variantli yakuniy ish", "Har bir talabaga alohida mavzu, 18 bet"),
     ])
 ))
 
@@ -164,7 +165,9 @@ S.append(section(
         ["4", "Beshtadan to'rttasi to'g'ri"],
         ["3", "Animatsiya va o'tish bor, ssilka yoki PDF yo'q"],
         ["2", "Faqat bittasi bajarilgan yoki ortiqcha effektlar bilan o'qib bo'lmaydi"],
-    ]),
+    ]) +
+    "<p class=\"section-desc\" style=\"margin-top:1rem\">Yakuniy ish uchun 35 variant: talaba jurnaldagi raqami bo'yicha variantni oladi. O'qituvchi ro'yxatida har bir variantning mavzusi, rasmi, ma'lumotlari va effektlari bor.</p>" +
+    downloads([("tarqatma/23-dars - 35 variant royxati (o'qituvchi).xlsx", "35 variant ro'yxati", "O'qituvchi uchun, xlsx")]),
     teacher=True, last=True
 ))
 

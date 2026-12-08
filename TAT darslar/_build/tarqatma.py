@@ -32,6 +32,10 @@ body { margin: 0; font-family: "Times New Roman", Times, serif; color: #000; }
 .ans { font-size: calc(12.5pt * var(--s)); margin: 2mm 0 0; line-height: 1.9; }
 .ans u { display: inline-block; min-width: 38mm; border-bottom: 1px solid #000; text-decoration: none; }
 .mark { font-size: calc(11pt * var(--s)); margin-top: 1.5mm; }
+table.dt { border-collapse: collapse; margin: 0 0 1.8mm; font-size: calc(12pt * var(--s)); }
+table.dt td, table.dt th { border: 1px solid #000; padding: 0.4mm 2.2mm; text-align: left; }
+table.dt th { background: #eee; }
+table.dt td.n { text-align: right; }
 """
 
 FIT_JS = """<script>
@@ -50,9 +54,9 @@ def card(dars, mavzu, k, v):
     ans = "".join("<div>%s <u></u></div>" % html.escape(a) for a in v.get("answers", []))
     return ('<div class="half"><div class="top"><span><b>%s-dars.</b> %s</span><span class="var">%d-variant</span></div>'
             '<div class="who">F.I.Sh.: ____________________________ &nbsp; Guruh: ______ &nbsp; Sana: ________</div>'
-            '<p class="intro">%s</p><ul class="task">%s</ul><div class="ans">%s</div>'
+            '<p class="intro">%s</p>%s<ul class="task">%s</ul><div class="ans">%s</div>'
             '<div class="mark">Baho (3 / 4 / 5): ______ &nbsp; O\u2018qituvchi imzosi: ____________</div></div>'
-            % (dars, html.escape(mavzu), k, v["intro"], tasks, ans))
+            % (dars, html.escape(mavzu), k, v["intro"], v.get("extra", ""), tasks, ans))
 
 
 def make_pdf(out_pdf, dars, mavzu, variants):

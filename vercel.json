@@ -161,6 +161,16 @@
       "permanent": false
     },
     {
+      "source": "/18-dars-35",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/18-dars.%20Yakuniy%20ish/18-dars%20-%2035%20variantli%20tarqatma%20(talabaga).pdf",
+      "permanent": false
+    },
+    {
+      "source": "/23-dars-35",
+      "destination": "/TAT%20darslar/23.%20PowerPoint%203/tarqatma/23-dars%20-%2035%20variantli%20yakuniy%20ish%20(talabaga).pdf",
+      "permanent": false
+    },
+    {
       "source": "/word",
       "destination": "/TAT%20darslar/WORD%206%20darsi/index.html",
       "permanent": false
