@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import zipfile
 from pathlib import Path
 
@@ -910,12 +911,49 @@ def card(s, dars, mavzu, k):
             f'{note}<table class="x">{"".join(rows)}</table>{s.extra}{izoh}</div>')
 
 
-def pdf(path, varaqlar, dars, mavzu):
+DL_CSS = """
+@media print { .dl { display: none !important; } }
+html:not([data-role="teacher"]) .teacher-only { display: none !important; }
+@media screen {
+  body { background: #e9ecef; }
+  .page { background: #fff; margin: 0 auto 8mm; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .dl { max-width: 210mm; margin: 0 auto; padding: 14px 16px 18px; font-family: Segoe UI, Arial, sans-serif; }
+  .dl h1 { font-size: 20px; margin: 0 0 4px; }
+  .dl p { margin: 0 0 10px; font-size: 14px; color: #444; }
+  .dl .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl a { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid #b8c2cc;
+          color: #12324f; text-decoration: none; font-size: 14px; }
+  .dl a:hover { background: #f3f7fb; }
+  .dl a.main { background: #1f6f43; border-color: #1f6f43; color: #fff; }
+  .dl a.teacher-only { border-style: dashed; }
+  .dl .back { background: none; border: none; padding: 0; color: #1f5f99; margin-bottom: 8px; }
+}
+"""
+
+ROLE_JS = ("<script>try{if(localStorage.getItem('tat-role')==='teacher')"
+           "document.documentElement.setAttribute('data-role','teacher');}catch(e){}</script>")
+
+
+def dl_bar(dars, mavzu, items):
+    """Ekrandagi yuklab olish paneli (chop etishda ko'rinmaydi). items: (fayl, yozuv, main, teacher)."""
+    links = "".join(
+        f'<a href="./{urllib.parse.quote(f)}" download class="{"main " if main else ""}{"teacher-only" if t else ""}">'
+        f'{html.escape(lab)}</a>' for f, lab, main, t in items)
+    return (f'<div class="dl"><a class="back" href="../../index.html">← Mundarija</a>'
+            f'<h1>Excel. {dars}-dars: {html.escape(mavzu)}</h1>'
+            f'<p>Quyida tarqatma (A4, o\'rtasidan qirqiladi) va shu darsning fayllari. Chop etish: Ctrl + P.</p>'
+            f'<div class="row">{links}</div></div>')
+
+
+def pdf(path, varaqlar, dars, mavzu, downloads=()):
     pages = []
     for i in range(0, len(varaqlar), 2):
         halves = [card(s, dars, mavzu, i + j + 1) for j, s in enumerate(varaqlar[i:i + 2])]
         pages.append(f'<div class="page">{"".join(halves)}<div class="cut"><span>✂</span></div></div>')
-    doc = f'<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>{dars}-dars variantlar</title><style>{CSS}</style></head><body>{"".join(pages)}{FIT_JS}</body></html>'
+    bar = dl_bar(dars, mavzu, downloads) if downloads else ""
+    doc = (f'<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+           f'<title>{dars}-dars variantlar</title>{ROLE_JS}<style>{CSS}{DL_CSS}</style></head>'
+           f'<body>{bar}{"".join(pages)}{FIT_JS}</body></html>')
     hp = path.with_suffix(".html")
     hp.write_text(doc, encoding="utf-8")
     if EDGE:
@@ -941,5 +979,13 @@ if __name__ == "__main__":
         excel(d / f"{dars}-dars - javoblar (o'qituvchi).xlsx", V, True)
         if start:
             excel(d / f"{dars}-dars - boshlang'ich fayl (talabaga).xlsx", start, False)
-        hp = pdf(d / f"{dars}-dars - variantlar (talabaga).pdf", V, dars, mavzu)
+        items = [(f"{dars}-dars - variantlar (talabaga).pdf", "Tarqatma, 4 variant (PDF)", True, False)]
+        if start:
+            items.append((f"{dars}-dars - boshlang'ich fayl (talabaga).xlsx", "Boshlang'ich fayl (xlsx)", False, False))
+        if dars == "18":
+            items += [("18-dars - 35 variantli tarqatma (talabaga).pdf", "Tarqatma, 35 variant (PDF)", True, False),
+                      ("18-dars - tayyor fayllar (35 variant).zip", "35 variant: tayyor xlsx fayllar (zip)", False, False),
+                      ("18-dars - 35 variant javoblari (o'qituvchi).xlsx", "35 variant javoblari (o'qituvchi)", False, True)]
+        items.append((f"{dars}-dars - javoblar (o'qituvchi).xlsx", "Javoblar, 4 variant (o'qituvchi)", False, True))
+        hp = pdf(d / f"{dars}-dars - variantlar (talabaga).pdf", V, dars, mavzu, items)
         print(dars, "->", d.name, "| html:", hp.name)
