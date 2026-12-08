@@ -105,7 +105,7 @@ export function TheorySection() {
               </div>
               <div className="mt-4 border-t border-line/60 pt-3">
                 <p className="text-[11px] text-fg-subtle">
-                  🏥 <strong className="text-fg">Tibbiyotda:</strong> {z.role}
+                  <strong className="text-fg">Tibbiyotda:</strong> {z.role}
                 </p>
               </div>
             </div>
@@ -196,7 +196,7 @@ export function TheorySection() {
               <strong className="text-fg">DPI (Dots Per Inch)</strong> — sichqoncha jismonan 1 dyuym siljiganida kursor ekranda necha piksel harakatlanishini belgilovchi sezgirlik ko‘rsatkichidir.
             </p>
             <div className="rounded-xl border border-teal-edge bg-teal-tint/50 p-3 text-xs text-teal-ink">
-              🏥 <strong className="text-teal-900 dark:text-teal-200">Tibbiy amaliyotda:</strong> Rentgen, kompyuter tomografiyasi (KT) va MRT tasvirlarini tahlil qilishda yuqori DPI (1600–3200) mikroskopik o‘choqlarni xatosiz belgilash uchun juda muhimdir.
+              <strong className="text-teal-900 dark:text-teal-200">Tibbiy amaliyotda:</strong> Rentgen, kompyuter tomografiyasi (KT) va MRT tasvirlarini tahlil qilishda yuqori DPI (1600–3200) mikroskopik o‘choqlarni xatosiz belgilash uchun juda muhimdir.
             </div>
           </div>
         </div>

@@ -1315,7 +1315,7 @@ export default function MedicalInformaticsApp() {
                     </div>
 
                     <div className="mt-4 p-3 bg-blue-tint-strong/70 rounded-xl text-xs text-blue-ink font-medium">
-                      {"💡 Eslatma: Yuklanish jarayonida tugmalarni ketma-ket qayta bosish tizim qotishiga olib keladi."}
+                      {"Eslatma: Yuklanish jarayonida tugmalarni ketma-ket qayta bosish tizim qotishiga olib keladi."}
                     </div>
                   </div>
 
@@ -1352,7 +1352,7 @@ export default function MedicalInformaticsApp() {
                     </div>
 
                     <div className="mt-4 p-3 bg-rose-tint-strong/80 rounded-xl text-xs text-rose-ink font-bold">
-                      {"⚠️ Qat'iyan taqiqlanadi: Elektr vilkasini rozetkadan sug'urib o'chirish bemorlar bazasini shikastlaydi!"}
+                      {"Qat'iyan taqiqlanadi: Elektr vilkasini rozetkadan sug'urib o'chirish bemorlar bazasini shikastlaydi!"}
                     </div>
                   </div>
 
@@ -1543,7 +1543,7 @@ export default function MedicalInformaticsApp() {
                     )}
 
                     <div className="p-4 bg-canvas rounded-xl border border-line text-xs text-fg-muted">
-                      {"💡 Sinab ko'rish: Yuqoridagi sichqoncha qismlarini bosing va har bir qismning mohiyatini eslab qoling."}
+                      {"Sinab ko'rish: Yuqoridagi sichqoncha qismlarini bosing va har bir qismning mohiyatini eslab qoling."}
                     </div>
                   </div>
 
@@ -2394,7 +2394,7 @@ export default function MedicalInformaticsApp() {
                         </div>
 
                         <div className="on-dark mt-3 text-[11px] text-slate-300 flex items-center gap-1.5 bg-slate-900/90 p-2 rounded-lg border border-slate-800">
-                          <span className="text-emerald-400 font-bold">💡 Eslatma:</span>
+                          <span className="text-emerald-400 font-bold">Eslatma:</span>
                           <span>{"Klaviaturadagi haqiqiy tugmalarni bosganda ham aynan shu 3 ta yashil chiroq yonadi yoki o'chadi."}</span>
                         </div>
                       </div>
@@ -2435,19 +2435,19 @@ export default function MedicalInformaticsApp() {
 
                         <div className="space-y-2 text-xs sm:text-sm text-fg-muted">
                           <div className="p-2.5 bg-surface rounded-xl border border-line">
-                            <strong className="text-emerald-ink block mb-0.5">{"🟢 Yoniq bo'lsa (Tavsiya etiladi):"}</strong>
+                            <strong className="text-emerald-ink block mb-0.5">{"Yoniq bo'lsa (Tavsiya etiladi):"}</strong>
                             {"Klaviaturaning o'ng tomonidagi kalkulyator bloki (0-9, +, -, /, *) raqamlarni terish rejimida ishlaydi. Qon bosimi (120/80), puls (74), harorat (36.6) kabilarni bir qo'l bilan 3 barobar tez kiritasiz."}
                           </div>
 
                           <div className="p-2.5 bg-surface rounded-xl border border-line">
-                            <strong className="text-rose-ink block mb-0.5">{"🔴 O'chiq bo'lsa:"}</strong>
+                            <strong className="text-rose-ink block mb-0.5">{"O'chiq bo'lsa:"}</strong>
                             {"Raqamlar yozilmaydi! Tugmalar strelka va navigatsiya bo'lib qoladi (8 - tepaga, 2 - pastga, 4 - chapga)."}
                           </div>
                         </div>
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-line text-[11px] font-semibold text-blue-ink">
-                        {"⚠️ Shifoxonadagi eng ko'p savol: \"Kompyuterim nega raqam yozmayapti?\" — Javob: Num Lock chirog'i o'chgan bo'ladi!"}
+                        {"Shifoxonadagi eng ko'p savol: \"Kompyuterim nega raqam yozmayapti?\" — Javob: Num Lock chirog'i o'chgan bo'ladi!"}
                       </div>
                     </div>
 
@@ -2481,7 +2481,7 @@ export default function MedicalInformaticsApp() {
 
                         <div className="space-y-2 text-xs sm:text-sm text-fg-muted">
                           <div className="p-2.5 bg-surface rounded-xl border border-line">
-                            <strong className="text-indigo-ink block mb-0.5">{"🟢 Yoniq bo'lsa:"}</strong>
+                            <strong className="text-indigo-ink block mb-0.5">{"Yoniq bo'lsa:"}</strong>
                             {"Yozilayotgan barcha harflar doimiy KATTA (BOSH) harflar bilan yoziladi. Masalan: "}
                             <span className="font-bold text-indigo-ink font-mono">{"ISMOILOV ANVAR, EKG, MRT, COVID-19, O'RVI"}</span>.
                           </div>
@@ -2496,7 +2496,7 @@ export default function MedicalInformaticsApp() {
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-line text-[11px] font-semibold text-indigo-ink">
-                        {"💡 Maslahat: Login va parol kiritayotganda Caps Lock yoniq qolmasligiga qat'iy e'tibor bering!"}
+                        {"Maslahat: Login va parol kiritayotganda Caps Lock yoniq qolmasligiga qat'iy e'tibor bering!"}
                       </div>
                     </div>
 
@@ -2530,7 +2530,7 @@ export default function MedicalInformaticsApp() {
 
                         <div className="space-y-2 text-xs sm:text-sm text-fg-muted">
                           <div className="p-2.5 bg-surface rounded-xl border border-line">
-                            <strong className="text-purple-ink block mb-0.5">{"🟢 Yoniq bo'lsa:"}</strong>
+                            <strong className="text-purple-ink block mb-0.5">{"Yoniq bo'lsa:"}</strong>
                             {"Excel va tibbiy jadvallarda kursor katakda turgan holda butun jadvalni strelkalar orqali varaqlash (ekran bo'ylab surish) imkonini beradi."}
                           </div>
 
@@ -2542,7 +2542,7 @@ export default function MedicalInformaticsApp() {
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-line text-[11px] font-semibold text-purple-ink">
-                        {"📊 Tibbiy jadvallarda: Katta hajmli bemorlar hisobotlarini ko'rishda ishlatiladi."}
+                        {"Tibbiy jadvallarda: Katta hajmli bemorlar hisobotlarini ko'rishda ishlatiladi."}
                       </div>
                     </div>
 
@@ -2578,7 +2578,7 @@ export default function MedicalInformaticsApp() {
                               numLockOn ? 'bg-teal-900 text-teal-200 border-teal-600' : 'bg-rose-950 text-rose-300 border-rose-800'
                             }`}
                           >
-                            {numLockOn ? '+ 120/80 (Bosim)' : '⚠️ Raqam yozmaydi!'}
+                            {numLockOn ? '+ 120/80 (Bosim)' : 'Raqam yozmaydi!'}
                           </button>
                           <button
                             onClick={() => handleSimulateKeyClick(numLockOn ? '36.6' : '[Strelka pastga]')}
@@ -2586,7 +2586,7 @@ export default function MedicalInformaticsApp() {
                               numLockOn ? 'bg-teal-900 text-teal-200 border-teal-600' : 'bg-rose-950 text-rose-300 border-rose-800'
                             }`}
                           >
-                            {numLockOn ? '+ 36.6 °C (Harorat)' : '⚠️ Navigatsiya'}
+                            {numLockOn ? '+ 36.6 °C (Harorat)' : 'Navigatsiya'}
                           </button>
                         </div>
 
@@ -2606,8 +2606,8 @@ export default function MedicalInformaticsApp() {
                           {capsLockOn ? indicatorTestText.toUpperCase() : indicatorTestText}
                         </p>
                         <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] text-fg-subtle">
-                          <span>{capsLockOn ? "🔠 CAPS YONIQ: Barcha harflar KATTA" : "🔡 CAPS O'CHIQ: Standart harflar"}</span>
-                          <span>{numLockOn ? "🔢 NUM YONIQ: Raqamlar faol" : "❌ NUM O'CHIQ: Raqamlar o'chiq"}</span>
+                          <span>{capsLockOn ? "CAPS YONIQ: Barcha harflar KATTA" : "CAPS O'CHIQ: Standart harflar"}</span>
+                          <span>{numLockOn ? "NUM YONIQ: Raqamlar faol" : "NUM O'CHIQ: Raqamlar o'chiq"}</span>
                         </div>
                       </div>
                     </div>
@@ -2916,7 +2916,7 @@ export default function MedicalInformaticsApp() {
                       }}
                       className="text-xs font-bold text-cyan-400 hover:text-cyan-300 underline cursor-pointer"
                     >
-                      {"🖱️ Sichqonchaning o'ng tugmasini bosishni sinab ko'rish"}
+                      {"Sichqonchaning o'ng tugmasini bosishni sinab ko'rish"}
                     </button>
 
                     {contextSuccessMsg && (

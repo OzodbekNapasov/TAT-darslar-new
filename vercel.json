@@ -86,6 +86,46 @@
       "permanent": false
     },
     {
+      "source": "/12-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/12-dars.%20Tanishuv/12-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/13-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/13-dars.%20Formatlash/13-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/14-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/14-dars.%20Sodda%20formulalar/14-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/15-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/15-dars.%20Funksiyalar/15-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/16-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/16-dars.%20Filtr%20va%20saralash/16-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/17-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/17-dars.%20Diagrammalar/17-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/18-dars",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/18-dars.%20Yakuniy%20ish/18-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
+      "source": "/excel",
+      "destination": "/TAT%20darslar/12-18.%20Excel%20darslari/12-dars.%20Tanishuv/12-dars%20-%20variantlar%20(talabaga).html",
+      "permanent": false
+    },
+    {
       "source": "/word",
       "destination": "/TAT%20darslar/WORD%206%20darsi/index.html",
       "permanent": false

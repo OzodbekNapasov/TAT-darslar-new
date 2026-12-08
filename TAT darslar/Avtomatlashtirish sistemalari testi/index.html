@@ -99,7 +99,7 @@ function runQuiz(list, opts){
         if (done && exam && k===p) c="sel";
         return `<button class="opt ${c}" data-k="${k}" ${done && !exam ? "disabled":""}><b>${L[k]})</b><span>${esc(o)}</span></button>`;
       }).join("")}
-      ${done && !exam ? `<div class="izoh">${p===s.ans ? "✅ To'g'ri." : "❌ Noto'g'ri. To'g'ri javob: <b>"+L[s.ans]+"</b>."} ${esc(s.izoh)}</div>` : ""}
+      ${done && !exam ? `<div class="izoh">${p===s.ans ? "To'g'ri." : "Noto'g'ri. To'g'ri javob: <b>"+L[s.ans]+"</b>."} ${esc(s.izoh)}</div>` : ""}
       <div class="row" style="justify-content:space-between;margin-top:14px">
         <button class="btn gh" id="prev" ${st.i===0?"disabled":""}>← Oldingi</button>
         <span class="meta">${exam ? `Javob berildi: ${answered}` : `To'g'ri: ${correct} / ${answered}`}</span>
@@ -141,7 +141,7 @@ function runQuiz(list, opts){
       ${bad.length ? `<div class="card list"><h3 style="margin-top:0">Xato javoblar</h3>${bad.map(({s,p})=>`
         <div class="item"><div><b>№${s.id}.</b> ${esc(s.q)}</div>
         ${p!==null?`<div style="color:var(--er)">Sizning javobingiz: ${esc(s.opts[p])}</div>`:`<div class="meta">Javob berilmagan</div>`}
-        <div class="ans">✔ ${esc(s.opts[s.ans])}</div><div class="meta">${esc(s.izoh)}</div></div>`).join("")}</div>` : ""}`;
+        <div class="ans">${esc(s.opts[s.ans])}</div><div class="meta">${esc(s.izoh)}</div></div>`).join("")}</div>` : ""}`;
     document.getElementById("again").onclick = opts.restart;
     const r = document.getElementById("redo");
     if (r) r.onclick = () => runQuiz(bad.map(x=>mix(x.s)), {exam:false, restart: opts.restart});
@@ -199,7 +199,7 @@ const views = {
       box.className = "card list" + (document.getElementById("hide").checked ? " hid" : "");
       const list = S.filter(s => (!t || s.topic===t) && (!qs || (s.q+" "+s.opts[s.ans]).toLowerCase().includes(qs)));
       box.innerHTML = list.map(s => `<div class="item"><div><b>${s.id}.</b> ${esc(s.q)} <span class="tag">${esc(s.topic)}</span></div>
-        <div class="ans" title="Ko'rish uchun bosing">✔ ${esc(s.opts[s.ans])}</div><div class="meta">${esc(s.izoh)}</div></div>`).join("") || "<p class='meta'>Topilmadi</p>";
+        <div class="ans" title="Ko'rish uchun bosing">${esc(s.opts[s.ans])}</div><div class="meta">${esc(s.izoh)}</div></div>`).join("") || "<p class='meta'>Topilmadi</p>";
       box.querySelectorAll(".ans").forEach(a => a.onclick = () => a.style.filter = "none");
     };
     ["t","qs","hide"].forEach(id => document.getElementById(id).oninput = draw);

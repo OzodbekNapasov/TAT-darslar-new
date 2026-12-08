@@ -108,7 +108,7 @@ export function CursorLab() {
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-fg-muted">{c.desc}</p>
               <div className="mt-3 rounded-lg border border-line bg-canvas px-2.5 py-1 text-[10px] font-medium text-fg-subtle">
-                🏥 <span className="font-semibold text-fg">Tibbiyotda:</span> {c.medicalUse}
+                <span className="font-semibold text-fg">Tibbiyotda:</span> {c.medicalUse}
               </div>
             </div>
           );

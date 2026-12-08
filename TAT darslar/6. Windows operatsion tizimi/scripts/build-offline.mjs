@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {cpSync, existsSync, mkdirSync, rmSync, writeFileSync, readdirSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, rmSync, writeFileSync, readdirSync, readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -31,12 +31,20 @@ for (const entry of readdirSync(EXPORT_DIR)) {
 }
 
 // Ensure 6-dars.html and test.html are also present at the top level of offline/
+// offline/ ichida bir pog'ona chuqurroq: mundarijaga qaytish havolasi ../../index.html bo'lishi kerak,
+// testdan darsga qaytish esa ./6-dars.html (offline/ ichida dars.html yo'q).
+const fixLinks = (src, dst) => {
+  const html = readFileSync(src, 'utf8')
+    .replaceAll('href="../index.html"', 'href="../../index.html"')
+    .replaceAll('href="./dars.html"', 'href="./6-dars.html"');
+  writeFileSync(dst, html);
+};
 if (existsSync(join(root, 'dars.html'))) {
-  cpSync(join(root, 'dars.html'), join(OUT_DIR, '6-dars.html'));
-  cpSync(join(root, 'dars.html'), join(OUT_DIR, 'index.html'));
+  fixLinks(join(root, 'dars.html'), join(OUT_DIR, '6-dars.html'));
+  fixLinks(join(root, 'dars.html'), join(OUT_DIR, 'index.html'));
 }
 if (existsSync(join(root, 'test.html'))) {
-  cpSync(join(root, 'test.html'), join(OUT_DIR, 'test.html'));
+  fixLinks(join(root, 'test.html'), join(OUT_DIR, 'test.html'));
 }
 if (existsSync(join(root, 'images'))) {
   cpSync(join(root, 'images'), join(OUT_DIR, 'images'), {recursive: true});

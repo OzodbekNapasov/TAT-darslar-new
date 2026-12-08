@@ -791,6 +791,11 @@ FIT_JS = """<script>
 </script>"""
 
 
+def Q(t):
+    """Loyiha qoidasi: «...» ishlatilmaydi, faqat oddiy qo'shtirnoq."""
+    return t.replace("«", '"').replace("»", '"')
+
+
 def card(s, dars, mavzu, k):
     r1, r2 = (1, s.maxr) if not s.card_rows else s.card_rows
     c2 = s.maxc
@@ -834,8 +839,8 @@ def card(s, dars, mavzu, k):
         rows.append("<tr>" + "".join(tds) + "</tr>")
     if s.card_rows and getattr(s, "card_more", True):
         rows.append(f'<tr><td class="rn">…</td><td colspan="{c2}" class="note">… (jadval davom etadi)</td></tr>')
-    steps = "".join(f"<li>{html.escape(t)}</li>" for t in s.steps)
-    note = f'<p class="note">{html.escape(s.card_note)}</p>' if s.card_note else ""
+    steps = "".join(f"<li>{html.escape(Q(t))}</li>" for t in s.steps)
+    note = f'<p class="note">{html.escape(Q(s.card_note))}</p>' if s.card_note else ""
     return (f'<div class="half"><div class="top"><span><b>Excel. {dars}-dars.</b> {html.escape(mavzu)}</span>'
             f'<span class="var">{k}-variant</span></div>'
             f'<div class="who">F.I.Sh.: ______________________________ &nbsp; Guruh: ________ &nbsp; Sana: ___________</div>'

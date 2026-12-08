@@ -21,3 +21,9 @@ GAS_INTEGRATION.md
 
 # Word darslari generatori (sayt uchun kerak emas)
 _build
+
+# Talabalar natijalari (F.I.O. va baholar) — saytga chiqmasligi kerak
+*.mtr
+*.mtf
+26-0*oraliq*.xlsx
+Natijalar*.mtr
