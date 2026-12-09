@@ -17,7 +17,7 @@ Ushbu platforma talabalar va o'qituvchilar uchun mo'ljallangan bo'lib, 100% offl
 - 9-Dars: Word'da matn kiritish, belgilash va rasmiy tibbiy hujjat talablari.
 - 10-Dars: Microsoft Word — Tezkor klavishlar va sichqoncha amallari (33 ta amal, interaktiv trenajyor va 20 talik nazorat testi).
 - 11-Dars: Word'da rasmlar, shakllar, WordArt va kolontitul (6 variantli tarqatma, trenajyor).
-- 12-18-Darslar: Microsoft Excel (har bir dars uchun 4 variantli tarqatma PDF va o'qituvchi uchun javoblar fayli):
+- 12-18-Darslar: Microsoft Excel (har birida interaktiv dars sahifasi `dars.html`, 4 variantli tarqatma PDF va o'qituvchi uchun javoblar fayli; sahifalar `12-18. Excel darslari/_build/build_dars.py` bilan yig'iladi):
   12 — tanishuv va ma'lumot kiritish; 13 — formatlash va Smart jadval; 14 — sodda formulalar; 15 — funksiyalar (SUM, AVERAGE, MAX, MIN, COUNT, COUNTA); 16 — saralash, filtr, shartli formatlash; 17 — diagrammalar va sparklaynlar; 18 — yakuniy amaliy ish (oraliq nazorat). Fayllar `yasash.py` skripti bilan yaratiladi.
 - 19-Dars: Hujjatlarni printerdan chop etish (Word, Excel, PDF), Microsoft Print to PDF.
 - 20-Dars: Adobe Scan (Android) bilan skanerlash, PDF yaratish, PDF va Word o'rtasida o'tkazish (Word, PDF-XChange, ilovepdf, Smallpdf).
@@ -33,6 +33,15 @@ Ushbu platforma talabalar va o'qituvchilar uchun mo'ljallangan bo'lib, 100% offl
 - O'yin markazi: "Kompyuter ustasi" — sichqoncha va klaviatura bo'yicha 7 bosqichli o'yin (nishon arenasi, basketbol, sudrab tashlash, scroll, tez yozish, tezkor tugmalar), ball, yulduz va sertifikat.
 - Word amaliyoti: MS Word bo'yicha 6 ta to'liq amaliy mashg'ulot darslari va tarqatma materiallar (PDF).
 - Testlar banki: 200 ta saralangan test savollari (JSON, Excel, MyTestX va matnli formatlarda).
+
+## Dizayn: iOS qatlami (kun va tun rejimi)
+Mundarijadan boshqa barcha dars, test va tarqatma sahifalari Apple iOS uslubida: tepada faqat katta mavzu sarlavhasi, shaffof navigatsiya paneli (orqaga, bo'limlar varag'i, rejim tugmasi), guruhlangan kartalar, iOS ko'k rangi.
+- Rejim: qurilmaga qarab avtomatik, tugma bilan Avtomatik / Kunduzgi / Tungi tanlanadi va eslab qolinadi (`localStorage` kaliti `tat-ios-theme`).
+- Manba bitta: `TAT darslar/_build/ios/` (`ios.css`, `ios.js`, `ios.py`). U har sahifaga `<!-- TAT_IOS_START -->...<!-- TAT_IOS_END -->` bloki bo'lib inline joylanadi, internetsiz ishlaydi.
+- Generatorlar o'zi joylaydi: `_build/qolip.py` (19-25), 11-dars `page.py`, Excel `build_dars.py` va `yasash.py`, `WORD 6 darsi/_build/build.py`.
+- Qo'lda yozilgan va eksport qilingan sahifalar (1-10, testlar, Avtomatlashtirish): `python "TAT darslar/_build/ios/apply_ios.py"`.
+- `ios.css` yoki `ios.js` o'zgarsa: yuqoridagi generatorlar va `apply_ios.py` qayta ishga tushiriladi. Chop etiladigan varaqlar (`@media print`) o'zgarmaydi.
+- O'yin markazi va mundarija o'z dizaynida qoladi.
 
 ## Ishga tushirish (Offline)
 1. Loyiha papkasidagi `start.bat` faylini ikki marta bosing.

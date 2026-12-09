@@ -2929,12 +2929,9 @@
       }
     })();
 
-    // Doimiy tungi (dark) rejim
+    // Mundarija doim tungi (dark) ko'rinishda. Darslar rejimni o'zi tanlaydi (iOS qatlami, 'tat-ios-theme'),
+    // shuning uchun bu yerda 'tat-theme' ga 'dark' yozilmaydi.
     document.documentElement.setAttribute('data-theme', 'dark');
-    try {
-      localStorage.setItem('tat-theme', 'dark');
-      localStorage.setItem('tat_theme', 'dark');
-    } catch(e) {}
 
     function openLesson3Modal(e) {
       if (e) e.preventDefault();

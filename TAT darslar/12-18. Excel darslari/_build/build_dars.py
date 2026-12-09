@@ -19,6 +19,9 @@ HERE = Path(__file__).resolve().parent
 EXC = HERE.parent
 ROOT = EXC.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "_build" / "ios"))
+from ios import inject  # noqa: E402  (iOS qatlami: _build/ios)
+
 SRC11 = ROOT / "11. Rasmlar, shakllar, WordArt va kolontitul" / "dars.html"
 
 FOLDERS = {12: "12-dars. Tanishuv", 13: "13-dars. Formatlash", 14: "14-dars. Sodda formulalar",
@@ -43,9 +46,10 @@ RECOLOR = [("#41a5ee", "#33c481"), ("#2b7cd3", "#21a366"), ("#185abd", "#107c41"
 
 
 def make_head(title, desc, cover_inner=COVER_GRID):
-    lines = SRC11.read_text(encoding="utf-8").split("\n")
-    head = "\n".join(lines[:2615])
-    assert "</head>" not in head and head.rstrip().endswith("<!-- TAT_COVER_THEME_END -->")
+    src = re.sub(r"<!-- TAT_IOS_START -->.*?<!-- TAT_IOS_END -->\n?", "", SRC11.read_text(encoding="utf-8"), flags=re.S)
+    end = "<!-- TAT_COVER_THEME_END -->"
+    head = src[:src.index(end) + len(end)]
+    assert "</head>" not in head
     head = re.sub(r"<title>.*?</title>", f"<title>{title} — Tibbiyotda Axborot Texnologiyalari</title>", head, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', head, count=1)
     head = head.replace('href="./images/logos/word.svg"', 'href="./images/excel.svg"')
@@ -75,6 +79,8 @@ def build(n):
         body = kit.page(mod)
         head = make_head(mod.TITLE, mod.DESC, getattr(mod, "COVER", COVER_GRID))
     out = head + "\n" + css + "\n</head>\n" + body
+    title = re.sub(r"^\d+-Dars:\s*", "", re.search(r"<title>(.*?) — Tibbiyotda", out).group(1))
+    out = inject(out, num=f"{n}-dars", title=title, back="../../index.html")
     (folder / "images").mkdir(parents=True, exist_ok=True)
     (folder / "dars.html").write_text(out, encoding="utf-8", newline="\n")
     (folder / "images" / "excel.svg").write_text(LOGO, encoding="utf-8")

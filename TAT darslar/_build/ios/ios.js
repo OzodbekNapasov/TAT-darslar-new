@@ -6,6 +6,7 @@
   var KEY = 'tat-ios-theme';
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   d.setAttribute('data-ios', '');
+  if (C.pal) d.setAttribute('data-ios-pal', C.pal);  // sahifaning eski palitrasi (masalan 'slate': --bg, --card, --text)
 
   function mode() { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } }
   function resolved() { var m = mode(); return m === 'system' ? (mq && mq.matches ? 'dark' : 'light') : m; }
@@ -20,12 +21,21 @@
     return t;
   }
   apply();
-  /* boshqa skript data-theme'ni o'zgartirsa, qaytariladi */
+  /* boshqa skript (yoki Next.js/React qayta chizishi) data-theme, data-ios yoki nav'ni o'chirsa, qaytariladi */
+  var built = false, pending = 0;
+  function ensure() {
+    pending = 0;
+    if (!d.hasAttribute('data-ios')) d.setAttribute('data-ios', '');
+    if (C.pal && !d.hasAttribute('data-ios-pal')) d.setAttribute('data-ios-pal', C.pal);
+    if (d.getAttribute('data-theme') !== resolved()) apply();
+    if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
+      document.querySelectorAll('#ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
+      build();
+    }
+  }
+  function later() { if (!pending) pending = setTimeout(ensure, 30); }
   if (window.MutationObserver) {
-    new MutationObserver(function () {
-      var t = resolved();
-      if (d.getAttribute('data-theme') !== t) apply();
-    }).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+    new MutationObserver(later).observe(d, { attributes: true, attributeFilter: ['data-theme', 'data-ios'], childList: true });
   }
 
   var SVG = {
@@ -59,8 +69,13 @@
   }
   function bgLum(n) {
     while (n && n.nodeType === 1) {
-      var c = rgba(getComputedStyle(n).backgroundColor);
+      var st = getComputedStyle(n), c = rgba(st.backgroundColor);
       if (c && c.a >= 0.5) return lum(c);
+      if (/gradient/.test(st.backgroundImage)) {  // gradientli tugma: ranglarning o'rtachasi
+        var cols = st.backgroundImage.match(/rgba?\([^)]+\)/g) || [], sum = 0, cnt = 0;
+        cols.forEach(function (x) { var q = rgba(x); if (q && q.a >= 0.5) { sum += lum(q); cnt++; } });
+        if (cnt) return sum / cnt;
+      }
       n = n.parentElement;
     }
     return 1;
@@ -73,7 +88,7 @@
   }
   function fix() {
     unfix();
-    if (d.getAttribute('data-theme') !== 'light' || !document.body) return;
+    if (C.noFix || d.getAttribute('data-theme') !== 'light' || !document.body) return;  // noFix: sahifaning o'z kunduzgi rejimi bor
     var all = document.body.getElementsByTagName('*');
     var i, n, cs, c;
     for (i = 0; i < all.length; i++) {
@@ -132,10 +147,12 @@
   function build() {
     if (document.getElementById('ios-nav') || C.noNav) { fix(); return; }
     var b = document.body;
+    if (!built && window.MutationObserver) new MutationObserver(later).observe(b, { childList: true });
+    built = true;
     var title = C.title || (document.title || '').split(/[—|]/)[0];
     var nav = el('nav', { id: 'ios-nav', 'aria-label': 'Navigatsiya' });
     nav.innerHTML = '<div class="ios-in"><div class="ios-left"><a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back +
-      '<span>Mundarija</span></a></div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+      '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a></div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
     var right = nav.querySelector('.ios-right');
     var secs = sections();
     if (secs.length > 1) {
@@ -160,20 +177,22 @@
     dim.addEventListener('click', closeAll);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 
-    var head = el('header', { id: 'ios-head' });
-    head.innerHTML = (C.num ? '<p class="ios-cap">' + esc(C.num) + '</p>' : '') + '<h1>' + esc(title) + '</h1>';
-    var anchor = C.after ? document.querySelector(C.after) : null;
-    if (anchor) { anchor.parentNode.insertBefore(head, anchor.nextSibling); anchor.parentNode.insertBefore(nav, head); }
-    else { b.insertBefore(head, b.firstChild); b.insertBefore(nav, head); }
+    // noHead: sahifaning o'z katta sarlavhasi bor (masalan Excel tarqatma paneli), iOS sarlavhasi qo'shilmaydi
+    var head = C.noHead ? null : el('header', { id: 'ios-head' });
+    if (head) head.innerHTML = (C.num ? '<p class="ios-cap">' + esc(C.num) + '</p>' : '') + '<h1>' + esc(title) + '</h1>';
+    var anchor = C.after ? document.querySelector(C.after) : null, first = head || nav;
+    if (anchor) { anchor.parentNode.insertBefore(first, anchor.nextSibling); if (head) anchor.parentNode.insertBefore(nav, head); }
+    else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
 
-    var h1 = head.querySelector('h1');
+    var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     // katta sarlavhani sahifadagi birinchi bo'lim sarlavhasi bilan bir chiziqqa tekislash
     function align() {
+      if (!head) return;
       var t = null, hs = document.querySelectorAll('main h2, section h2, .section h2, h2');
       for (var i = 0; i < hs.length; i++) { if (!hs[i].closest('#ios-head, #ios-nav, .ios-sheet, .ios-menu') && hs[i].offsetParent) { t = hs[i]; break; } }
       head.style.paddingLeft = head.style.paddingRight = '';

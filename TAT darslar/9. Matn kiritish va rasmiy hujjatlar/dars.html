@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2435,6 +2435,613 @@
 }
 </style>
 <!-- TAT_COVER_THEME_END -->
+<!-- TAT_IOS_START -->
+<style id="tat-ios">
+/* TAT darslari: Apple iOS uslubidagi umumiy qatlam (kun va tun rejimi).
+   Manba fayl: _build/ios/ios.css. Sahifalarga _build/ios/ios.py orqali inline joylanadi.
+   Faqat ekran uchun: chop etish (print) ko'rinishi o'zgarmaydi. */
+@media screen {
+
+html[data-ios] {
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-card2: #f2f2f7;
+  --ios-elev: #ffffff;
+  --ios-fill: rgba(120, 120, 128, 0.12);
+  --ios-fill2: rgba(120, 120, 128, 0.08);
+  --ios-label: #000000;
+  --ios-label2: rgba(60, 60, 67, 0.72);
+  --ios-label3: rgba(60, 60, 67, 0.5);
+  --ios-sep: rgba(60, 60, 67, 0.18);
+  --ios-bar: rgba(249, 249, 249, 0.82);
+  --ios-blue: #007aff;
+  --ios-green: #248a3d;
+  --ios-green-bright: #34c759;
+  --ios-orange: #c93400;
+  --ios-orange-bright: #ff9500;
+  --ios-red: #d70015;
+  --ios-red-bright: #ff3b30;
+  --ios-purple: #8944ab;
+  --ios-yellow: #a05a00;
+  --ios-teal: #0071a4;
+  --ios-indigo: #5856d6;
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 10px rgba(0, 0, 0, 0.04);
+  --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI Variable Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ios-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ios-radius: 14px;
+  --ios-wrap: 980px;
+
+  /* eski o'zgaruvchilar iOS tokenlariga bog'lanadi */
+  --bg-page: var(--ios-bg);
+  --bg-card: var(--ios-card);
+  --bg-card-hover: var(--ios-card2);
+  --bg-glass: var(--ios-bar);
+  --bg-inset: var(--ios-card2);
+  --border-color: var(--ios-sep);
+  --border-strong: var(--ios-sep);
+  --border-accent: color-mix(in srgb, var(--ios-blue) 40%, transparent);
+  --text-main: var(--ios-label);
+  --text-muted: var(--ios-label2);
+  --text-subtle: var(--ios-label3);
+  --win-blue: var(--ios-blue);
+  --folder: var(--ios-blue);
+  --word: var(--ios-blue);
+  --word-blue: var(--ios-blue);
+  --word-mid: var(--ios-blue);
+  --green: var(--ios-green);
+  --amber: var(--ios-orange);
+  --rose: var(--ios-red);
+  --purple: var(--ios-purple);
+  --font-sans: var(--ios-font);
+  /* Next.js darslari (1-4) tokenlari */
+  --canvas: var(--ios-bg);
+  --surface: var(--ios-card);
+  --subtle: var(--ios-card2);
+  --line: var(--ios-sep);
+  --line-strong: var(--ios-sep);
+  --fg: var(--ios-label);
+  --fg-muted: var(--ios-label2);
+  --fg-subtle: var(--ios-label3);
+  /* 5-dars tokenlari */
+  --primary: var(--ios-blue);
+  color-scheme: light;
+}
+
+/* 5-dars va uning testi (data-ios-pal="slate": --bg, --card, --text ...). --subtle bu yerda matn rangi, Next darslarida fon, shuning uchun alohida */
+html[data-ios][data-ios-pal="slate"] {
+  --bg: var(--ios-bg); --card: var(--ios-card); --card-hover: var(--ios-card); --dark: var(--ios-label);
+  --text: var(--ios-label); --muted: var(--ios-label2); --subtle: var(--ios-label3);
+  --border: var(--ios-sep); --table-border: var(--ios-sep); --card-border: var(--ios-sep);
+  --primary-hover: var(--ios-blue); --primary-gradient: var(--ios-blue);
+  --shadow-sm: none; --shadow: none; --shadow-lg: none; --shadow-hover: none;
+}
+/* Next.js darslari (1-4): o'z yopishqoq sarlavha paneli iOS nav ostida turadi, undagi mavzu nomi takrorlanmaydi */
+html[data-ios] header.glass.sticky { top: 52px !important; }
+html[data-ios] header.glass.sticky div:has(> .min-w-0 > h1) { display: none !important; }
+html[data-ios] .hero-card .header-top-row { display: none !important; }
+html[data-ios] .hero-card::before { display: none !important; }
+html[data-ios] .hero-card .hero-intro { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+
+html[data-ios][data-theme="dark"] {
+  --ios-bg: #000000;
+  --ios-card: #1c1c1e;
+  --ios-card2: #2c2c2e;
+  --ios-elev: #2c2c2e;
+  --ios-fill: rgba(120, 120, 128, 0.24);
+  --ios-fill2: rgba(120, 120, 128, 0.16);
+  --ios-label: #ffffff;
+  --ios-label2: rgba(235, 235, 245, 0.68);
+  --ios-label3: rgba(235, 235, 245, 0.45);
+  --ios-sep: rgba(84, 84, 88, 0.6);
+  --ios-bar: rgba(22, 22, 24, 0.8);
+  --ios-blue: #0a84ff;
+  --ios-green: #30d158;
+  --ios-green-bright: #30d158;
+  --ios-orange: #ff9f0a;
+  --ios-orange-bright: #ff9f0a;
+  --ios-red: #ff453a;
+  --ios-red-bright: #ff453a;
+  --ios-purple: #bf5af2;
+  --ios-yellow: #ffd60a;
+  --ios-teal: #64d2ff;
+  --ios-indigo: #5e5ce6;
+  --ios-shadow: none;
+  color-scheme: dark;
+}
+
+/* ---------- asos ---------- */
+html[data-ios] body {
+  background: var(--ios-bg) !important;
+  background-image: none !important;
+  color: var(--ios-label);
+  font-family: var(--ios-font);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+html[data-ios] ::selection { background: color-mix(in srgb, var(--ios-blue) 30%, transparent); }
+:where(html[data-ios] a:not([class])) { color: var(--ios-blue); }  /* sinfli havolalar o'z rangida qoladi */
+/* Next darslari: faqat qorong'i fon uchun yasalgan gradient tasmalar (from-*-950/40 ...) kunduzi oddiy karta bo'ladi */
+html[data-ios][data-theme="light"] [class*="from-"][class*="-950/"] { background-image: none !important; background-color: var(--ios-card) !important; }
+html[data-ios][data-theme="light"] [class*="-950/"] :is([class*="text-"][class*="-300"], [class*="text-"][class*="-400"]) { filter: brightness(0.62) saturate(1.2); }
+html[data-ios] strong, html[data-ios] b { color: inherit; }
+html[data-ios] code {
+  background: var(--ios-fill); border: none; color: var(--ios-label);
+  border-radius: 6px; padding: 0.06rem 0.38rem;
+}
+html[data-ios] .container { max-width: var(--ios-wrap); }
+
+/* ---------- eski bosh qismlar yashiriladi: faqat katta sarlavha qoladi ---------- */
+html[data-ios] #splash, html[data-ios] .splash-overlay, html[data-ios] #tat-topic-cover,
+html[data-ios] .top-nav, html[data-ios] .hero { display: none !important; }
+
+/* ---------- iOS navigatsiya paneli ---------- */
+#ios-nav {
+  position: sticky; top: 0; z-index: 1000; width: 100%;
+  height: 52px; display: flex; align-items: center;
+  background: transparent; border-bottom: 0.5px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  font-family: var(--ios-font);
+}
+#ios-nav.on {
+  background: var(--ios-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom-color: var(--ios-sep);
+}
+#ios-nav .ios-in { width: 100%; max-width: var(--ios-wrap); margin: 0 auto; padding: 0 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+#ios-nav .ios-left { display: flex; align-items: center; min-width: 0; }
+#ios-nav .ios-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+#ios-nav .ios-mid {
+  font-weight: 600; font-size: 17px; color: var(--ios-label); text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw;
+  opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#ios-nav.on .ios-mid { opacity: 1; transform: none; }
+.ios-back, .ios-tb {
+  display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 8px;
+  border: 0; background: none; color: var(--ios-blue) !important; font: 400 17px/1 var(--ios-font);
+  text-decoration: none; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent;
+}
+/* eski muqova qatlami (TAT_COVER_HEAD): body'ni 100vh pastga suradi va "rejim" tugmalarini yashiradi */
+/* sahifaning o'z header{...} uslubi iOS sarlavhasiga tushmasin */
+html[data-ios] #ios-head { background: transparent !important; border: 0 !important; box-shadow: none !important; position: static !important; backdrop-filter: none !important; }
+/* qorong'i dizayn uchun qilingan yorug' soyalar kunduzi xira ko'rinadi */
+html[data-ios][data-theme="light"] body :not(svg):not(svg *) { text-shadow: none !important; }
+html[data-ios] body:has(#tat-topic-cover) { padding-top: 0 !important; }
+html[data-ios] #ios-nav .ios-tb { display: inline-flex !important; }
+.ios-back svg { width: 13px; height: 21px; margin-right: 4px; }
+.ios-tb svg { width: 22px; height: 22px; }
+.ios-back:hover, .ios-tb:hover { background: var(--ios-fill2); }
+.ios-back:active, .ios-tb:active { opacity: 0.4; }
+@media (max-width: 560px) { .ios-back span { display: none; } #ios-nav .ios-mid { font-size: 16px; } }
+
+/* ---------- katta sarlavha (Large Title) ---------- */
+/* overflow-x:hidden body'ni aylantirish konteyneriga aylantirib sticky nav'ni buzadi; clip buzmaydi */
+html[data-ios], html[data-ios] body { overflow-x: clip !important; overflow-y: visible !important; }
+#ios-head { width: 100%; max-width: var(--ios-wrap); margin: 0 auto; padding: 6px 1.25rem 8px; box-sizing: border-box; font-family: var(--ios-font-display); }
+#ios-head .ios-cap { font-size: 15px; font-weight: 600; color: var(--ios-label2); text-transform: none; margin: 0 0 2px; letter-spacing: 0; }
+#ios-head h1 {
+  font-size: clamp(32px, 5.2vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em;
+  color: var(--ios-label); margin: 0; overflow-wrap: anywhere;
+}
+#ios-head h1 span { color: inherit !important; }
+
+/* ---------- menyu va pastki varaq ---------- */
+.ios-dim { position: fixed; inset: 0; z-index: 1001; background: rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.ios-dim.on { opacity: 1; pointer-events: auto; }
+.ios-menu {
+  position: fixed; z-index: 1002; top: 50px; right: max(12px, calc((100vw - var(--ios-wrap)) / 2 + 12px));
+  min-width: 230px; background: var(--ios-elev); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22); border: 0.5px solid var(--ios-sep);
+  transform: scale(0.92); transform-origin: top right; opacity: 0; pointer-events: none; transition: all 0.18s ease;
+  font-family: var(--ios-font);
+}
+.ios-menu.on { transform: none; opacity: 1; pointer-events: auto; }
+.ios-menu button {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border: 0; background: none; color: var(--ios-label); font: 400 17px var(--ios-font); cursor: pointer; text-align: left;
+}
+.ios-menu button + button { border-top: 0.5px solid var(--ios-sep); }
+.ios-menu button:hover { background: var(--ios-fill2); }
+.ios-menu .ck { width: 18px; color: var(--ios-blue); visibility: hidden; }
+.ios-menu button.sel .ck { visibility: visible; }
+.ios-menu svg { width: 20px; height: 20px; color: var(--ios-label2); }
+.ios-sheet {
+  position: fixed; z-index: 1002; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 640px; max-height: 78vh;
+  background: var(--ios-bg); border-radius: 14px 14px 0 0; transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: flex; flex-direction: column; font-family: var(--ios-font); padding-bottom: env(safe-area-inset-bottom);
+}
+.ios-sheet.on { transform: none; }
+.ios-sheet .gr { width: 36px; height: 5px; border-radius: 3px; background: var(--ios-label3); margin: 7px auto 2px; opacity: 0.6; }
+.ios-sheet .hd { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 10px; }
+.ios-sheet .hd b { font-size: 17px; font-weight: 600; color: var(--ios-label); }
+.ios-sheet .hd button { border: 0; background: none; color: var(--ios-blue); font: 600 17px var(--ios-font); cursor: pointer; }
+.ios-sheet ul { list-style: none; margin: 0 16px 16px; padding: 0; overflow: auto; background: var(--ios-card); border-radius: 12px; }
+.ios-sheet li a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--ios-label) !important; text-decoration: none; font-size: 17px; }
+.ios-sheet li + li a { border-top: 0.5px solid var(--ios-sep); }
+.ios-sheet li a:active { background: var(--ios-fill); }
+.ios-sheet li small { color: var(--ios-label2); font-size: 15px; min-width: 22px; font-variant-numeric: tabular-nums; }
+.ios-sheet li a::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-top: 2px solid var(--ios-label3); border-right: 2px solid var(--ios-label3); transform: rotate(45deg); }
+
+/* ---------- bo'limlar ---------- */
+html[data-ios] main { padding: 12px 0 48px; }
+html[data-ios] .section-block { margin-bottom: 44px; scroll-margin-top: 64px; }
+html[data-ios] .section-head { gap: 4px; margin-bottom: 14px; }
+html[data-ios] .section-num, html[data-ios] .section-number {
+  color: var(--ios-label2) !important; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+}
+html[data-ios] .section-title { font-family: var(--ios-font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--ios-label); }
+html[data-ios] .section-desc { color: var(--ios-label2); font-size: 17px; line-height: 1.45; }
+html[data-ios] .sub-title { font-family: var(--ios-font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; color: var(--ios-label); }
+html[data-ios] .sub-title svg { color: var(--ios-blue); }
+html[data-ios] p, html[data-ios] li, html[data-ios] td { line-height: 1.5; }
+
+/* ---------- kartalar (inset grouped) ---------- */
+html[data-ios] .concept-card, html[data-ios] .op-card, html[data-ios] .scenario, html[data-ios] .tool-card,
+html[data-ios] .sc-card, html[data-ios] .way-card, html[data-ios] .var-card, html[data-ios] .qa-item,
+html[data-ios] .task-step, html[data-ios] .tl-item, html[data-ios] .rule-row, html[data-ios] .fx-box,
+html[data-ios] .fx-item, html[data-ios] .kbd-hero, html[data-ios] .test-cta, html[data-ios] .fmt-goal,
+html[data-ios] .ww-info, html[data-ios] .app-tile, html[data-ios] .table-container, html[data-ios] .shot,
+html[data-ios] .quiz-q, html[data-ios] .steps > li, html[data-ios] .dl-row a, html[data-ios] .var-modal-box {
+  background: var(--ios-card) !important;
+  border: 0 !important;
+  border-radius: var(--ios-radius) !important;
+  box-shadow: var(--ios-shadow) !important;
+  color: var(--ios-label);
+}
+html[data-ios] .var-card { border-top: 3px solid var(--ios-blue) !important; }
+html[data-ios] .concept-card.highlight, html[data-ios] .concept-card.folder, html[data-ios] .concept-card.word {
+  background: color-mix(in srgb, var(--ios-blue) 7%, var(--ios-card)) !important;
+}
+html[data-ios] .concept-card h3, html[data-ios] .tool-top h4, html[data-ios] .op-head h4, html[data-ios] .var-card h3 { color: var(--ios-label); font-weight: 600; letter-spacing: -0.01em; }
+html[data-ios] .concept-card p, html[data-ios] .way-card, html[data-ios] .tl-item, html[data-ios] .scenario-a,
+html[data-ios] .sc-when, html[data-ios] .var-card p, html[data-ios] .tool-card p { color: var(--ios-label2); }
+html[data-ios] .tl-item { border-left: 3px solid var(--ios-blue) !important; border-radius: 10px !important; }
+html[data-ios] .tl-item strong { color: var(--ios-label); }
+
+/* belgi qutilari: iOS sozlamalar ikonkasi kabi rangli kvadrat, oq belgi */
+html[data-ios] .card-icon, html[data-ios] .nav-logo-box, html[data-ios] .test-cta-icon {
+  background: var(--ios-blue) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
+}
+html[data-ios] .card-icon.green { background: var(--ios-green-bright) !important; }
+html[data-ios] .card-icon.rose { background: var(--ios-red-bright) !important; }
+html[data-ios] .card-icon.yellow { background: var(--ios-orange-bright) !important; }
+html[data-ios] .card-icon.purple { background: var(--ios-purple) !important; }
+
+/* ro'yxat belgilari */
+html[data-ios] .check-list li { color: var(--ios-label); }
+html[data-ios] .check-list li::before { background-color: color-mix(in srgb, var(--ios-green-bright) 22%, transparent); }
+html[data-ios] .check-list.cross li::before { background-color: color-mix(in srgb, var(--ios-red-bright) 20%, transparent); }
+
+/* ---------- eslatmalar (callout) ---------- */
+html[data-ios] .callout { border: 0 !important; border-radius: 12px; color: var(--ios-label) !important; background: color-mix(in srgb, var(--ios-blue) 11%, var(--ios-card)) !important; }
+html[data-ios] .callout svg { color: var(--ios-blue); }
+html[data-ios] .callout.warn { background: color-mix(in srgb, var(--ios-orange-bright) 15%, var(--ios-card)) !important; }
+html[data-ios] .callout.warn svg { color: var(--ios-orange); }
+html[data-ios] .callout.danger { background: color-mix(in srgb, var(--ios-red-bright) 12%, var(--ios-card)) !important; }
+html[data-ios] .callout.danger svg { color: var(--ios-red); }
+html[data-ios] .callout.good { background: color-mix(in srgb, var(--ios-green-bright) 14%, var(--ios-card)) !important; }
+html[data-ios] .callout.good svg { color: var(--ios-green); }
+
+/* ---------- nishonlar ---------- */
+html[data-ios] .scenario-tag, html[data-ios] .ext-badge, html[data-ios] .var-num, html[data-ios] .kbd-hero-tag, html[data-ios] .ww-info-tag {
+  border: 0 !important; border-radius: 6px; font-family: var(--ios-font);
+  background: color-mix(in srgb, var(--ios-blue) 14%, transparent) !important; color: var(--ios-blue) !important;
+}
+html[data-ios] .ext-badge.green, html[data-ios] .scenario-a strong { color: var(--ios-green) !important; }
+html[data-ios] .ext-badge.green { background: color-mix(in srgb, var(--ios-green-bright) 16%, transparent) !important; }
+html[data-ios] .ext-badge.orange, html[data-ios] .ext-badge.yellow { background: color-mix(in srgb, var(--ios-orange-bright) 16%, transparent) !important; color: var(--ios-orange) !important; }
+html[data-ios] .ext-badge.red { background: color-mix(in srgb, var(--ios-red-bright) 14%, transparent) !important; color: var(--ios-red) !important; }
+html[data-ios] .ext-badge.purple { background: color-mix(in srgb, var(--ios-purple) 14%, transparent) !important; color: var(--ios-purple) !important; }
+
+/* ---------- jadvallar: ro'yxat qatorlari ---------- */
+html[data-ios] .ext-table, html[data-ios] table { color: var(--ios-label); }
+html[data-ios] .ext-table th {
+  background: transparent !important; color: var(--ios-label2) !important; text-transform: none; letter-spacing: 0;
+  font-size: 13px; font-weight: 600; border-bottom: 0.5px solid var(--ios-sep) !important;
+}
+html[data-ios] .ext-table td { border-bottom: 0.5px solid var(--ios-sep) !important; color: var(--ios-label); font-size: 15px; }
+html[data-ios] .ext-table tr:last-child td { border-bottom: 0 !important; }
+
+/* ---------- tugmalar ---------- */
+html[data-ios] .nav-btn, html[data-ios] .var-preview-btn, html[data-ios] .fmt-reset, html[data-ios] .qa-toolbar button {
+  background: color-mix(in srgb, var(--ios-blue) 13%, transparent) !important; color: var(--ios-blue) !important;
+  border: 0 !important; border-radius: 12px !important; box-shadow: none !important; font-weight: 600; font-family: var(--ios-font);
+  transform: none !important;
+}
+html[data-ios] .nav-btn:hover { background: color-mix(in srgb, var(--ios-blue) 20%, transparent) !important; }
+html[data-ios] .nav-btn-primary { background: var(--ios-blue) !important; color: #fff !important; }
+html[data-ios] .nav-btn-primary:hover { background: color-mix(in srgb, var(--ios-blue) 88%, #000) !important; }
+html[data-ios] .nav-btn:active { opacity: 0.6; }
+
+/* ---------- tezkor tugmalar (klaviatura) ---------- */
+html[data-ios] .key-cap {
+  background: var(--ios-card) !important; color: var(--ios-label) !important;
+  border: 0.5px solid var(--ios-sep) !important; border-bottom: 2px solid color-mix(in srgb, var(--ios-label) 22%, transparent) !important;
+  border-radius: 7px; font-family: var(--ios-font); font-weight: 600;
+}
+html[data-ios] .crumb { background: var(--ios-fill) !important; border: 0 !important; border-radius: 7px; color: var(--ios-label); }
+html[data-ios] .crumb b { color: var(--ios-blue) !important; }
+html[data-ios] .op-label { border-radius: 6px; }
+
+/* ---------- savol-javob (disclosure) ---------- */
+html[data-ios] .qa-num { background: color-mix(in srgb, var(--ios-blue) 14%, transparent) !important; color: var(--ios-blue) !important; }
+html[data-ios] .qa-a { color: var(--ios-label2); border-top: 0.5px solid var(--ios-sep); }
+
+/* ---------- qadamlar (19-25) ---------- */
+html[data-ios] .steps > li { border-radius: 12px !important; }
+html[data-ios] .steps > li::before { background: var(--ios-blue) !important; color: #fff !important; }
+html[data-ios] .steps > li b { color: var(--ios-label) !important; }
+html[data-ios] .shot { border-radius: 14px !important; overflow: hidden; }
+html[data-ios] .shot figcaption { border-top: 0.5px solid var(--ios-sep) !important; color: var(--ios-label2); font-size: 14px; }
+html[data-ios] .shot figcaption b { color: var(--ios-label); }
+html[data-ios] .prompt-box {
+  background: var(--ios-card) !important; color: var(--ios-label) !important; border: 0 !important;
+  border-left: 3px solid var(--ios-blue) !important; border-radius: 12px; box-shadow: var(--ios-shadow);
+}
+html[data-ios] .prompt-box b { color: var(--ios-blue) !important; }
+html[data-ios] .dl-row a { color: var(--ios-label) !important; }
+html[data-ios] .dl-row a svg { color: var(--ios-blue); }
+html[data-ios] .ru { color: var(--ios-label3); }
+html[data-ios] .lb { background: rgba(0, 0, 0, 0.88); }
+
+/* ---------- mini-test ---------- */
+html[data-ios] .quiz-q { padding: 16px !important; }
+html[data-ios] .quiz-q h4 { font-size: 17px; font-weight: 600; color: var(--ios-label); }
+html[data-ios] .quiz-o {
+  background: var(--ios-fill2) !important; border: 0 !important; border-radius: 10px !important; color: var(--ios-label) !important;
+  font-size: 16px; padding: 11px 14px !important;
+}
+html[data-ios] .quiz-o:hover { background: var(--ios-fill) !important; }
+html[data-ios] .quiz-o.ok { background: color-mix(in srgb, var(--ios-green-bright) 20%, transparent) !important; color: var(--ios-label) !important; box-shadow: inset 0 0 0 1.5px var(--ios-green-bright); }
+html[data-ios] .quiz-o.bad { background: color-mix(in srgb, var(--ios-red-bright) 16%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--ios-red-bright); }
+html[data-ios] .quiz-e { color: var(--ios-label2); }
+html[data-ios] .quiz-score {
+  background: var(--ios-bar) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border: 0.5px solid var(--ios-sep) !important; border-radius: 14px; color: var(--ios-label);
+}
+
+/* ---------- pastki qism ---------- */
+html[data-ios] footer { background: transparent !important; border-top: 0.5px solid var(--ios-sep) !important; color: var(--ios-label3) !important; font-size: 13px; }
+html[data-ios] footer strong { color: var(--ios-label2); }
+
+/* ---------- Excel tarqatma sahifalari (ekran qismi) ---------- */
+html[data-ios] .dl { font-family: var(--ios-font) !important; }
+html[data-ios] .dl h1 { font-family: var(--ios-font-display); font-size: clamp(28px, 4.5vw, 38px) !important; font-weight: 700; letter-spacing: -0.025em; color: var(--ios-label); }
+html[data-ios] .dl p { color: var(--ios-label2) !important; font-size: 15px !important; }
+html[data-ios] .dl a:not(.back) { background: var(--ios-card) !important; border: 0 !important; border-radius: 12px !important; color: var(--ios-blue) !important; box-shadow: var(--ios-shadow); font-weight: 500; }
+html[data-ios] .dl a.main { background: var(--ios-blue) !important; color: #fff !important; }
+html[data-ios] .dl a.back { display: none; }
+html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep) !important; border-radius: 4px; }
+
+}
+
+/* chop etishda iOS qismlari qog'ozga tushmaydi */
+@media print {
+  #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
+}
+</style>
+<script>window.TAT_IOS = {"num": "9-dars", "title": "Word’da matn kiritish va rasmiy hujjat talablari", "back": "../index.html"};
+/* TAT darslari: iOS qatlami (rejim, navigatsiya paneli, katta sarlavha, bo'limlar varag'i).
+   Manba: _build/ios/ios.js. Sahifaga <head> ichida inline joylanadi; sozlama window.TAT_IOS dan olinadi. */
+(function () {
+  var C = window.TAT_IOS || {};
+  var d = document.documentElement;
+  var KEY = 'tat-ios-theme';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  d.setAttribute('data-ios', '');
+  if (C.pal) d.setAttribute('data-ios-pal', C.pal);  // sahifaning eski palitrasi (masalan 'slate': --bg, --card, --text)
+
+  function mode() { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } }
+  function resolved() { var m = mode(); return m === 'system' ? (mq && mq.matches ? 'dark' : 'light') : m; }
+  function apply() {
+    var t = resolved();
+    d.setAttribute('data-theme', t);
+    d.classList.toggle('dark', t === 'dark');
+    d.classList.toggle('light', t === 'light');
+    d.style.colorScheme = t;
+    /* Next.js darslari (1-4) va 5-dars o'z kalitini o'qiydi: ular ham shu rejimga moslanadi */
+    try { localStorage.setItem('tat-theme', t); localStorage.setItem('tat_theme', t); } catch (e) {}
+    return t;
+  }
+  apply();
+  /* boshqa skript (yoki Next.js/React qayta chizishi) data-theme, data-ios yoki nav'ni o'chirsa, qaytariladi */
+  var built = false, pending = 0;
+  function ensure() {
+    pending = 0;
+    if (!d.hasAttribute('data-ios')) d.setAttribute('data-ios', '');
+    if (C.pal && !d.hasAttribute('data-ios-pal')) d.setAttribute('data-ios-pal', C.pal);
+    if (d.getAttribute('data-theme') !== resolved()) apply();
+    if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
+      document.querySelectorAll('#ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
+      build();
+    }
+  }
+  function later() { if (!pending) pending = setTimeout(ensure, 30); }
+  if (window.MutationObserver) {
+    new MutationObserver(later).observe(d, { attributes: true, attributeFilter: ['data-theme', 'data-ios'], childList: true });
+  }
+
+  var SVG = {
+    back: '<svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 2 2.5 10.5 11 19"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>',
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+    check: '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+  };
+
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- kunduzgi rejimda o'qilmay qoladigan qattiq ranglarni tuzatish ---------- */
+  var KEEP = '.page, .sheet, .ww-page, .sample-doc, .a4-demo, .fmt-paper, .sel-paper, svg, img, video, canvas, iframe, #ios-nav, #ios-head, .ios-sheet, .ios-menu, [data-ios-keep]';
+  function rgba(s) {
+    var m = s && s.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat);
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lum(c) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function bgLum(n) {
+    while (n && n.nodeType === 1) {
+      var st = getComputedStyle(n), c = rgba(st.backgroundColor);
+      if (c && c.a >= 0.5) return lum(c);
+      if (/gradient/.test(st.backgroundImage)) {  // gradientli tugma: ranglarning o'rtachasi
+        var cols = st.backgroundImage.match(/rgba?\([^)]+\)/g) || [], sum = 0, cnt = 0;
+        cols.forEach(function (x) { var q = rgba(x); if (q && q.a >= 0.5) { sum += lum(q); cnt++; } });
+        if (cnt) return sum / cnt;
+      }
+      n = n.parentElement;
+    }
+    return 1;
+  }
+  function unfix() {
+    document.querySelectorAll('[data-ios-fx]').forEach(function (n) {
+      n.style.removeProperty('color'); n.style.removeProperty('background-color'); n.style.removeProperty('background-image');
+      n.removeAttribute('data-ios-fx');
+    });
+  }
+  function fix() {
+    unfix();
+    if (C.noFix || d.getAttribute('data-theme') !== 'light' || !document.body) return;  // noFix: sahifaning o'z kunduzgi rejimi bor
+    var all = document.body.getElementsByTagName('*');
+    var i, n, cs, c;
+    for (i = 0; i < all.length; i++) {
+      n = all[i];
+      if (n.closest(KEEP)) continue;
+      cs = getComputedStyle(n);
+      c = rgba(cs.backgroundColor);
+      var darkBg = c && c.a >= 0.5 && lum(c) < 0.03;
+      var darkGrad = /gradient/.test(cs.backgroundImage) && /rgba?\((?:[0-2]?\d|3[0-2]),\s*(?:[0-2]?\d|3[0-2]),\s*(?:[0-3]?\d|4[0-2])(?:,\s*0?\.[5-9]\d*|,\s*1)?\)/.test(cs.backgroundImage);
+      if (darkBg || darkGrad) {
+        n.style.setProperty('background-color', 'var(--ios-card)', 'important');
+        if (darkGrad) n.style.setProperty('background-image', 'none', 'important');
+        n.setAttribute('data-ios-fx', '');
+      }
+    }
+    for (i = 0; i < all.length; i++) {
+      n = all[i];
+      if (n.closest(KEEP)) continue;
+      var txt = false;
+      for (var k = 0; k < n.childNodes.length; k++) {
+        if (n.childNodes[k].nodeType === 3 && /\S/.test(n.childNodes[k].nodeValue)) { txt = true; break; }
+      }
+      if (!txt && n.tagName !== 'INPUT' && n.tagName !== 'TEXTAREA' && n.tagName !== 'SELECT') continue;
+      c = rgba(getComputedStyle(n).color);
+      if (c && lum(c) > 0.62 && bgLum(n) > 0.55) {
+        n.style.setProperty('color', 'var(--ios-label)', 'important');
+        n.setAttribute('data-ios-fx', '');
+      }
+    }
+  }
+
+  function setMode(m) {
+    try { if (m === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, m); } catch (e) {}
+    apply(); paintToggle(); fix();
+  }
+  var tbTheme, menu, dim, sheet;
+  function paintToggle() {
+    if (!tbTheme) return;
+    var m = mode();
+    tbTheme.innerHTML = m === 'system' ? SVG.auto : (m === 'dark' ? SVG.moon : SVG.sun);
+    if (menu) menu.querySelectorAll('button').forEach(function (b) { b.classList.toggle('sel', b.getAttribute('data-m') === m); });
+  }
+  function closeAll() { [menu, sheet, dim].forEach(function (x) { if (x) x.classList.remove('on'); }); }
+
+  function sections() {
+    var out = [];
+    document.querySelectorAll(C.sections || 'section[id], .section-block[id]').forEach(function (s) {
+      if (s.offsetParent === null && getComputedStyle(s).position !== 'fixed') return;
+      var h = s.querySelector(C.sectionTitle || '.section-title, h2');
+      if (!h) return;
+      out.push({ id: s.id, t: h.textContent.trim(), n: String(out.length + 1) });
+    });
+    return out;
+  }
+
+  function build() {
+    if (document.getElementById('ios-nav') || C.noNav) { fix(); return; }
+    var b = document.body;
+    if (!built && window.MutationObserver) new MutationObserver(later).observe(b, { childList: true });
+    built = true;
+    var title = C.title || (document.title || '').split(/[—|]/)[0];
+    var nav = el('nav', { id: 'ios-nav', 'aria-label': 'Navigatsiya' });
+    nav.innerHTML = '<div class="ios-in"><div class="ios-left"><a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back +
+      '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a></div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+    var right = nav.querySelector('.ios-right');
+    var secs = sections();
+    if (secs.length > 1) {
+      var tbList = el('button', { 'class': 'ios-tb', type: 'button', title: "Bo'limlar", 'aria-label': "Bo'limlar" }, SVG.list);
+      right.appendChild(tbList);
+      sheet = el('div', { 'class': 'ios-sheet', role: 'dialog', 'aria-label': "Bo'limlar" });
+      sheet.innerHTML = '<div class="gr"></div><div class="hd"><b>Bo\'limlar</b><button type="button">Tayyor</button></div><ul>' +
+        secs.map(function (s) { return '<li><a href="#' + esc(s.id) + '"><small>' + esc(s.n) + '</small>' + esc(s.t) + '</a></li>'; }).join('') + '</ul>';
+      sheet.querySelector('.hd button').addEventListener('click', closeAll);
+      sheet.addEventListener('click', function (e) { if (e.target.closest('a')) closeAll(); });
+      tbList.addEventListener('click', function () { dim.classList.add('on'); sheet.classList.add('on'); });
+    }
+    tbTheme = el('button', { 'class': 'ios-tb', type: 'button', title: 'Kun / tun rejimi', 'aria-label': 'Kun / tun rejimi' });
+    right.appendChild(tbTheme);
+    menu = el('div', { 'class': 'ios-menu', role: 'menu' });
+    menu.innerHTML = [['system', 'Avtomatik', SVG.auto], ['light', 'Kunduzgi', SVG.sun], ['dark', 'Tungi', SVG.moon]].map(function (x) {
+      return '<button type="button" role="menuitemradio" data-m="' + x[0] + '"><span style="display:flex;gap:10px;align-items:center">' + SVG.check + x[1] + '</span>' + x[2] + '</button>';
+    }).join('');
+    menu.addEventListener('click', function (e) { var t = e.target.closest('button'); if (t) { setMode(t.getAttribute('data-m')); closeAll(); } });
+    tbTheme.addEventListener('click', function () { var on = !menu.classList.contains('on'); closeAll(); if (on) { menu.classList.add('on'); dim.classList.add('on'); } });
+    dim = el('div', { 'class': 'ios-dim' });
+    dim.addEventListener('click', closeAll);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+
+    // noHead: sahifaning o'z katta sarlavhasi bor (masalan Excel tarqatma paneli), iOS sarlavhasi qo'shilmaydi
+    var head = C.noHead ? null : el('header', { id: 'ios-head' });
+    if (head) head.innerHTML = (C.num ? '<p class="ios-cap">' + esc(C.num) + '</p>' : '') + '<h1>' + esc(title) + '</h1>';
+    var anchor = C.after ? document.querySelector(C.after) : null, first = head || nav;
+    if (anchor) { anchor.parentNode.insertBefore(first, anchor.nextSibling); if (head) anchor.parentNode.insertBefore(nav, head); }
+    else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
+    [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
+    paintToggle();
+
+    var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
+    function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    // katta sarlavhani sahifadagi birinchi bo'lim sarlavhasi bilan bir chiziqqa tekislash
+    function align() {
+      if (!head) return;
+      var t = null, hs = document.querySelectorAll('main h2, section h2, .section h2, h2');
+      for (var i = 0; i < hs.length; i++) { if (!hs[i].closest('#ios-head, #ios-nav, .ios-sheet, .ios-menu') && hs[i].offsetParent) { t = hs[i]; break; } }
+      head.style.paddingLeft = head.style.paddingRight = '';
+      if (!t) return;
+      var d = t.getBoundingClientRect().left - h1.getBoundingClientRect().left;
+      if (Math.abs(d) > 1 && Math.abs(d) < 40) {
+        var p = parseFloat(getComputedStyle(head).paddingLeft) + d;
+        if (p >= 8) head.style.paddingLeft = head.style.paddingRight = p + 'px';
+      }
+    }
+    align();
+    window.addEventListener('resize', align);
+    window.addEventListener('load', align);
+    fix();
+  }
+
+  if (mq) {
+    var onSys = function () { if (mode() === 'system') { apply(); paintToggle(); fix(); } };
+    if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.addEventListener('load', function () { fix(); });
+  window.TAT_IOS_FIX = fix;
+})();
+</script>
+<!-- TAT_IOS_END -->
 </head>
 <body>
 

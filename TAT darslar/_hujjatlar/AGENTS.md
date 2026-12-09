@@ -46,3 +46,9 @@ GitHub repozitoriy: https://github.com/talabapc-tech/tat-darslari-2026 (Branch: 
 * Barcha darslar kompyuterda internetsiz (offline) rejimda to'liq ishlashi shart.
 * Tashqi CDN kutubxonalariga bog'lanib qolmaslik, barcha skript va stillar lokal yoki inline bo'lishi ta'minlansin.
 * Og'ir `node_modules/`, `.next/`, `.cache/` va build keshlar `.gitignore` da saqlansin, repozitoriy doimo yengil (5-15 MB atrofida) bo'lishi shart.
+
+## 6. Dizayn: iOS qatlami (kun va tun rejimi)
+- Mundarija (`index.html`) va O'yin markazidan boshqa barcha dars, test va tarqatma sahifalari Apple iOS uslubida, kun va tun rejimida ishlaydi.
+- Yagona manba: `TAT darslar/_build/ios/` (`ios.css`, `ios.js`, `ios.py`). Sahifalarga `ios.py` dagi `inject()` orqali joylanadi; `data-theme="dark"` ni qattiq yozish va `tat-theme` ga `'dark'` majburlash taqiqlanadi.
+- Yangi dars generatori o'z natijasini `inject(html, num="NN-dars", title="Mavzu", back="../index.html")` dan o'tkazadi; qo'lda yozilgan sahifa `_build/ios/apply_ios.py` ro'yxatiga qo'shiladi.
+- Ranglar sahifada qattiq yozilmaydi: iOS tokenlari (`--ios-bg`, `--ios-card`, `--ios-label`, `--ios-blue` ...) yoki ularga bog'langan eski o'zgaruvchilar ishlatiladi. Chop etiladigan varaqlar (`@media print`) oq-qora qoladi.

@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 from handouts import POSTER_CSS, kc, sample_sheet
 from svgs import kol_pages, wordart
@@ -635,4 +636,7 @@ def build_page():
     js = js.replace('/*QUIZ*/[]', json.dumps(QUIZ, ensure_ascii=False))
     js = js.replace('/*CRIT*/[]', json.dumps([[a, b] for a, b in CRITERIA], ensure_ascii=False))
     js = js.replace('/*QA*/[]', json.dumps(QA, ensure_ascii=False))
-    return head + extra + theme + nav + sections + (tail % (TEXNIKUM, js))
+    page = head + extra + theme + nav + sections + (tail % (TEXNIKUM, js))
+    sys.path.insert(0, os.path.join(TAT, '_build', 'ios'))
+    from ios import inject
+    return inject(page, num='11-dars', title='Word’da rasmlar, shakllar, WordArt va kolontitul', back='../index.html')

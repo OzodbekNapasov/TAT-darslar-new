@@ -28,6 +28,9 @@ from openpyxl.chart.label import DataLabelList
 from openpyxl.comments import Comment
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_build" / "ios"))
+from ios import inject  # noqa: E402  (ekrandagi qism iOS uslubida; @media print o'zgarmaydi)
 from openpyxl.utils import get_column_letter as CL
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.table import Table, TableStyleInfo
@@ -954,6 +957,9 @@ def pdf(path, varaqlar, dars, mavzu, downloads=()):
     doc = (f'<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
            f'<title>{dars}-dars variantlar</title>{ROLE_JS}<style>{CSS}{DL_CSS}</style></head>'
            f'<body>{bar}{"".join(pages)}{FIT_JS}</body></html>')
+    if downloads:
+        doc = inject(doc, num=f"{dars}-dars tarqatma", title=mavzu, back="dars.html", backLabel=f"{dars}-dars",
+                     noHead=True, titleEl=".dl h1")
     hp = path.with_suffix(".html")
     hp.write_text(doc, encoding="utf-8")
     if EDGE:

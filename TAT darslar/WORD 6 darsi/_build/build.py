@@ -16,6 +16,18 @@ from urllib.parse import quote
 
 from content import LESSONS, TEXNIKUM, THEMES
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '_build', 'ios'))
+from ios import inject  # noqa: E402  (iOS qatlami: TAT darslar/_build/ios)
+
+
+def ios_hub():
+    return inject(hub_page(), num='Word amaliyoti', title='MS Word amaliy mashg‘ulotlari (6 ta dars)', back='../index.html')
+
+
+def ios_lesson(L):
+    return inject(lesson_page(L), num='Word %d-dars' % L['n'], title=L['title'], back='index.html', backLabel='Word darslari')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT_HTML = os.path.join(HERE, 'out')
@@ -609,11 +621,11 @@ def main():
         with open(path, 'w', encoding='utf8', newline='\n') as f:
             f.write(text)
 
-    write(os.path.join(ROOT, 'index.html'), hub_page())
+    write(os.path.join(ROOT, 'index.html'), ios_hub())
     all_sheets = []
     ok = True
     for L in LESSONS:
-        write(os.path.join(ROOT, '%d-dars.html' % L['n']), lesson_page(L))
+        write(os.path.join(ROOT, '%d-dars.html' % L['n']), ios_lesson(L))
         sheets = [info_sheet(L)] + sheets_html(L)
         all_sheets += sheets
         src = os.path.join(OUT_HTML, '%d-dars-tarqatma.html' % L['n'])

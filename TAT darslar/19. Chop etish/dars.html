@@ -2526,6 +2526,21 @@ html[data-ios] {
   color-scheme: light;
 }
 
+/* 5-dars va uning testi (data-ios-pal="slate": --bg, --card, --text ...). --subtle bu yerda matn rangi, Next darslarida fon, shuning uchun alohida */
+html[data-ios][data-ios-pal="slate"] {
+  --bg: var(--ios-bg); --card: var(--ios-card); --card-hover: var(--ios-card); --dark: var(--ios-label);
+  --text: var(--ios-label); --muted: var(--ios-label2); --subtle: var(--ios-label3);
+  --border: var(--ios-sep); --table-border: var(--ios-sep); --card-border: var(--ios-sep);
+  --primary-hover: var(--ios-blue); --primary-gradient: var(--ios-blue);
+  --shadow-sm: none; --shadow: none; --shadow-lg: none; --shadow-hover: none;
+}
+/* Next.js darslari (1-4): o'z yopishqoq sarlavha paneli iOS nav ostida turadi, undagi mavzu nomi takrorlanmaydi */
+html[data-ios] header.glass.sticky { top: 52px !important; }
+html[data-ios] header.glass.sticky div:has(> .min-w-0 > h1) { display: none !important; }
+html[data-ios] .hero-card .header-top-row { display: none !important; }
+html[data-ios] .hero-card::before { display: none !important; }
+html[data-ios] .hero-card .hero-intro { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+
 html[data-ios][data-theme="dark"] {
   --ios-bg: #000000;
   --ios-card: #1c1c1e;
@@ -2563,7 +2578,10 @@ html[data-ios] body {
   letter-spacing: -0.01em;
 }
 html[data-ios] ::selection { background: color-mix(in srgb, var(--ios-blue) 30%, transparent); }
-html[data-ios] a { color: var(--ios-blue); }
+:where(html[data-ios] a:not([class])) { color: var(--ios-blue); }  /* sinfli havolalar o'z rangida qoladi */
+/* Next darslari: faqat qorong'i fon uchun yasalgan gradient tasmalar (from-*-950/40 ...) kunduzi oddiy karta bo'ladi */
+html[data-ios][data-theme="light"] [class*="from-"][class*="-950/"] { background-image: none !important; background-color: var(--ios-card) !important; }
+html[data-ios][data-theme="light"] [class*="-950/"] :is([class*="text-"][class*="-300"], [class*="text-"][class*="-400"]) { filter: brightness(0.62) saturate(1.2); }
 html[data-ios] strong, html[data-ios] b { color: inherit; }
 html[data-ios] code {
   background: var(--ios-fill); border: none; color: var(--ios-label);
@@ -2602,6 +2620,13 @@ html[data-ios] .top-nav, html[data-ios] .hero { display: none !important; }
   border: 0; background: none; color: var(--ios-blue) !important; font: 400 17px/1 var(--ios-font);
   text-decoration: none; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent;
 }
+/* eski muqova qatlami (TAT_COVER_HEAD): body'ni 100vh pastga suradi va "rejim" tugmalarini yashiradi */
+/* sahifaning o'z header{...} uslubi iOS sarlavhasiga tushmasin */
+html[data-ios] #ios-head { background: transparent !important; border: 0 !important; box-shadow: none !important; position: static !important; backdrop-filter: none !important; }
+/* qorong'i dizayn uchun qilingan yorug' soyalar kunduzi xira ko'rinadi */
+html[data-ios][data-theme="light"] body :not(svg):not(svg *) { text-shadow: none !important; }
+html[data-ios] body:has(#tat-topic-cover) { padding-top: 0 !important; }
+html[data-ios] #ios-nav .ios-tb { display: inline-flex !important; }
 .ios-back svg { width: 13px; height: 21px; margin-right: 4px; }
 .ios-tb svg { width: 22px; height: 22px; }
 .ios-back:hover, .ios-tb:hover { background: var(--ios-fill2); }
@@ -2808,6 +2833,11 @@ html[data-ios] .dl a.back { display: none; }
 html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep) !important; border-radius: 4px; }
 
 }
+
+/* chop etishda iOS qismlari qog'ozga tushmaydi */
+@media print {
+  #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
+}
 </style>
 <script>window.TAT_IOS = {"num": "19-dars", "title": "Hujjatlarni printerdan chop etish", "back": "../index.html"};
 /* TAT darslari: iOS qatlami (rejim, navigatsiya paneli, katta sarlavha, bo'limlar varag'i).
@@ -2818,6 +2848,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
   var KEY = 'tat-ios-theme';
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   d.setAttribute('data-ios', '');
+  if (C.pal) d.setAttribute('data-ios-pal', C.pal);  // sahifaning eski palitrasi (masalan 'slate': --bg, --card, --text)
 
   function mode() { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } }
   function resolved() { var m = mode(); return m === 'system' ? (mq && mq.matches ? 'dark' : 'light') : m; }
@@ -2832,12 +2863,21 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
     return t;
   }
   apply();
-  /* boshqa skript data-theme'ni o'zgartirsa, qaytariladi */
+  /* boshqa skript (yoki Next.js/React qayta chizishi) data-theme, data-ios yoki nav'ni o'chirsa, qaytariladi */
+  var built = false, pending = 0;
+  function ensure() {
+    pending = 0;
+    if (!d.hasAttribute('data-ios')) d.setAttribute('data-ios', '');
+    if (C.pal && !d.hasAttribute('data-ios-pal')) d.setAttribute('data-ios-pal', C.pal);
+    if (d.getAttribute('data-theme') !== resolved()) apply();
+    if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
+      document.querySelectorAll('#ios-head, .ios-dim, .ios-menu, .ios-sheet').forEach(function (x) { x.remove(); });
+      build();
+    }
+  }
+  function later() { if (!pending) pending = setTimeout(ensure, 30); }
   if (window.MutationObserver) {
-    new MutationObserver(function () {
-      var t = resolved();
-      if (d.getAttribute('data-theme') !== t) apply();
-    }).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+    new MutationObserver(later).observe(d, { attributes: true, attributeFilter: ['data-theme', 'data-ios'], childList: true });
   }
 
   var SVG = {
@@ -2871,8 +2911,13 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
   }
   function bgLum(n) {
     while (n && n.nodeType === 1) {
-      var c = rgba(getComputedStyle(n).backgroundColor);
+      var st = getComputedStyle(n), c = rgba(st.backgroundColor);
       if (c && c.a >= 0.5) return lum(c);
+      if (/gradient/.test(st.backgroundImage)) {  // gradientli tugma: ranglarning o'rtachasi
+        var cols = st.backgroundImage.match(/rgba?\([^)]+\)/g) || [], sum = 0, cnt = 0;
+        cols.forEach(function (x) { var q = rgba(x); if (q && q.a >= 0.5) { sum += lum(q); cnt++; } });
+        if (cnt) return sum / cnt;
+      }
       n = n.parentElement;
     }
     return 1;
@@ -2885,7 +2930,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
   }
   function fix() {
     unfix();
-    if (d.getAttribute('data-theme') !== 'light' || !document.body) return;
+    if (C.noFix || d.getAttribute('data-theme') !== 'light' || !document.body) return;  // noFix: sahifaning o'z kunduzgi rejimi bor
     var all = document.body.getElementsByTagName('*');
     var i, n, cs, c;
     for (i = 0; i < all.length; i++) {
@@ -2944,10 +2989,12 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
   function build() {
     if (document.getElementById('ios-nav') || C.noNav) { fix(); return; }
     var b = document.body;
+    if (!built && window.MutationObserver) new MutationObserver(later).observe(b, { childList: true });
+    built = true;
     var title = C.title || (document.title || '').split(/[—|]/)[0];
     var nav = el('nav', { id: 'ios-nav', 'aria-label': 'Navigatsiya' });
     nav.innerHTML = '<div class="ios-in"><div class="ios-left"><a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back +
-      '<span>Mundarija</span></a></div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+      '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a></div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
     var right = nav.querySelector('.ios-right');
     var secs = sections();
     if (secs.length > 1) {
@@ -2972,20 +3019,22 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
     dim.addEventListener('click', closeAll);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 
-    var head = el('header', { id: 'ios-head' });
-    head.innerHTML = (C.num ? '<p class="ios-cap">' + esc(C.num) + '</p>' : '') + '<h1>' + esc(title) + '</h1>';
-    var anchor = C.after ? document.querySelector(C.after) : null;
-    if (anchor) { anchor.parentNode.insertBefore(head, anchor.nextSibling); anchor.parentNode.insertBefore(nav, head); }
-    else { b.insertBefore(head, b.firstChild); b.insertBefore(nav, head); }
+    // noHead: sahifaning o'z katta sarlavhasi bor (masalan Excel tarqatma paneli), iOS sarlavhasi qo'shilmaydi
+    var head = C.noHead ? null : el('header', { id: 'ios-head' });
+    if (head) head.innerHTML = (C.num ? '<p class="ios-cap">' + esc(C.num) + '</p>' : '') + '<h1>' + esc(title) + '</h1>';
+    var anchor = C.after ? document.querySelector(C.after) : null, first = head || nav;
+    if (anchor) { anchor.parentNode.insertBefore(first, anchor.nextSibling); if (head) anchor.parentNode.insertBefore(nav, head); }
+    else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
 
-    var h1 = head.querySelector('h1');
+    var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     // katta sarlavhani sahifadagi birinchi bo'lim sarlavhasi bilan bir chiziqqa tekislash
     function align() {
+      if (!head) return;
       var t = null, hs = document.querySelectorAll('main h2, section h2, .section h2, h2');
       for (var i = 0; i < hs.length; i++) { if (!hs[i].closest('#ios-head, #ios-nav, .ios-sheet, .ios-menu') && hs[i].offsetParent) { t = hs[i]; break; } }
       head.style.paddingLeft = head.style.paddingRight = '';

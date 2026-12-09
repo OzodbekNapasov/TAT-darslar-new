@@ -68,6 +68,21 @@ html[data-ios] {
   color-scheme: light;
 }
 
+/* 5-dars va uning testi (data-ios-pal="slate": --bg, --card, --text ...). --subtle bu yerda matn rangi, Next darslarida fon, shuning uchun alohida */
+html[data-ios][data-ios-pal="slate"] {
+  --bg: var(--ios-bg); --card: var(--ios-card); --card-hover: var(--ios-card); --dark: var(--ios-label);
+  --text: var(--ios-label); --muted: var(--ios-label2); --subtle: var(--ios-label3);
+  --border: var(--ios-sep); --table-border: var(--ios-sep); --card-border: var(--ios-sep);
+  --primary-hover: var(--ios-blue); --primary-gradient: var(--ios-blue);
+  --shadow-sm: none; --shadow: none; --shadow-lg: none; --shadow-hover: none;
+}
+/* Next.js darslari (1-4): o'z yopishqoq sarlavha paneli iOS nav ostida turadi, undagi mavzu nomi takrorlanmaydi */
+html[data-ios] header.glass.sticky { top: 52px !important; }
+html[data-ios] header.glass.sticky div:has(> .min-w-0 > h1) { display: none !important; }
+html[data-ios] .hero-card .header-top-row { display: none !important; }
+html[data-ios] .hero-card::before { display: none !important; }
+html[data-ios] .hero-card .hero-intro { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+
 html[data-ios][data-theme="dark"] {
   --ios-bg: #000000;
   --ios-card: #1c1c1e;
@@ -105,7 +120,10 @@ html[data-ios] body {
   letter-spacing: -0.01em;
 }
 html[data-ios] ::selection { background: color-mix(in srgb, var(--ios-blue) 30%, transparent); }
-html[data-ios] a { color: var(--ios-blue); }
+:where(html[data-ios] a:not([class])) { color: var(--ios-blue); }  /* sinfli havolalar o'z rangida qoladi */
+/* Next darslari: faqat qorong'i fon uchun yasalgan gradient tasmalar (from-*-950/40 ...) kunduzi oddiy karta bo'ladi */
+html[data-ios][data-theme="light"] [class*="from-"][class*="-950/"] { background-image: none !important; background-color: var(--ios-card) !important; }
+html[data-ios][data-theme="light"] [class*="-950/"] :is([class*="text-"][class*="-300"], [class*="text-"][class*="-400"]) { filter: brightness(0.62) saturate(1.2); }
 html[data-ios] strong, html[data-ios] b { color: inherit; }
 html[data-ios] code {
   background: var(--ios-fill); border: none; color: var(--ios-label);
@@ -144,6 +162,13 @@ html[data-ios] .top-nav, html[data-ios] .hero { display: none !important; }
   border: 0; background: none; color: var(--ios-blue) !important; font: 400 17px/1 var(--ios-font);
   text-decoration: none; cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent;
 }
+/* eski muqova qatlami (TAT_COVER_HEAD): body'ni 100vh pastga suradi va "rejim" tugmalarini yashiradi */
+/* sahifaning o'z header{...} uslubi iOS sarlavhasiga tushmasin */
+html[data-ios] #ios-head { background: transparent !important; border: 0 !important; box-shadow: none !important; position: static !important; backdrop-filter: none !important; }
+/* qorong'i dizayn uchun qilingan yorug' soyalar kunduzi xira ko'rinadi */
+html[data-ios][data-theme="light"] body :not(svg):not(svg *) { text-shadow: none !important; }
+html[data-ios] body:has(#tat-topic-cover) { padding-top: 0 !important; }
+html[data-ios] #ios-nav .ios-tb { display: inline-flex !important; }
 .ios-back svg { width: 13px; height: 21px; margin-right: 4px; }
 .ios-tb svg { width: 22px; height: 22px; }
 .ios-back:hover, .ios-tb:hover { background: var(--ios-fill2); }
@@ -349,4 +374,9 @@ html[data-ios] .dl a.main { background: var(--ios-blue) !important; color: #fff 
 html[data-ios] .dl a.back { display: none; }
 html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep) !important; border-radius: 4px; }
 
+}
+
+/* chop etishda iOS qismlari qog'ozga tushmaydi */
+@media print {
+  #ios-nav, #ios-head, .ios-dim, .ios-menu, .ios-sheet { display: none !important; }
 }
