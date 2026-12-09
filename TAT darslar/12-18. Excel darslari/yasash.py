@@ -216,7 +216,7 @@ def dars12():
         s.steps = [f"A1 ga «{nom}» deb yozing. A1:E1 ni belgilab «Объединить и поместить в центре» bosing; shrift 14, qalin.",
                    "3-qatordan boshlab jadvalni kiriting.",
                    "A3:E11 ni belgilab Ctrl+T bosing (Smart jadval), «Таблица с заголовками» belgilangan bo'lsin.",
-                   "Narxi ustuniga son formati bering: Формат ячеек → (все форматы) → # ##0 \"so'm\".",
+                   "Narxi ustuniga son formati bering: Формат ячеек → (все форматы) → # ##0\" so'm\".",
                    "Sana ustuniga «Краткая дата» formatini bering.",
                    "Jadvalga «Все границы» chegarasini bering, sarlavha qatorini qalin qiling, ustunlarni moslang."]
         s.izoh = "A1:E1 birlashtirilgan (shrift 14, qalin); A3:E11 Smart jadval (Ctrl+T); Narxi: so'm formati; sana: Краткая дата; Все границы."
@@ -939,7 +939,7 @@ def dl_bar(dars, mavzu, items):
     links = "".join(
         f'<a href="./{urllib.parse.quote(f)}" download class="{"main " if main else ""}{"teacher-only" if t else ""}">'
         f'{html.escape(lab)}</a>' for f, lab, main, t in items)
-    return (f'<div class="dl"><a class="back" href="../../index.html">← Mundarija</a>'
+    return (f'<div class="dl"><a class="back" href="dars.html">← {dars}-dars sahifasi</a>'
             f'<h1>Excel. {dars}-dars: {html.escape(mavzu)}</h1>'
             f'<p>Quyida tarqatma (A4, o\'rtasidan qirqiladi) va shu darsning fayllari. Chop etish: Ctrl + P.</p>'
             f'<div class="row">{links}</div></div>')
