@@ -11,6 +11,10 @@ import re
 import urllib.parse
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent / "ios"))
+from ios import inject  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 TAT = HERE.parent
 BASE = TAT / "11. Rasmlar, shakllar, WordArt va kolontitul" / "dars.html"
@@ -219,8 +223,8 @@ def build_page(L):
                        '<div id="quiz"></div><div class="quiz-score" id="quiz-score"></div>', last=True)
     quiz_js = "var QUIZ = %s;" % __import__("json").dumps(L["quiz"], ensure_ascii=False)
     title = "%d-Dars: %s — Tibbiyotda Axborot Texnologiyalari" % (L["n"], L["title"])
-    return """<!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+    page = """<!DOCTYPE html>
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -298,3 +302,5 @@ def build_page(L):
            back=ico('<polyline points="15 18 9 12 15 6"/>', 15, 2.5), fwd=ico('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 15, 2.5),
            icon13=ico(L["icon"], 13, 2.5), badge=e(L["badge"]), hero_title=L["hero_title"], hero_desc=L["hero_desc"],
            chips=chips, secs=secs, quiz_sec=quiz_sec, quiz_js=quiz_js, js=JS)
+    # iOS qatlami: kun/tun rejimi, katta sarlavha, navigatsiya paneli (_build/ios)
+    return inject(page, num="%d-dars" % L["n"], title=L["title"], back="../index.html")
