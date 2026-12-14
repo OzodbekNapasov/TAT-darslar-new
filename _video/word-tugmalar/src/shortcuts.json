@@ -1,0 +1,588 @@
+[
+ {
+  "id": "ctrl_n",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "N"
+  ],
+  "mouse": null,
+  "title": "Yangi bo‘sh hujjat ochadi",
+  "desc": "Oldingi faylni yopmasdan, toza oq qog‘ozli yangi Word oynasini ochadi.",
+  "when": "Yangi ish yoki yangi bemor kartasi boshlaganda.",
+  "after": "Word ochilgandan keyin istalgan vaqtda.",
+  "steps": [
+   "Joriy hujjat ochiq turibdi",
+   "Ctrl + N tugmalari bosildi",
+   "Yangi bo‘sh Hujjat2.docx ochildi!"
+  ]
+ },
+ {
+  "id": "ctrl_o",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "O"
+  ],
+  "mouse": null,
+  "title": "Saqlangan hujjatni ochadi",
+  "desc": "Kompyuter xotirasidagi mavjud hujjatlarni tanlash va ochish oynasini chaqiradi.",
+  "when": "Oldingi faylni davom ettirganda.",
+  "after": "Word ochilgandan keyin.",
+  "steps": [
+   "Word oynasi tayyor",
+   "Ctrl + O: Fayl tanlash oynasi ochildi",
+   "Epikriz_2026.docx ekranga yuklandi!"
+  ]
+ },
+ {
+  "id": "ctrl_s",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "S"
+  ],
+  "mouse": null,
+  "title": "Hujjatni saqlaydi",
+  "desc": "Kiritilgan o‘zgarishlarni darhol xotiraga yozib, ma‘lumot yo‘qolishidan saqlaydi.",
+  "when": "Tez-tez, ayniqsa o‘zgarish kiritgandan keyin.",
+  "after": "Matn yozish yoki tahrirlashdan keyin.",
+  "steps": [
+   "Hujjatda saqlanmagan o‘zgarish (*) bor",
+   "Ctrl + S bosildi — saqlanmoqda...",
+   "Hujjat muvaffaqiyatli saqlandi!"
+  ]
+ },
+ {
+  "id": "f12",
+  "cat": "fayl",
+  "keys": [
+   "F12"
+  ],
+  "mouse": null,
+  "title": "Hujjatni yangi nom bilan saqlaydi",
+  "desc": "Faylning asl nusxasini buzmasdan, uni boshqa nom yoki joyga nusxa qilib saqlaydi.",
+  "when": "Faylning nusxasini boshqa nom bilan saqlaganda.",
+  "after": "Ctrl+S dan keyin.",
+  "steps": [
+   "Hisobot.docx ochiq turibdi",
+   "F12: Boshqa nom bilan saqlash oynasi",
+   "Hisobot_2026.docx sifatida saqlandi!"
+  ]
+ },
+ {
+  "id": "ctrl_p",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "P"
+  ],
+  "mouse": null,
+  "title": "Chop etish oynasini ochadi",
+  "desc": "Hujjatning qog‘ozdagi ko‘rinishini tekshirish va printerga yuborish oynasini ochadi.",
+  "when": "Hujjatni qog‘ozga chiqarmoqchi bo‘lganda.",
+  "after": "Hujjat saqlangandan keyin.",
+  "steps": [
+   "Hujjat chop etishga tayyor",
+   "Ctrl + P tugmalari bosildi",
+   "Printer va A4 oldindan ko‘rish ochildi!"
+  ]
+ },
+ {
+  "id": "ctrl_w",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "W"
+  ],
+  "mouse": null,
+  "title": "Hujjatni yopadi",
+  "desc": "Word dasturidan chiqmasdan, faqat ochiq turgan joriy hujjat oynasini yopadi.",
+  "when": "Ishni tugatganda.",
+  "after": "Ctrl+S dan keyin.",
+  "steps": [
+   "Ariza.docx hujjati ochiq",
+   "Ctrl + W tugmalari bosildi",
+   "Faqat hujjat yopildi, Word ochiq qoldi!"
+  ]
+ },
+ {
+  "id": "ctrl_z",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "Z"
+  ],
+  "mouse": null,
+  "title": "Oxirgi amalni bekor qiladi",
+  "desc": "Adashib o‘chirib yuborilgan matn yoki noto‘g‘ri amalni darhol ortga qaytaradi.",
+  "when": "Xato qilganda yoki o‘chirilgan matnni qaytarmoqchi bo‘lganda.",
+  "after": "Xato qilingandan darhol keyin.",
+  "steps": [
+   "\"bronxit\" so‘zi adashib o‘chib ketdi",
+   "Ctrl + Z (Bekor qilish) bosildi",
+   "O‘chirilgan so‘z darhol joyiga qaytdi!"
+  ]
+ },
+ {
+  "id": "ctrl_y",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "Y"
+  ],
+  "mouse": null,
+  "title": "Bekor qilingan amalni qaytaradi",
+  "desc": "Ctrl+Z bilan ortiqcha bekor qilingan amalni qayta oldinga tiklaydi.",
+  "when": "Ctrl+Z ni ortga qaytarmoqchi bo‘lganda.",
+  "after": "Ctrl+Z dan keyin.",
+  "steps": [
+   "Sarlavha bezagi bekor qilingan edi",
+   "Ctrl + Y (Qaytarish) bosildi",
+   "Bekor qilingan amal qayta tiklandi!"
+  ]
+ },
+ {
+  "id": "f4",
+  "cat": "fayl",
+  "keys": [
+   "F4"
+  ],
+  "mouse": null,
+  "title": "Oxirgi amalni takrorlaydi",
+  "desc": "Oldingi formatlash yoki tahrir amalini yangi joyda bitta bosishda takrorlaydi.",
+  "when": "Oldingi yozish yoki formatlash amalini boshqa joyda takrorlaganda.",
+  "after": "Oxirgi amal bajarilgandan keyin.",
+  "steps": [
+   "1-band ko‘k qalin qilindi, 2-band tanlandi",
+   "F4 klavishi bosildi",
+   "Xuddi shu format boshqa bandlarga qo‘llandi!"
+  ]
+ },
+ {
+  "id": "ctrl_f",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "F"
+  ],
+  "mouse": null,
+  "title": "So‘zni hujjatdan qidiradi",
+  "desc": "Katta matn ichidan kerakli so‘z, sana yoki bemor familiyasini bir zumda topadi.",
+  "when": "Kerakli joyni tez topmoqchi bo‘lganda.",
+  "after": "Istalgan vaqtda.",
+  "steps": [
+   "Katta tibbiy matn ochiq",
+   "Ctrl + F: \"bemor\" so‘zi qidirildi",
+   "Barcha 3 ta natija sariq rangda ajraldi!"
+  ]
+ },
+ {
+  "id": "ctrl_h",
+  "cat": "fayl",
+  "keys": [
+   "Ctrl",
+   "H"
+  ],
+  "mouse": null,
+  "title": "So‘zni topib, boshqasiga almashtiradi",
+  "desc": "Butun hujjat bo‘ylab bir xil so‘zni birdaniga yangisiga almashtiradi.",
+  "when": "Bir xil so‘zni hamma joyda o‘zgartirmoqchi bo‘lganda.",
+  "after": "Ctrl+F dan keyin yoki o‘zi.",
+  "steps": [
+   "Matnda \"pasiyent\" xato yozilgan",
+   "Ctrl + H: \"pasiyent\" -> \"bemor\"",
+   "Hamma joyda avtomatik almashtirildi!"
+  ]
+ },
+ {
+  "id": "f1",
+  "cat": "fayl",
+  "keys": [
+   "F1"
+  ],
+  "mouse": null,
+  "title": "Yordam oynasini ochadi",
+  "desc": "Microsoft Word rasmiy yo‘riqnomasi va qidiruv yordam panelini ochadi.",
+  "when": "Biror funksiya nimaga kerakligini bilmasangiz.",
+  "after": "Istalgan vaqtda.",
+  "steps": [
+   "Funksiya bo‘yicha savol tug‘ildi",
+   "F1 klavishi bosildi",
+   "O‘ng tomonda Word Yordam paneli ochildi!"
+  ]
+ },
+ {
+  "id": "ctrl_b",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "B"
+  ],
+  "mouse": null,
+  "title": "Matnni qalin qiladi (Bold)",
+  "desc": "Tanlangan matn harflarini to‘q va qalin ko‘rinishga keltiradi.",
+  "when": "Sarlavha yoki muhim so‘zni ajratmoqchi bo‘lganda.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "\"TASHXIS:\" so‘zi belgilandi",
+   "Ctrl + B tugmalari bosildi",
+   "Matn qalin (Bold) ko‘rinishga o‘tdi!"
+  ]
+ },
+ {
+  "id": "ctrl_i",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "I"
+  ],
+  "mouse": null,
+  "title": "Matnni qiyshiq (kursiv) qiladi",
+  "desc": "Tanlangan so‘zga kursiv qiyalik beradi (tibbiyotda lotincha atamalar uchun).",
+  "when": "Chet tilidagi so‘z yoki iqtibosni ajratganda.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "Lotincha dori nomi belgilandi",
+   "Ctrl + I tugmalari bosildi",
+   "Matn kursiv (qiyshiq) shriftga o‘tdi!"
+  ]
+ },
+ {
+  "id": "ctrl_u",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "U"
+  ],
+  "mouse": null,
+  "title": "Matn ostiga chiziq tortadi",
+  "desc": "Belgilangan so‘z yoki ibora ostidan uzluksiz chiziq chizadi.",
+  "when": "Muhim joyni belgilash kerak bo‘lganda (rasmiy hujjatda kam ishlatiladi).",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "\"Muhim eslatma\" iborasi belgilandi",
+   "Ctrl + U tugmalari bosildi",
+   "Iboraning ostiga chiziq tortildi!"
+  ]
+ },
+ {
+  "id": "ctrl_e",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "E"
+  ],
+  "mouse": null,
+  "title": "Matnni o‘rtaga tekislaydi",
+  "desc": "Sarlavha yoki alohida qatorni varaqning aniq markaziga joylashtiradi.",
+  "when": "Sarlavha yoki imzo uchun.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "\"ARIZA\" sarlavhasi chap chetda",
+   "Ctrl + E tugmalari bosildi",
+   "Sarlavha sahifa markaziga o‘tdi!"
+  ]
+ },
+ {
+  "id": "ctrl_l",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "L"
+  ],
+  "mouse": null,
+  "title": "Matnni chapga tekislaydi",
+  "desc": "Qatorlarni sahifaning chap hoshiyasi bo‘yicha tekislaydi.",
+  "when": "Oddiy matn uchun.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "Matn o‘ng chetda turibdi",
+   "Ctrl + L tugmalari bosildi",
+   "Matn chap chetga tekislandi!"
+  ]
+ },
+ {
+  "id": "ctrl_r",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "R"
+  ],
+  "mouse": null,
+  "title": "Matnni o‘ngga tekislaydi",
+  "desc": "Sana, imzo yoki ariza bosh qismini (\"shapka\") o‘ng chetga joylashtiradi.",
+  "when": "Sana yoki imzoni o‘ng tomonga qo‘yganda.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "Sana va imzo chap chetda turibdi",
+   "Ctrl + R tugmalari bosildi",
+   "Yozuv o‘ng hoshiyaga tekislandi!"
+  ]
+ },
+ {
+  "id": "ctrl_j",
+  "cat": "formatlash",
+  "keys": [
+   "Ctrl",
+   "J"
+  ],
+  "mouse": null,
+  "title": "Matnni ikki chetga teng tekislaydi",
+  "desc": "Qatorlarning chap va o‘ng chetlarini kitobdagidek chizg‘ichday tekis qiladi.",
+  "when": "Ariza yoki rasmiy matn uchun.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "Abzatsning o‘ng cheti notekis",
+   "Ctrl + J tugmalari bosildi",
+   "Ikkala chet mukammal tekislandi!"
+  ]
+ },
+ {
+  "id": "ctrl_c",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "C"
+  ],
+  "mouse": null,
+  "title": "Tanlangan matnni nusxalaydi",
+  "desc": "Matnni o‘z joyida qoldirgan holda almashish buferiga nusxasini oladi.",
+  "when": "Matnni boshqa joyga nusxa qilmoqchi bo‘lganda.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "\"Paratsetamol 500 mg\" belgilandi",
+   "Ctrl + C tugmalari bosildi",
+   "Asl matn qoldi, nusxasi buferga olindi!"
+  ]
+ },
+ {
+  "id": "ctrl_x",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "X"
+  ],
+  "mouse": null,
+  "title": "Tanlangan matnni kesib oladi",
+  "desc": "Matnni eski joyidan olib tashlab, boshqa joyga ko‘chirish uchun buferga oladi.",
+  "when": "Matnni boshqa joyga ko‘chirmoqchi bo‘lganda.",
+  "after": "Matnni belgilagandan keyin.",
+  "steps": [
+   "\"2-bo‘lim\" satri belgilandi",
+   "Ctrl + X tugmalari bosildi",
+   "Satr o‘z joyidan qirqilib buferga o‘tdi!"
+  ]
+ },
+ {
+  "id": "ctrl_v",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "V"
+  ],
+  "mouse": null,
+  "title": "Nusxalangan matnni qo‘yadi",
+  "desc": "Buferdagi nusxalangan yoki kesilgan matnni kursor turgan joyga joylashtiradi.",
+  "when": "Matnni yangi joyga joylashtirmoqchi bo‘lganda.",
+  "after": "Ctrl+C yoki Ctrl+X dan keyin.",
+  "steps": [
+   "Buferda matn bor, kursor yangi satrda",
+   "Ctrl + V tugmalari bosildi",
+   "Matn kursor turgan joyga qo‘yildi!"
+  ]
+ },
+ {
+  "id": "ctrl_a",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "A"
+  ],
+  "mouse": null,
+  "title": "Hujjatning hammasini tanlaydi",
+  "desc": "Fayldagi barcha matn, sarlavha va abzatslarni birdaniga to‘liq belgilaydi.",
+  "when": "Hammasini birdan o‘zgartirmoqchi bo‘lganda.",
+  "after": "Istalgan vaqtda.",
+  "steps": [
+   "Ko‘p qismli hujjat ochiq",
+   "Ctrl + A tugmalari bosildi",
+   "Butun hujjat to‘liq belgilandi!"
+  ]
+ },
+ {
+  "id": "ctrl_bs",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "Backspace"
+  ],
+  "mouse": null,
+  "title": "Kursor oldidagi so‘zni o‘chiradi",
+  "desc": "Harfma-harf emas, kursor oldidagi butun so‘zni bir martada o‘chiradi.",
+  "when": "Butun so‘zni bir marta o‘chirmoqchi bo‘lganda.",
+  "after": "Xato yozilgandan keyin.",
+  "steps": [
+   "\"yuqoriiiii\" so‘zi xato yozildi",
+   "Ctrl + Backspace bosildi",
+   "Butun xato so‘z bir zarbada o‘chdi!"
+  ]
+ },
+ {
+  "id": "ctrl_enter",
+  "cat": "tahrirlash",
+  "keys": [
+   "Ctrl",
+   "Enter"
+  ],
+  "mouse": null,
+  "title": "Yangi sahifa boshlaydi",
+  "desc": "Enter ni ko‘p bosmasdan, darhol yangi toza sahifadan yozishni boshlaydi.",
+  "when": "Yangi sahifadan yozmoqchi bo‘lganda (masalan, ilova).",
+  "after": "Joriy sahifa matni tugagandan keyin.",
+  "steps": [
+   "1-sahifa matni yakunlandi",
+   "Ctrl + Enter (Sahifa uzilishi) bosildi",
+   "Pastda toza 2-sahifa ochildi!"
+  ]
+ },
+ {
+  "id": "m_click",
+  "cat": "sichqoncha",
+  "keys": [
+   "Chap tugma (1x)"
+  ],
+  "mouse": "click-1",
+  "title": "Bosilgan joyga kursorni qo‘yadi",
+  "desc": "Matn ichidagi istalgan nuqtaga yozish kursorini darhol ko‘chiradi.",
+  "when": "Shu joydan yozish yoki tahrirlashni davom ettirganda.",
+  "after": "Istalgan vaqtda.",
+  "steps": [
+   "Kursor matn boshida turibdi",
+   "Kerakli joyga 1 marta chap tugma bosildi",
+   "Kursor aynan shu nuqtaga o‘tdi!"
+  ]
+ },
+ {
+  "id": "m_dbl",
+  "cat": "sichqoncha",
+  "keys": [
+   "2 marta bosish"
+  ],
+  "mouse": "click-2",
+  "title": "Bitta so‘zni tanlaydi",
+  "desc": "So‘z ustiga chap tugmani 2 marta tez bosilsa, aynan shu so‘z to‘liq belgilanadi.",
+  "when": "So‘zni tez belgilash uchun.",
+  "after": "Sichqoncha so‘z ustida turganda.",
+  "steps": [
+   "Sichqoncha \"diagnostika\" so‘zi ustida",
+   "Chap tugma 2 marta tez bosildi",
+   "Faqat bitta \"diagnostika\" so‘zi belgilandi!"
+  ]
+ },
+ {
+  "id": "m_tpl",
+  "cat": "sichqoncha",
+  "keys": [
+   "3 marta bosish"
+  ],
+  "mouse": "click-3",
+  "title": "Butun abzatsni tanlaydi",
+  "desc": "Abzats ichida 3 marta tez chertilsa, butun xatboshi boshidan oxirigacha tanlanadi.",
+  "when": "Abzatsni to‘liq belgilash uchun.",
+  "after": "Sichqoncha abzats ichida turganda.",
+  "steps": [
+   "Sichqoncha 1-abzats ichida turibdi",
+   "Chap tugma 3 marta tez bosildi",
+   "Butun 1-abzats to‘liq belgilandi!"
+  ]
+ },
+ {
+  "id": "m_line",
+  "cat": "sichqoncha",
+  "keys": [
+   "Qator chetida bosish"
+  ],
+  "mouse": "click-1",
+  "title": "Bitta qatorni tanlaydi",
+  "desc": "Chap oq hoshiyaga keltirilganda strelka o‘ngga qaraydi; 1 marta bosilsa qator tanlanadi.",
+  "when": "Qatorni o‘chirish yoki ko‘chirish uchun.",
+  "after": "Sichqoncha matn chap chetiga yetganda.",
+  "steps": [
+   "Kursor chap hoshiyada o‘ngga qaradi",
+   "2-qator qarshisida 1 marta bosildi",
+   "Aynan 2-qator to‘liq belgilandi!"
+  ]
+ },
+ {
+  "id": "m_shift",
+  "cat": "sichqoncha",
+  "keys": [
+   "Shift",
+   "Bosish"
+  ],
+  "mouse": "click-1",
+  "title": "Kursor va bosilgan joy orasini tanlaydi",
+  "desc": "Boshlang‘ich kursordan Shift bosib chertilgan nuqtagacha barcha matnni belgilaydi.",
+  "when": "Uzun matn qismini belgilaganda.",
+  "after": "Sichqoncha boshlang‘ich joyda turganda.",
+  "steps": [
+   "Kursor boshlang‘ich so‘zda turibdi",
+   "Shift ushlab oxirgi so‘zga bosildi",
+   "Ikki nuqta oralig‘i to‘liq belgilandi!"
+  ]
+ },
+ {
+  "id": "m_ctrl",
+  "cat": "sichqoncha",
+  "keys": [
+   "Ctrl",
+   "Bosish"
+  ],
+  "mouse": "click-1",
+  "title": "Bitta gapni belgilaydi",
+  "desc": "Ctrl tugmasini bosib turib gap ichiga 1 marta bosilsa, nuqtagacha butun gap tanlanadi.",
+  "when": "Gapni tez belgilash uchun.",
+  "after": "Ctrl tugmasi bosib turilganda.",
+  "steps": [
+   "3 ta gapli abzats, kursor 2-gapda",
+   "Ctrl ushlab 1 marta bosildi",
+   "Aynan 2-gap nuqtasigacha belgilandi!"
+  ]
+ },
+ {
+  "id": "m_scroll",
+  "cat": "sichqoncha",
+  "keys": [
+   "G‘ildirak aylantirish"
+  ],
+  "mouse": "scroll-on",
+  "title": "Hujjatni yuqoriga yoki pastga suradi",
+  "desc": "Sichqoncha g‘ildiragini aylantirib sahifalar bo‘ylab tez ko‘zdan kechirish.",
+  "when": "Hujjatni tez ko‘zdan kechirganda.",
+  "after": "Hujjat ochilgandan keyin.",
+  "steps": [
+   "Hujjatning yuqori qismi ko‘rinmoqda",
+   "Sichqoncha g‘ildiragi pastga aylantirildi",
+   "Hujjat pastki bo‘limlarga silliq surildi!"
+  ]
+ },
+ {
+  "id": "m_zoom",
+  "cat": "sichqoncha",
+  "keys": [
+   "Ctrl",
+   "G‘ildirak"
+  ],
+  "mouse": "scroll-on",
+  "title": "Matnni kattalashtiradi / kichraytiradi",
+  "desc": "Ctrl ushlab g‘ildirak aylantirilsa, shriftni o‘zgartirmay sahifa masshtabi (Zoom) o‘zgaradi.",
+  "when": "Matnni yaqindan ko‘rmoqchi bo‘lganda.",
+  "after": "Ctrl bosib turgan holda g‘ildirak aylantiriladi.",
+  "steps": [
+   "Sahifa 100% oddiy masshtabda",
+   "Ctrl ushlab g‘ildirak oldinga aylantirildi",
+   "Hujjat 150% ga yaqinlashib kattalashdi!"
+  ]
+ }
+]
