@@ -434,7 +434,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 /* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
 html[data-ios-gate] body > *:not(#ios-cover):not(#ios-nav):not(#ios-head):not(.ios-dim):not(.ios-menu):not(.ios-sheet) { display: none !important; }
 html[data-ios] [data-ios-hid] { display: none !important; }
-html[data-ios-test] .ios-back { display: none !important; }
+html[data-ios-test]:not([data-ios-portal]) .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
 /* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
 #ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
@@ -525,3 +525,31 @@ html[data-ios] .xfx-row .xfx-input, html[data-ios] .xfx-row .xfx-input:disabled 
 html[data-ios] .xfx-row .nav-btn { border-radius: 9px; }
 html[data-ios] :is(.xfmt-row, .xsrt-ctrl) :is(input, select) { background: var(--ios-fill2); color: var(--ios-label); border-color: var(--ios-sep); }
 html[data-ios] .xi-bar input { background: transparent; color: #222; }
+
+/* portal sozlamalaridan sinxronlanadigan reduced-motion rejimi */
+html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* dars ichidagi test natijasi saqlanganda chiqadigan bildirishnoma */
+.ios-toast {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 99999;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  max-width: min(92vw, 480px); padding: 12px 16px; border-radius: 16px;
+  background: color-mix(in srgb, var(--ios-card) 92%, transparent);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  color: var(--ios-label); border: 1px solid var(--ios-sep);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  font: 600 14px/1.35 var(--ios-font);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.ios-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.ios-toast a {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: 10px;
+  background: var(--ios-blue); color: #fff !important;
+  font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.ios-toast a:hover { filter: brightness(1.08); }
+@media print { .ios-toast { display: none !important; } }

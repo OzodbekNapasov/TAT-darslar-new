@@ -10,7 +10,15 @@ results:'M3 20h18M6 16v-5m6 5V3m6 13V7',
 right:'M9 5l7 7-7 7',arrow:'M3 12h17m-7-7 7 7-7 7',
 moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
 sun:'M17 12a5 5 0 1 0-10 0a5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
-search:'M17 10a7 7 0 1 0-14 0a7 7 0 1 0 14 0M15 15l6 6',close:'M6 6l12 12M6 18 18 6'};
+search:'M17 10a7 7 0 1 0-14 0a7 7 0 1 0 14 0M15 15l6 6',close:'M6 6l12 12M6 18 18 6',
+user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8',
+globe:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
+spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z',
+type:'M4 7V4h16v3M9 20h6M12 4v16',
+motion:'M3 12h4l3-7 4 14 3-7h4',
+shuffle:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5',
+chev:'M6 9l6 6 6-6',
+check:'M5 12.5l4.5 4.5L19 7.5'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 function chip(id){
  const tracks=Array.from({length:9},(_,j)=>{
@@ -28,13 +36,66 @@ function chip(id){
  <path d="M279 232h42v47h47v42h-47v47h-42v-47h-47v-42h47Z" fill="url(#${id})" opacity=".95"/>
  <path d="M211 300h55l14-22 21 49 15-40 11 13h62" stroke="#fff" stroke-width="5"/></svg>`
 }
-document.querySelectorAll('.logo').forEach(el=>el.innerHTML=icon('book'));
-$('.chip').innerHTML=chip('entryChip');
+function logoSvg(uid){
+ const g=`lg_${uid}`;
+ return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+ <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f46e5"/><stop offset=".52" stop-color="#0ea5e9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+ <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#${g})"/>
+ <path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff" fill-opacity=".24"/>
+ <path d="M10 24h8l3-7 4.5 14L29 20l2.5 4H38" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M35 9l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/></svg>`;
+}
+function taperLine(uid,pos,wide=920,thick=2.8){
+ const cy=8;
+ return `<svg class="taper ${pos}" viewBox="0 0 ${wide} 16" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="tl_${uid}_${pos}" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+ <stop offset=".16" stop-color="#e0f7ff" stop-opacity=".42"/>
+ <stop offset=".5" stop-color="#fff" stop-opacity="1"/>
+ <stop offset=".84" stop-color="#e0f7ff" stop-opacity=".42"/>
+ <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </linearGradient></defs>
+ <path d="M0 ${cy} Q${wide/2} ${cy-thick} ${wide} ${cy} Q${wide/2} ${cy+thick} 0 ${cy} Z" fill="url(#tl_${uid}_${pos})"/></svg>`;
+}
+function buildEntryArt(){
+ const sky=$('.entry-sky'),hor=$('.entry-horizon'),bl=$('.entry-lines'),cl=$('.entry-cta-lines');
+ if(sky){
+  const pal=['#38bdf8','#c084fc','#34d399','#fb923c','#f472b6','#7ff8d8','#facc15','#60a5fa'];
+  const w=1280,h=800,pts=[];
+  let s=11*9301+49297;
+  const rand=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<58;i++)pts.push({x:rand()*w,y:rand()*h,r:0.9+rand()*2.1,c:pal[i%pal.length],d:(rand()*3).toFixed(2)});
+  let lines='';
+  for(let i=0;i<pts.length;i++){
+   for(let j=i+1;j<pts.length;j++){
+    const dist=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+    if(dist<160)lines+=`<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" stroke="rgba(148,163,184,${((1-dist/160)*0.24).toFixed(2)})" stroke-width="1"/>`;
+   }
+  }
+  const dots=pts.map((p,i)=>`<circle class="${i%3===0?'tw':''}" style="animation-delay:${p.d}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`).join('');
+  sky.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${lines}${dots}</svg>`;
+ }
+ if(hor){
+  const wave='M0 150 H280 l32-32 30 68 36-136 38 188 36-92 28 4 H860 l28-28 26 58 28-112 32 154 30-74 24 2 H1440';
+  hor.innerHTML=`<svg viewBox="0 0 1440 300" fill="none" preserveAspectRatio="xMidYMid slice"><path d="${wave}" stroke="#38bdf8" stroke-opacity=".28" stroke-width="3"/><path class="ecg-glow" d="${wave}" stroke="#7ff8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ }
+ if(bl)bl.innerHTML=taperLine('band','top',920,2.8)+taperLine('band','bot',920,2.8);
+ if(cl)cl.innerHTML=taperLine('cta','top',440,2.2)+taperLine('cta','bot',440,2.2);
+}
+document.querySelectorAll('.logo').forEach((el,i)=>el.innerHTML=logoSvg(i));
+buildEntryArt();
 let storageOK=true;
 function read(k,d){try{return JSON.parse(localStorage.getItem('tat:'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('tat:'+k,JSON.stringify(v))}catch{storageOK=false}}
-const cfg={theme:'system',lang:'uz',reduced:false,large:false,shuffle:true,...read('prefs',{})};
-try{cfg.theme=localStorage.getItem('tat-ios-theme')||cfg.theme;localStorage.setItem('tat-role','student');localStorage.removeItem('tat-teacher-device-trusted')}catch{storageOK=false}
+const savedPrefs=read('prefs',{});
+const cfg={theme:'dark',lang:'uz',reduced:false,large:false,shuffle:true,...savedPrefs};
+try{
+ const storedTheme=localStorage.getItem('tat-ios-theme');
+ if(storedTheme)cfg.theme=storedTheme;
+ else if(!savedPrefs.theme)cfg.theme='dark';
+ localStorage.setItem('tat-role','student');
+ localStorage.removeItem('tat-teacher-device-trusted');
+}catch{storageOK=false}
 const topics=['','Axborot asoslari','Sanoq sistemalari va xavfsizlik','Axborot xavfsizligi va avtomatlashtirish','Klaviatura va sichqoncha','Kompyuter qurilmalari','Windows','Fayllar va arxivlash','Microsoft Office va Word','Matn va rasmiy hujjatlar','Word tezkor tugmalari','Rasm, shakl va WordArt','Excel asoslari','Formatlash va Smart jadval','Sodda formulalar','Excel funksiyalari','Saralash va filtr','Diagrammalar','Excel yakuniy ish','Chop etish','Skanerlash va PDF','PowerPoint · Slaydlar','PowerPoint · Obyektlar','PowerPoint · Animatsiya','Chrome va Telegram','Sun’iy intellekt'];
 const ruTopics=['','Основы информации','Системы счисления и безопасность','Безопасность и автоматизация','Клавиатура и мышь','Устройства компьютера','Windows','Файлы и архивирование','Microsoft Office и Word','Текст и документы','Горячие клавиши Word','Рисунки, фигуры и WordArt','Основы Excel','Форматирование и таблицы','Простые формулы','Функции Excel','Сортировка и фильтры','Диаграммы','Итоговая работа Excel','Печать','Сканирование и PDF','PowerPoint · Слайды','PowerPoint · Объекты','PowerPoint · Анимация','Chrome и Telegram','Искусственный интеллект'];
 const t=(uz,ru,en)=>cfg.lang==='ru'?ru:cfg.lang==='en'?en:uz;
@@ -42,7 +103,11 @@ const english=['','Information basics','Number systems and safety','Security and
 const topic=n=>t(topics,ruTopics,english)[n];
 const screens=['home','tests','settings','results'];
 const labels=()=>t(['Asosiy','Testlar','Sozlamalar','Mening natijalarim'],['Главная','Тесты','Настройки','Мои результаты'],['Home','Tests','Settings','My results']);
-const titles=()=>[t('Darslar','Уроки','Lessons'),...labels().slice(1)];
+const shortLabels=()=>t(['Asosiy','Testlar','Sozlamalar','Natijalar'],['Главная','Тесты','Настройки','Итоги'],['Home','Tests','Settings','Results']);
+const GROUPS=['26-02','26-03','26-04','26-05','26-06'];
+function readProfile(){try{return JSON.parse(localStorage.getItem('tat-talaba')||'{}')||{}}catch{return {}}}
+function saveProfile(p){try{localStorage.setItem('tat-talaba',JSON.stringify(p))}catch{storageOK=false}}
+const titles=()=>[t('Darslar mundarijasi','Оглавление уроков','Lesson catalog'),...labels().slice(1)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const nums=Object.keys(catalog.bank).map(Number);
 const all=nums.flatMap(n=>catalog.bank[n].map((_,j)=>[n,j]));
@@ -51,13 +116,18 @@ const amount=v=>t(v+' ta savol','Вопросов: '+v,v+' questions');
 const themeName=()=>t(['Avtomatik','Kunduzgi','Tungi'],['Авто','Светлая','Тёмная'],['Automatic','Light','Dark']);
 const mq=matchMedia('(prefers-color-scheme: dark)');
 function paint(){
- const dark=cfg.theme==='system'?mq.matches:cfg.theme==='dark';
- root.classList.toggle('dark',dark);root.classList.toggle('reduce',cfg.reduced);
- root.style.fontSize=cfg.large?'115%':'100%';root.lang=cfg.lang;
- $('#theme').innerHTML=icon(dark?'sun':'moon');$('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
- $('meta[name=theme-color]').content=dark?'#081519':'#f1f6f6';
+ const dark=cfg.theme==='system'?mq.matches:cfg.theme!=='light';
+ root.classList.toggle('dark',dark);
+ root.classList.toggle('light',!dark);
+ root.classList.toggle('reduce',cfg.reduced);
+ root.style.fontSize=cfg.large?'115%':'100%';
+ root.lang=cfg.lang;
+ $('#theme').innerHTML=icon(dark?'sun':'moon');
+ $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
+ $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
  try{localStorage.setItem('tat-ios-theme',cfg.theme)}catch{storageOK=false}
- save('prefs',cfg)
+ save('prefs',cfg);
+ if(window.TAT_STAR_SYNC)window.TAT_STAR_SYNC()
 }
 mq.addEventListener('change',paint);
 $('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';paint();if(page==='settings')render()};
@@ -83,16 +153,52 @@ function show(title,body){
 }
 function openLink(url,lesson){
  if(lesson!==undefined){last=lesson;save('last',last);save('visited',true)}
- try{sessionStorage.setItem('tat-return','yes')}catch{}
+ try{sessionStorage.setItem('tat-return','yes');sessionStorage.setItem('tat-from-portal','yes')}catch{}
  location.href=url
 }
+function formatHeroDate(count){
+ const d=new Date();
+ const uzM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+ const dateStr=cfg.lang==='uz'
+  ?`${d.getFullYear()}-yil ${d.getDate()}-${uzM[d.getMonth()]}`
+  :d.toLocaleDateString(t('uz-UZ','ru-RU','en-GB'),{year:'numeric',month:'long',day:'numeric'});
+ const countStr=t(`${count} ta material`,`Материалов: ${count}`,`${count} materials`);
+ return `${dateStr} • ${countStr}`;
+}
 function home(){
- const has=read('visited',false);
- content.innerHTML=hero(lessonLabel(last),lessonName(last),has?resume():start(),`data-lesson="${last}"`)+section(t('Barcha darslar','Все уроки','All lessons'))+
- `<label class="search">${icon('search')}<input type="search" placeholder="${t('Mavzu yoki dars raqamini izlang','Поиск по теме или номеру','Find a lesson by title or number')}"></label><div class="grid" id="lessons"></div>`;
- const list=q=>{
-  $('#lessons').innerHTML=catalog.links.map(([path,name],i)=>[name,path,lessonName(i),lessonLabel(i)].join(' ').toLowerCase().includes(q)?tile(num(i),lessonName(i),lessonLabel(i),`data-lesson="${i}"`):'').join('')||t('Dars topilmadi','Урок не найден','No matching lesson')
- };list('');$('.search input').oninput=e=>list(e.target.value.trim().toLowerCase())
+ content.innerHTML=`<div class="search-wrapper"><div class="search-input-pill"><input type="text" id="course-search" placeholder="${t('Mavzu yoki kalit so‘zni qidiring...','Поиск по теме или ключевому слову...','Search by topic or keyword...')}" autocomplete="off"><span class="search-icon-right">${icon('search')}</span></div></div>
+ <div class="empty-search-msg" id="empty-search">${t('Mavzu topilmadi. Boshqa so‘z bilan qidirib ko‘ring.','Тема не найдена. Попробуйте другое слово.','No matching topic found. Try another keyword.')}</div>
+ <div class="cards-grid" id="cards-container"></div>`;
+ const container=$('#cards-container');
+ const tpl=$('#orig-cards');
+ if(tpl)container.appendChild(tpl.content.cloneNode(true));
+ const wrappers=[...container.querySelectorAll('.taskello-card-wrapper')];
+ if(cfg.lang!=='uz'){
+  wrappers.forEach((w,i)=>{
+   const titleEl=w.querySelector('.folder-main-title');
+   if(titleEl)titleEl.textContent=lessonName(i);
+  });
+ }
+ container.addEventListener('pointermove',e=>{
+  const card=e.target.closest('.taskello-card');
+  if(!card)return;
+  const r=card.getBoundingClientRect();
+  card.style.setProperty('--x',(e.clientX-r.left)+'px');
+  card.style.setProperty('--y',(e.clientY-r.top)+'px');
+ });
+ const search=$('#course-search'),empty=$('#empty-search');
+ search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  let vis=0;
+  wrappers.forEach((w,i)=>{
+   const a=w.querySelector('.taskello-card');
+   const hay=[a?.dataset.search||'',w.textContent||'',lessonName(i),lessonLabel(i)].join(' ').toLowerCase();
+   const match=!q||hay.includes(q);
+   w.style.display=match?'':'none';
+   if(match)vis++;
+  });
+  empty.style.display=vis===0?'block':'none';
+ });
 }
 function tests(){
  const name=t('Barcha savollar','Все вопросы','All questions');
@@ -103,22 +209,60 @@ function tests(){
  section(t('Darslardagi asl testlar','Исходные тесты уроков','Original lesson tests'))+
  `<div class="actions">${Object.keys(catalog.tests).map(n=>`<button class="secondary" data-original="${n}">${short(n)} · ${topic(+n)}</button>`).join('')}</div>`
 }
-function settings(){
- const select=(label,key,values,names)=>`<label class="switch">${label}<select data-pref="${key}">${values.map((val,j)=>`<option value="${val}" ${val===cfg[key]?'selected':''}>${names[j]}</option>`).join('')}</select></label>`;
- const toggle=(label,key)=>`<label class="switch">${label}<input data-pref="${key}" type="checkbox" ${cfg[key]?'checked':''}></label>`;
- content.innerHTML='<div class="panel">'+select(t('Interfeys tili','Язык интерфейса','Interface language'),'lang',['uz','ru','en'],['O‘zbekcha','Русский','English'])+
- '<small>'+t('Darslar va savollar o‘zbek tilida.','Уроки и вопросы на узбекском языке.','Lessons and questions are in Uzbek.')+'</small>'+
- select(t('Ekran rejimi','Оформление','Appearance'),'theme',['system','light','dark'],themeName())+
- toggle(t('Yirik matn','Крупный текст','Large text'),'large')+toggle(t('Animatsiyalarni kamaytirish','Меньше движения','Reduce motion'),'reduced')+
- toggle(t('Savollarni aralashtirish','Перемешивать вопросы','Shuffle questions'),'shuffle')+'</div>'+
- '<div class="actions"><button class="secondary" data-do="entry">'+t('Kirish oynasini ko‘rish','Заставка','Preview welcome screen')+'</button></div>'
+function closeDropdowns(except){
+ document.querySelectorAll('.dd.open').forEach(el=>{
+  if(el===except)return;
+  el.classList.remove('open');
+  const b=el.querySelector('.dd-btn');
+  if(b)b.setAttribute('aria-expanded','false');
+ });
 }
+function settings(){
+ const p=readProfile();
+ const dark=root.classList.contains('dark');
+ const dropdown=(ic,label,sub,key,values,names)=>{
+  const curIdx=Math.max(0,values.indexOf(cfg[key]));
+  return `<div class="set-row"><div class="set-info"><span class="set-ic">${icon(ic)}</span><div class="set-txt"><strong>${label}</strong><small>${sub}</small></div></div>`+
+  `<div class="dd" data-dd="${key}"><button type="button" class="dd-btn" data-dd-toggle="${key}" aria-haspopup="listbox" aria-expanded="false"><span>${names[curIdx]}</span>${icon('chev')}</button>`+
+  `<div class="dd-menu" role="listbox">${values.map((val,j)=>`<button type="button" class="dd-opt" role="option" data-pref-key="${key}" data-pref-val="${val}" aria-selected="${val===cfg[key]}"><span>${names[j]}</span>${val===cfg[key]?icon('check'):''}</button>`).join('')}</div></div></div>`;
+ };
+ const toggleRow=(ic,label,sub,key)=>`<label class="set-row set-toggle-row"><div class="set-info"><span class="set-ic">${icon(ic)}</span><div class="set-txt"><strong>${label}</strong><small>${sub}</small></div></div>`+
+  `<span class="toggle"><input data-pref="${key}" type="checkbox" role="switch" ${cfg[key]?'checked':''}><span class="toggle-track"><span class="toggle-thumb"></span></span></span></label>`;
+ content.innerHTML=`<div class="settings-wrap">`+
+ `<div class="panel set-card"><div class="set-card-head"><span class="set-ic">${icon('user')}</span><h3>${t('Talaba profili','Профиль студента','Student profile')}</h3></div>`+
+ `<div class="field-grid">`+
+ `<label class="field"><span class="field-lbl">${t('Ism va familiya','Имя и фамилия','Full name')}</span><input type="text" data-profile="ism" maxlength="60" autocomplete="name" placeholder="${t('Masalan: Aliyev Vali','Например: Алиев Вали','e.g. Ali Valiyev')}" value="${esc(p.ism||'')}"></label>`+
+ `<label class="field"><span class="field-lbl">${t('Guruh','Группа','Group')}</span><input type="text" data-profile="guruh" maxlength="12" list="tat-groups" autocomplete="off" placeholder="26-02" value="${esc(p.guruh||'')}"><datalist id="tat-groups">${GROUPS.map(g=>`<option value="${g}">`).join('')}</datalist></label>`+
+ `</div><p class="set-note">${t('Darslardagi asl testlarni ochganda avtomatik to‘ldiriladi.','Автоматически заполняется при открытии тестов уроков.','Automatically pre-fills original lesson tests.')}</p></div>`+
+ `<div class="panel set-card">`+
+ dropdown('globe',t('Interfeys tili','Язык интерфейса','Interface language'),t('Darslar va savollar o‘zbek tilida.','Уроки и вопросы на узбекском языке.','Lessons and questions are in Uzbek.'),'lang',['uz','ru','en'],['O‘zbekcha','Русский','English'])+
+ dropdown(dark?'moon':'sun',t('Ekran rejimi','Оформление','Appearance'),t('Yulduzli tungi yoki kunduzgi ko‘rinish','Звёздная тёмная или светлая тема','Starry dark or light appearance'),'theme',['dark','light','system'],[themeName()[2],themeName()[1],themeName()[0]])+
+ `</div>`+
+ `<div class="panel set-card">`+
+ toggleRow('type',t('Yirik matn','Крупный текст','Large text'),t('Matn o‘lchamini kattalashtirish','Увеличить размер текста','Increase interface text size'),'large')+
+ toggleRow('motion',t('Animatsiyalarni kamaytirish','Меньше движения','Reduce motion'),t('Yulduzlar va harakatlarni sekinlashtirish','Отключить лишнюю анимацию','Minimize stars and motion effects'),'reduced')+
+ toggleRow('shuffle',t('Savollarni aralashtirish','Перемешивать вопросы','Shuffle questions'),t('Test savollarini tasodifiy tartibda berish','Показывать вопросы в случайном порядке','Randomize test question order'),'shuffle')+
+ `</div>`+
+ `<button type="button" class="panel set-action" data-do="entry"><div class="set-info"><span class="set-ic">${icon('spark')}</span><div class="set-txt"><strong>${t('Kirish oynasini ko‘rish','Заставка','Preview welcome screen')}</strong><small>${t('Boshlang‘ich animatsiyali ekranni ochish','Открыть стартовый экран с анимацией','Open the animated intro screen')}</small></div></div>${icon('right')}</button>`+
+ `</div>`
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDropdowns()});
+function updateProfile(key,val){
+ const p=readProfile();p[key]=String(val||'').trim().replace(/\s+/g,' ');
+ if(key==='ism'){const parts=p.ism.split(' ');p.fam=parts[0]||'';p.first=parts.slice(1).join(' ')}
+ saveProfile(p)
+}
+document.addEventListener('input',e=>{const pk=e.target.dataset.profile;if(pk)updateProfile(pk,e.target.value)});
 document.addEventListener('change',e=>{
+ const pk=e.target.dataset.profile;if(pk){updateProfile(pk,e.target.value);return}
  const key=e.target.dataset.pref;if(!key)return;
  cfg[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;paint();render()
 });
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
-function testName(a){return a.original?topic(a.n)+' · '+t('Dars testi','Тест урока','Lesson test'):a.n===0?t('Barcha savollar','Все вопросы','All questions'):a.n===-1?t('Aralash test','Смешанный тест','Mixed test'):topic(a.n)}
+function testName(a){
+ if(a.original){const base=(a.n&&topic(a.n))||a.title||t('Dars testi','Тест урока','Lesson test');const suf=a.label||t('Dars testi','Тест урока','Lesson test');return base+' · '+suf}
+ return a.n===0?t('Barcha savollar','Все вопросы','All questions'):a.n===-1?t('Aralash test','Смешанный тест','Mixed test'):topic(a.n)
+}
 function begin(n){
  let ids=all.filter(([k])=>n<=0||n===k);
  if(cfg.shuffle||n===-1)shuffle(ids);
@@ -131,7 +275,7 @@ function question(){
  const {at,ids,answers,order}=attempt,[n,j]=ids[at],[q,opts,ans,exp]=catalog.bank[n][j],picked=answers[at],done=picked!=null;
  const lastQ=at+1===ids.length;
  content.innerHTML=`<article class="panel"><div class="row"><small>${topic(n)} · ${at+1} / ${ids.length}</small><button class="close" data-do="pause" aria-label="${close()}">${icon('close')}</button></div>
- <progress max="${ids.length}" value="${answers.length}"></progress>
+ <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ids.length}" aria-valuenow="${answers.length}"><i class="q-fill" style="width:${Math.round(100*answers.length/ids.length)}%"></i></div>
  <h3 class="question">${esc(q)}</h3><div class="stack">${order[at].map((o,k)=>`<button data-answer="${o}" ${done?'disabled':''} class="option ${done?(o===ans?'good':o===picked?'wrong':''):''}"><span>${'ABCDEF'[k]}</span>${esc(opts[o])}</button>`).join('')}</div>
  ${done?`<div role="status" class="notice ${picked===ans?'good':'wrong'}"><b>${picked===ans?t('To‘g‘ri','Верно','Correct'):t('To‘g‘ri javob','Верный ответ','Correct answer')+' — '+esc(opts[ans])}</b> ${esc(exp)}</div>`:''}
  <div class="actions">${at?`<button class="secondary" data-do="prev">${t('Oldingi','Назад','Back')}</button>`:''}<button class="primary" data-do="next" ${done?'':'disabled'}>${lastQ?t('Yakunlash','Завершить','Finish'):t('Keyingi','Далее','Next')} ${icon('arrow')}</button></div></article>`
@@ -140,45 +284,110 @@ function finish(){
  const a=attempt;if(!a||a.answers.length!==a.ids.length)return;
  let missed=a.ids.flatMap(([k,j],i)=>a.answers[i]===catalog.bank[k][j][2]?[]:[[k,j,a.answers[i]]]);
  let result={date:Date.now(),n:a.n,correct:a.ids.length-missed.length,total:a.ids.length,missed};
- historyRows.unshift(result);save('scores',historyRows);attempt=null;save('attempt',null);navigate('results');detail(0)
+ historyRows.unshift(result);save('scores',historyRows);attempt=null;save('attempt',null);history.replaceState(null,'','#results');page='results';render();window.scrollTo(0,0);detail(0)
 }
 const percent=r=>Math.round(100*r.correct/r.total);
 const date=r=>new Date(r.date).toLocaleString(t('uz-UZ','ru-RU','en-GB'),{dateStyle:'short',timeStyle:'short'});
 function detail(i){
  const r=historyRows[i];
- show(testName(r),`<div class="stat">${percent(r)}% · ${r.correct} / ${r.total}</div><small>${date(r)}</small>
- <div class="actions"><button class="primary" ${r.original?'data-original':'data-test'}="${r.n}">${t('Qayta ishlash','Пройти снова','Try again')}</button></div>`+
+ show(testName(r),`<div class="stat">${percent(r)}% · ${r.correct} / ${r.total}</div><small>${date(r)}</small>`+
+ (r.original?(catalog.tests[r.n]?`<div class="actions"><button class="primary" data-original="${r.n}">${t('Qayta ishlash','Пройти снова','Try again')}</button></div>`:r.url?`<div class="actions"><button class="primary" data-url="${esc(r.url)}">${t('Qayta ishlash','Пройти снова','Try again')}</button></div>`:''):`<div class="actions"><button class="primary" data-test="${r.n}">${t('Qayta ishlash','Пройти снова','Try again')}</button></div>`)+
  (r.missed?.length?section(t('Xatolar tahlili','Разбор ошибок','Review mistakes'))+r.missed.map(([n,j,p])=>{
  const [q,o,a,e]=catalog.bank[n][j];return `<div class="notice wrong"><b>${esc(q)}</b><p>× ${esc(o[p])}</p><p class="notice good">✓ ${esc(o[a])}</p><small>${esc(e)}</small></div>`
  }).join(''):''))
 }
 function results(){
  const len=historyRows.length,avg=len?Math.round(historyRows.reduce((s,r)=>s+percent(r),0)/len):0;
- content.innerHTML=`<div class="stats">${[len,avg+'%',historyRows.reduce((best,r)=>Math.max(best,percent(r)),0)+'%'].map((v,i)=>`<div class="panel"><div class="stat">${v}</div><small>${t(['Testlar','O‘rtacha','Eng yaxshi'],['Тесты','Среднее','Лучший'],['Tests','Average','Best'])[i]}</small></div>`).join('')}</div>
+ const best=historyRows.reduce((mx,r)=>Math.max(mx,percent(r)),0);
+ const items=[[len,''],[avg,'%'],[best,'%']];
+ content.innerHTML=`<div class="stats">${items.map(([v,suf],i)=>`<div class="panel"><div class="stat" data-target="${v}" data-suf="${suf}">${v}${suf}</div><small>${t(['Testlar','O‘rtacha','Eng yaxshi'],['Тесты','Среднее','Лучший'],['Tests','Average','Best'])[i]}</small></div>`).join('')}</div>
  <p class="muted">${t('Natijalar shu brauzerda saqlanadi.','Результаты сохраняются в этом браузере.','Results are saved in this browser.')}</p>`+
  (len?section(t('Testlar tarixi','История тестов','Test history'))+'<div class="stack">'+historyRows.map((r,i)=>`<button class="line" data-result="${i}"><span>${esc(testName(r))}<small>${date(r)} · ${r.correct}/${r.total}</small></span><b>${percent(r)}%</b></button>`).join('')+'</div><div class="actions"><button class="secondary danger" data-do="clear">'+t('Tarixni tozalash','Очистить историю','Clear history')+'</button></div>':
- section(t('Hali natijalar yo‘q','Пока нет результатов','No results yet'))+'<button class="primary" data-page="tests">'+labels()[1]+'</button>')
+ section(t('Hali natijalar yo‘q','Пока нет результатов','No results yet'))+'<button class="primary" data-page="tests">'+labels()[1]+'</button>');
+ if(!cfg.reduced&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const start=performance.now(),dur=420;
+  const els=[...content.querySelectorAll('.stats .stat[data-target]')];
+  function tick(now){
+   const k=Math.min(1,(now-start)/dur),ease=1-Math.pow(1-k,3);
+   els.forEach(el=>{el.textContent=Math.round(+el.dataset.target*ease)+el.dataset.suf});
+   if(k<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+ }
 }
+function pageSubtitle(active){
+ if(active==='home')return formatHeroDate(catalog.links.length);
+ if(active==='tests')return `${amount(all.length)} • ${t(nums.length+' ta mavzu','Тем: '+nums.length,nums.length+' topics')}`;
+ if(active==='settings')return t('Ko‘rinish, til va talaba profili','Оформление, язык и профиль','Appearance, language & profile');
+ return historyRows.length
+  ?t(historyRows.length+' ta yakunlangan test','Завершено тестов: '+historyRows.length,historyRows.length+' completed tests')
+  :t('Shaxsiy natijalar tarixi','История ваших результатов','Your test results history');
+}
+function syncTopbar(){
+ const tb=$('#topbar');
+ if(tb)tb.classList.toggle('scrolled',page==='quiz'||window.scrollY>40);
+}
+window.addEventListener('scroll',syncTopbar,{passive:true});
+let prevPage=null;
+function stagger(sel){content.querySelectorAll(sel).forEach((el,i)=>el.style.setProperty('--i',i))}
 function render(){
  const active=page==='quiz'?'tests':page;
- $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}>${icon(k)}${labels()[i]}</button>`).join('');
- $('header h2').textContent=page==='quiz'&&attempt?testName(attempt):titles()[screens.indexOf(active)];
+ const titleText=page==='quiz'&&attempt?testName(attempt):titles()[screens.indexOf(active)];
+ const brand=$('#brand-name');
+ if(brand)brand.textContent=t('Axborot Texnalogiyalari','Информационные технологии','Information Technology');
+ const eye=$('#tb-eyebrow');
+ if(eye)eye.textContent=t('SHAHRISABZ · AXBOROT TEXNALOGIYALARI','ШАХРИСАБЗ · ИНФ. ТЕХНОЛОГИИ','SHAHRISABZ · INFORMATION TECHNOLOGY');
+ $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}>${icon(k)}<span class="tab-full">${labels()[i]}</span><span class="tab-short">${shortLabels()[i]}</span></button>`).join('');
+ $('#page-title').textContent=titleText;
+ $('#tb-compact').textContent=titleText;
+ $('#page-sub').textContent=page==='quiz'?(attempt?amount(attempt.ids.length):''):pageSubtitle(active);
+ const heroEl=$('#page-hero');
+ heroEl.hidden=page==='quiz';
+ if(page!==prevPage){
+  heroEl.classList.remove('anim');
+  void heroEl.offsetWidth;
+  heroEl.classList.add('anim');
+  prevPage=page;
+ }
  $('#title').innerHTML=t('Axborot <span>Texnalogiyalari</span>','Информационные <span>технологии</span>','Information <span>Technology</span>');
- $('.intro p').textContent=t('darsligi','Учебник','Textbook');
- $('.intro button').innerHTML=t('Darsni boshlash','Начать урок','Start learning')+icon('arrow');
+ const ep=$('.entry-band p');if(ep)ep.textContent=t('darsligi','Учебник','Textbook');
+ const ec=$('.entry-cta-txt');if(ec)ec.textContent=t('Darsni boshlash','Начать урок','Start learning');
  ({home,tests,settings,results,quiz:question})[page]();
+ stagger('.taskello-card-wrapper, .tile, .set-card, .set-action, .line, .stats .panel');
+ syncTopbar();
  if(!storageOK)content.insertAdjacentHTML('afterbegin','<p class="notice wrong">'+t('Brauzer ma’lumotlarni saqlay olmadi.','Не удалось сохранить данные.','Could not save data.')+'</p>')
 }
 function route(){
  page=location.hash.slice(1);
  if(!screens.includes(page)&&!(page==='quiz'&&attempt))page=page==='quiz'?'tests':'home';
- modal.close();render();window.scrollTo(0,0)
+ modal.close();render();window.scrollTo(0,0);syncTopbar()
 }
 function navigate(k){if(location.hash==='#'+k)route();else location.hash=k}
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
+ const cardLink=e.target.closest('a.taskello-card');
+ if(!e.target.closest('.dd'))closeDropdowns();
+ if(cardLink){
+  e.preventDefault();
+  const i=+cardLink.dataset.lesson;
+  if(i===2)return show(lessonName(i),`<div class="stack section"><button class="primary" data-do="local">${t('Darsni ochish','Открыть урок','Open lesson')}</button><a class="secondary" target="_blank" rel="noopener" href="https://ozodbeknapasov.github.io/3-dars-uchun/">${t('Onlayn mashg‘ulot','Онлайн-занятие','Online practice')} ↗</a></div>`);
+  return openLink(cardLink.getAttribute('href'),i);
+ }
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if(d.ddToggle){
+  const dd=b.closest('.dd'),open=!dd.classList.contains('open');
+  closeDropdowns(dd);
+  dd.classList.toggle('open',open);
+  b.setAttribute('aria-expanded',String(open));
+  return;
+ }
+ if(d.prefKey){
+  cfg[d.prefKey]=d.prefVal;
+  closeDropdowns();
+  paint();render();
+  return;
+ }
  if(d.page)return navigate(d.page);
  if(d.lesson!=null){
   const i=+d.lesson;
@@ -186,6 +395,7 @@ document.addEventListener('click',e=>{
   return openLink(catalog.links[i][0],i)
  }
  if(d.original)return openLink(catalog.tests[d.original]);
+ if(d.url)return openLink(d.url);
  if(d.result!=null)return detail(+d.result);
  if(d.test!=null){
   if(attempt)return show(t('Tugallanmagan test bor','Есть незавершённый тест','Unfinished test'),`<p class="section">${t('Yangi test avvalgi urinishni almashtiradi.','Новый тест заменит текущую попытку.','A new test replaces your current attempt.')}</p><button class="primary" data-do="resume">${resume()}</button><button class="secondary section" data-new="${d.test}">${t('Yangi test','Новый тест','Start new test')}</button>`);
@@ -208,12 +418,102 @@ document.addEventListener('click',e=>{
  case 'erase':historyRows=[];save('scores',[]);modal.close();render();break
  }
 });
+
+/* ====================================================================== */
+/* YULDUZLI ORQA FON (#star-sky)                                          */
+/* ====================================================================== */
+(function(){
+ const cv=$('#star-sky');
+ if(!cv||!cv.getContext)return;
+ const ctx=cv.getContext('2d');
+ let W=0,H=0,pts=[],raf=0;
+ const mouse={x:-999,y:-999};
+ const sysReduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const tpl=$('#orig-cards');
+ const colors=[];
+ if(tpl){
+  tpl.content.querySelectorAll('.taskello-card-wrapper').forEach(w=>{
+   const m=(w.getAttribute('style')||'').match(/--c:\s*([^;]+)/);
+   colors.push(m?m[1].trim():'#93c5fd');
+  });
+ }
+ if(!colors.length)colors.push('#93c5fd');
+ const isReduced=()=>cfg.reduced||sysReduce.matches;
+ function size(){
+  W=cv.width=window.innerWidth;
+  H=cv.height=window.innerHeight;
+  const count=Math.min(110,Math.round(W*H/14000));
+  pts=[];
+  for(let i=0;i<count;i++){
+   pts.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,
+    r:Math.random()*1.6+0.6,c:colors[i%colors.length],
+    ph:Math.random()*Math.PI*2,tw:0.0012+Math.random()*0.0022
+   });
+  }
+ }
+ function draw(time=0){
+  raf=0;
+  ctx.clearRect(0,0,W,H);
+  const light=root.classList.contains('light');
+  const red=isReduced();
+  for(let i=0;i<pts.length;i++){
+   const p=pts[i];
+   if(!red){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+   }
+   for(let j=i+1;j<pts.length;j++){
+    const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;
+    if(dd<13000){
+     ctx.strokeStyle=light
+      ?'rgba(71,85,105,'+(0.14*(1-dd/13000))+')'
+      :'rgba(148,163,184,'+(0.22*(1-dd/13000))+')';
+     ctx.lineWidth=0.8;
+     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+    }
+   }
+   const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;
+   if(md<26000){
+    ctx.strokeStyle=light
+     ?'rgba(79,70,229,'+(0.32*(1-md/26000))+')'
+     :'rgba(165,180,252,'+(0.5*(1-md/26000))+')';
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();
+   }
+   const shimmer=red?1:(0.58+0.42*Math.sin(time*p.tw+p.ph));
+   ctx.globalAlpha=shimmer;
+   ctx.fillStyle=p.c;
+   if(!light){ctx.shadowColor=p.c;ctx.shadowBlur=9*shimmer}
+   else{ctx.shadowBlur=0}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*(red?1:0.85+0.25*shimmer),0,6.283);ctx.fill();
+   ctx.shadowBlur=0;
+   ctx.globalAlpha=1;
+  }
+  if(!red)raf=requestAnimationFrame(draw);
+ }
+ window.TAT_STAR_SYNC=()=>{
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  draw();
+ };
+ window.addEventListener('resize',()=>{size();window.TAT_STAR_SYNC()});
+ window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+ sysReduce.addEventListener('change',window.TAT_STAR_SYNC);
+ size();
+ draw();
+})();
+
 paint();route();
 let returning=false;
 try{returning=sessionStorage.getItem('tat-return')==='yes';sessionStorage.removeItem('tat-return')}catch{}
 if(!returning&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')entry.showModal();
+function syncState(){
+ try{cfg.theme=localStorage.getItem('tat-ios-theme')||cfg.theme}catch{}
+ historyRows=read('scores',historyRows);attempt=read('attempt',null);paint();render()
+}
+window.addEventListener('storage',e=>{if(!e.key||/^(tat:|tat-ios-theme)/.test(e.key))syncState()});
 window.addEventListener('pageshow',e=>{
- try{sessionStorage.removeItem('tat-return');cfg.theme=localStorage.getItem('tat-ios-theme')||cfg.theme}catch{}
- if(e.persisted){historyRows=read('scores',historyRows);attempt=read('attempt',null);paint();route()}
+ try{sessionStorage.removeItem('tat-return')}catch{}
+ if(e.persisted)syncState()
 });
-

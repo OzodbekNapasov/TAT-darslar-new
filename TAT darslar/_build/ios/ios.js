@@ -11,10 +11,25 @@
      C.test: test bo'limi tanlovchisi ('#sec-quiz') yoki true (butun sahifa test).
      C.testClick: avval bosiladigan tab tugmasi ('#tab-quiz-btn' yoki 'text:Bilimni sinash'). */
   var TEST = !!C.test && (/[?&]test(?:[=&]|$)/.test(location.search) || location.hash === '#test');
+  var FROM_PORTAL = false;
+  try { FROM_PORTAL = sessionStorage.getItem('tat-from-portal') === 'yes'; } catch (e) {}
+  if (!FROM_PORTAL && document.referrer && /\/TAT(?:%20|\s)darslar\/index\.html/i.test(document.referrer)) FROM_PORTAL = true;
   var tReady = false, who = null, tStarted = false;
-  if (TEST) { d.setAttribute('data-ios-test', ''); d.setAttribute('data-ios-gate', ''); }
+  if (TEST) { d.setAttribute('data-ios-test', ''); d.setAttribute('data-ios-gate', ''); if (FROM_PORTAL) d.setAttribute('data-ios-portal', ''); }
 
-  function mode() { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } }
+  function readPrefs() {
+    try { return JSON.parse(localStorage.getItem('tat:prefs') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function portalHref(hash) {
+    var base = C.back && /index\.html$/i.test(C.back) ? C.back : '';
+    if (!base) {
+      var p = location.pathname;
+      try { p = decodeURIComponent(p); } catch (e) {}
+      base = (p.indexOf('/offline/') >= 0 || p.indexOf('/12-18.') >= 0) ? '../../index.html' : '../index.html';
+    }
+    return base + (hash ? '#' + hash : '');
+  }
+  function mode() { try { return localStorage.getItem(KEY) || readPrefs().theme || 'system'; } catch (e) { return 'system'; } }
   function resolved() { var m = mode(); return m === 'system' ? (mq && mq.matches ? 'dark' : 'light') : m; }
   function apply() {
     var t = resolved();
@@ -22,6 +37,10 @@
     d.classList.toggle('dark', t === 'dark');
     d.classList.toggle('light', t === 'light');
     d.style.colorScheme = t;
+    var prefs = readPrefs();
+    if (prefs.large) d.style.fontSize = '112%';
+    else d.style.removeProperty('font-size');
+    d.classList.toggle('ios-reduce', !!prefs.reduced);
     /* Next.js darslari (1-4) va 5-dars o'z kalitini o'qiydi: ular ham shu rejimga moslanadi */
     try { localStorage.setItem('tat-theme', t); localStorage.setItem('tat_theme', t); } catch (e) {}
     return t;
@@ -34,6 +53,7 @@
     if (!d.hasAttribute('data-ios')) d.setAttribute('data-ios', '');
     if (C.pal && !d.hasAttribute('data-ios-pal')) d.setAttribute('data-ios-pal', C.pal);
     if (TEST && !d.hasAttribute('data-ios-test')) d.setAttribute('data-ios-test', '');
+    if (TEST && FROM_PORTAL && !d.hasAttribute('data-ios-portal')) d.setAttribute('data-ios-portal', '');
     if (TEST && !(tReady && who) && !d.hasAttribute('data-ios-gate')) d.setAttribute('data-ios-gate', '');
     if (d.getAttribute('data-theme') !== resolved()) apply();
     if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
@@ -133,7 +153,12 @@
   }
 
   function setMode(m) {
-    try { if (m === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, m); } catch (e) {}
+    try {
+      localStorage.setItem(KEY, m);
+      var prefs = readPrefs();
+      prefs.theme = m;
+      localStorage.setItem('tat:prefs', JSON.stringify(prefs));
+    } catch (e) {}
     apply(); paintToggle(); fix();
   }
   var tbTheme, menu, dim, sheet;
@@ -164,8 +189,13 @@
     var title = TEST ? testTitle() : (C.title || (document.title || '').split(/[—|]/)[0]);
     var cap = TEST ? (C.title || '') : C.num;  // test rejimida: katta sarlavha "N-dars testi", ustida mavzu
     var nav = el('nav', { id: 'ios-nav', 'aria-label': 'Navigatsiya' });
-    nav.innerHTML = '<div class="ios-in"><div class="ios-left">' + (TEST ? '' : '<a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back +
-      '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a>') + '</div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+    var backHtml = !TEST
+      ? '<a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back + '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a>'
+      : (FROM_PORTAL ? '<a class="ios-back" href="' + esc(portalHref('tests')) + '">' + SVG.back + '<span>Testlar</span></a>' : '');
+    nav.innerHTML = '<div class="ios-in"><div class="ios-left">' + backHtml +
+      '</div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+    var backEl = nav.querySelector('.ios-back');
+    if (backEl) backEl.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
     var right = nav.querySelector('.ios-right');
     var secs = TEST ? [] : sections();
     if (secs.length > 1) {
@@ -648,5 +678,185 @@
       new MutationObserver(function () { setTimeout(function () { pass(document.body); }, 350); }).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     }
     window.addEventListener('load', function () { setTimeout(start, 500); setTimeout(function () { pass(document.body); }, 1800); });
+  })();
+
+  /* ---------- dars ichidagi asl test natijalarini "Mening natijalarim"ga saqlash ---------- */
+  (function () {
+    var nm = String(C.num || '').match(/^(\d+)/);
+    var lessonNum = nm ? +nm[1] : 0;
+    var activeSig = null, toastEl = null, toastTimer = 0, checkTimer = 0;
+
+    function isVisible(el) {
+      if (!el || !el.isConnected) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+
+    function showToast(correct, total) {
+      if (!document.body) return;
+      if (!toastEl) {
+        toastEl = el('div', { 'class': 'ios-toast', role: 'status', 'aria-live': 'polite' });
+        document.body.appendChild(toastEl);
+      }
+      var showLink = !TEST || FROM_PORTAL;
+      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+        (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
+      var lnk = toastEl.querySelector('a');
+      if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
+      toastEl.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { if (toastEl) toastEl.classList.remove('on'); }, 6000);
+    }
+
+    function recordScore(correct, total, subLabel) {
+      correct = Number(correct); total = Number(total);
+      if (!total || total <= 0 || isNaN(correct) || correct < 0 || correct > total) return;
+      var label = String(subLabel || '').trim();
+      var sig = lessonNum + '|' + label + '|' + correct + '/' + total;
+      if (activeSig === sig) return;
+      activeSig = sig;
+      try {
+        var rows = JSON.parse(localStorage.getItem('tat:scores') || '[]');
+        if (!Array.isArray(rows)) rows = [];
+        var now = Date.now();
+        var prev = rows[0];
+        if (prev && prev.original && prev.n === lessonNum && (prev.label || '') === label &&
+            prev.correct === correct && prev.total === total && now - prev.date < 5000) {
+          return;
+        }
+        var decPath = location.pathname;
+        try { decPath = decodeURIComponent(decPath); } catch (e) {}
+        var relUrl = decPath.indexOf('/TAT darslar/') >= 0
+          ? decPath.split('/TAT darslar/')[1] + location.search
+          : '';
+        rows.unshift({
+          date: now,
+          n: lessonNum,
+          correct: correct,
+          total: total,
+          original: true,
+          label: label,
+          title: C.title || document.title || '',
+          url: relUrl
+        });
+        localStorage.setItem('tat:scores', JSON.stringify(rows.slice(0, 200)));
+        showToast(correct, total);
+      } catch (e) {}
+    }
+
+    function detectResult() {
+      var m, txt;
+
+      // 1) Lessons 1–4 (React)
+      var h3s = document.querySelectorAll('h3');
+      for (var i = 0; i < h3s.length; i++) {
+        var h = h3s[i];
+        var ht = h.textContent || '';
+        if (/yakunlandi!/i.test(ht) && isVisible(h)) {
+          var box = h.closest('div.rounded-3xl') || (h.parentElement && h.parentElement.parentElement) || h.parentElement;
+          var btxt = box ? (box.textContent || '') : '';
+          m = btxt.match(/To[‘'’]plagan balingiz:\s*(\d+)\s*\/\s*(\d+)/i);
+          if (m) return { c: +m[1], t: +m[2], l: 'Test' };
+          var sub = ht.replace(/\s*yakunlandi!.*/i, '').trim();
+          var em = box && box.querySelector('.text-emerald-ink');
+          m = em ? (em.textContent || '').match(/(\d+)\s*\/\s*(\d+)/) : null;
+          if (!m) m = btxt.match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: sub };
+        }
+      }
+
+      // 2) Lesson 5 (test-5.html)
+      var s5 = document.getElementById('screen-result');
+      var rc5 = document.getElementById('resCorrectCount');
+      if (s5 && rc5 && (s5.classList.contains('active') || s5.offsetParent !== null) && isVisible(s5)) {
+        m = (rc5.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 3) Lesson 6 (6/test.html)
+      var rb6 = document.getElementById('result-box');
+      var rs6 = document.getElementById('res-score');
+      if (rb6 && rs6 && getComputedStyle(rb6).display !== 'none' && isVisible(rb6)) {
+        m = (rs6.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 4) Lessons 7 & 10 (test.html)
+      var rs7 = document.getElementById('resultScreen');
+      var num7 = document.getElementById('resScore');
+      if (rs7 && num7 && rs7.classList.contains('active') && isVisible(rs7)) {
+        var totEl = rs7.querySelector('.res-score-total');
+        var cm = (num7.textContent || '').match(/(\d+)/);
+        var tm = totEl ? (totEl.textContent || '').match(/\/\s*(\d+)/) : null;
+        if (cm && tm) return { c: +cm[1], t: +tm[1], l: 'Dars testi' };
+      }
+
+      // 5) Lesson 8 (office.html)
+      var qs8 = document.getElementById('quiz-score');
+      if (qs8 && !document.getElementById('quiz')) {
+        txt = qs8.textContent || '';
+        if (txt.indexOf('—') >= 0) {
+          m = txt.match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: 'Office testi' };
+        }
+      }
+
+      // 6) Lesson 11 (11/dars.html)
+      var qz11 = document.getElementById('qz-status');
+      if (qz11) {
+        m = (qz11.textContent || '').match(/^Natija:\s*(\d+)\s*\/\s*(\d+)/i);
+        if (m) return { c: +m[1], t: +m[2], l: 'Mini-test' };
+      }
+
+      // 7) Lessons 12–18 (Excel .xq trainer)
+      var xqf = document.querySelectorAll('.xq-final b');
+      for (var j = 0; j < xqf.length; j++) {
+        if (isVisible(xqf[j])) {
+          m = (xqf[j].textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: 'Trenajyor' };
+        }
+      }
+
+      // 8) Lessons 19–25 (qolip.py)
+      if (document.getElementById('quiz') && qs8) {
+        m = (qs8.textContent || '').match(/Natija:\s*(\d+)\s*\/\s*(\d+)\s*\(javob berildi:\s*(\d+)\)/i);
+        if (m && +m[3] === +m[2]) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 9) Avtomatlashtirish sistemalari testi
+      var bigs = document.querySelectorAll('.big');
+      for (var k = 0; k < bigs.length; k++) {
+        var b = bigs[k];
+        if (!isVisible(b)) continue;
+        m = (b.textContent || '').match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+        if (m && b.parentElement && /Baho:/i.test(b.parentElement.textContent || '')) {
+          return { c: +m[1], t: +m[2], l: 'Test' };
+        }
+      }
+
+      return null;
+    }
+
+    function scan() {
+      checkTimer = 0;
+      var res = detectResult();
+      if (res) recordScore(res.c, res.t, res.l);
+      else activeSig = null;
+    }
+    function schedule() { if (!checkTimer) checkTimer = setTimeout(scan, 150); }
+    function startWatch() {
+      if (!document.body) return;
+      scan();
+      if (!window.MutationObserver) return;
+      new MutationObserver(schedule).observe(document.body, {
+        subtree: true, childList: true, characterData: true,
+        attributes: true, attributeFilter: ['class', 'style', 'hidden']
+      });
+    }
+    if (document.querySelector('script[src*="_next/"]')) window.addEventListener('load', function () { setTimeout(startWatch, 400); });
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWatch);
+    else startWatch();
   })();
 })();

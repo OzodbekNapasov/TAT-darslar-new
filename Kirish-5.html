@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tibbiy Puls Horizon — 5 ta variant + 6 logo</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#060a14;--panel:rgba(13,20,38,.86);--line:rgba(148,163,184,.2);--txt:#f8fafc;--muted:#94a3b8;--accent:#7ff8d8}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#131f44 0%,#060a14 58%,#03050b 100%) fixed;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Sticky Gallery Header */
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line);padding:12px 3vw}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-row strong{font-size:16px;letter-spacing:-.02em}
+.top-row small{color:var(--muted);font-weight:500;margin-left:8px;font-size:13px}
+nav.modes{display:flex;gap:6px;background:rgba(2,6,23,.55);padding:4px;border-radius:999px;border:1px solid var(--line)}
+nav.modes button{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:.18s}
+nav.modes button[aria-pressed=true]{background:#fff;color:#081020}
+
+/* Logo Selector Bar */
+.logos-bar{display:flex;align-items:center;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.logos-bar .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;margin-right:4px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(15,23,42,.72);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;transition:.18s;flex:none}
+.logo-chip:hover{border-color:rgba(127,248,216,.5);color:var(--txt)}
+.logo-chip[aria-pressed=true]{border-color:var(--accent);background:rgba(127,248,216,.14);color:var(--txt);box-shadow:0 0 0 1px rgba(127,248,216,.25)}
+.logo-chip .lg-box{width:30px;height:30px;display:grid;place-items:center;flex:none}
+.logo-chip .lg-box svg{width:30px;height:30px;display:block}
+.logo-chip b{color:var(--accent);font:700 11px Consolas,monospace;margin-right:2px}
+
+/* Gallery Grid */
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:26px;padding:24px 3vw 48px}
+figure{margin:0;min-width:0;cursor:pointer}
+figcaption{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:15px;font-weight:650}
+figcaption small{color:var(--accent);font:700 13px Consolas,monospace;background:rgba(127,248,216,.12);padding:3px 8px;border-radius:8px;border:1px solid rgba(127,248,216,.25)}
+figcaption .rec{font-size:11px;font-weight:700;color:#052727;background:#7ff8d8;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+figcaption button{margin-left:auto;font-size:13px;font-weight:600;color:#cbd5e1;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(15,23,42,.6);transition:.18s}
+figcaption button:hover{border-color:var(--accent);color:#fff}
+.frames{display:flex;align-items:center;gap:2%}
+.frame{width:76%;aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(148,163,184,.2);box-shadow:0 20px 50px -24px rgba(0,0,0,.95);background:#070b18}
+.phone{width:22%;aspect-ratio:390/844;border-radius:20px}
+.stage{position:absolute;top:0;left:0;width:1280px;height:800px;transform-origin:top left;container-type:size}
+.phone .stage{width:390px;height:844px}
+
+body[data-mode=desktop] .phone,body[data-mode=mobile] .frame:not(.phone){display:none}
+body[data-mode=desktop] .frame,body[data-mode=mobile] .phone{width:100%}
+body[data-mode=mobile] #gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+body[data-mode=mobile] figure{max-width:390px;margin:auto;width:100%}
+body.single #gallery{display:block;padding:18px 3vw 96px}
+body.single figure{margin:auto;max-width:min(100%,142vh);cursor:default}
+body.single[data-mode=mobile] figure{max-width:min(100%,38vh)}
+body.single figcaption{justify-content:center}
+body.single figcaption button{margin-left:8px}
+
+footer{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 3vw;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);font-size:14px}
+footer[hidden]{display:none}
+footer button{padding:9px 16px;border-radius:999px;background:rgba(30,41,59,.85);border:1px solid var(--line);font-weight:600;transition:.18s}
+footer button:hover{border-color:var(--accent)}
+footer #pick{background:linear-gradient(120deg,#7ff8d8,#38bdf8);color:#041e22;border:0;font-weight:750;padding:10px 22px}
+#count{color:var(--muted);font:600 13px Consolas,monospace;min-width:56px;text-align:center}
+
+/* ====================================================================== */
+/* HORIZON BASE (Starry Galaxy + Tapered White Beams + Side-Fade Band)    */
+/* ====================================================================== */
+.view{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#172554 0%,#070b18 55%,#03040a 100%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:86px 5% 64px}
+.sky{position:absolute;inset:0;z-index:-3;pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
+.aurora{position:absolute;inset:-20%;z-index:-2;pointer-events:none;background:var(--aur,radial-gradient(ellipse at 50% 52%,rgba(52,211,153,.24),transparent 42%),radial-gradient(ellipse at 50% 8%,rgba(56,189,248,.18),transparent 46%));animation:aurMove 14s ease-in-out infinite alternate}
+.brand,.badge{position:absolute;top:5.5%;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650;letter-spacing:-.01em;z-index:4}
+.brand{left:6%}
+.brand .lg,.brand .lg svg{width:40px;height:40px;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.38))}
+.badge{right:6%;font:700 13px/1 Consolas,monospace;letter-spacing:.12em;color:#a5f3fc;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(127,248,216,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* ECG Horizon Waves */
+.horizon{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.horizon svg{width:100%;height:300px;display:block}
+.ecg-glow{stroke-dasharray:260 660;animation:ecgMove 3.2s linear infinite;filter:drop-shadow(0 0 12px #7ff8d8)}
+.ecg-echo{stroke-dasharray:190 730;animation:ecgMoveRev 4.4s linear infinite;filter:drop-shadow(0 0 10px #c084fc)}
+
+/* Side-Fading Hero Band with Tapered White Top & Bottom Lines */
+.band{position:relative;z-index:2;width:min(94%,980px);padding:44px 56px 40px;display:flex;flex-direction:column;align-items:center;isolation:isolate;animation:lift .7s cubic-bezier(.22,1,.36,1) both}
+.band-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(7,11,24,0) 0%,rgba(10,18,38,.72) 22%,rgba(12,24,48,.82) 50%,rgba(10,18,38,.72) 78%,rgba(7,11,24,0) 100%);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+.taper{position:absolute;left:0;right:0;width:100%;height:16px;display:block;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,255,255,.55))}
+.taper.top{top:-8px}
+.taper.bot{bottom:-8px}
+
+.band h1{margin:0;font-size:74px;font-weight:850;line-height:1.08;letter-spacing:-.04em;text-shadow:0 0 40px rgba(99,102,241,.4);white-space:normal;overflow-wrap:normal;word-break:normal}
+.band h1 span{display:block;background:linear-gradient(110deg,#7ff8d8 0%,#38bdf8 52%,#a5b4fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px;line-height:1.12}
+.band p{margin:8px 0 0;font-size:25px;color:#cbd5e1;font-weight:450;letter-spacing:.02em}
+
+/* Matching Side-Fading CTA Button with Tapered White Top & Bottom Lines */
+.cta-wrap{position:relative;z-index:3;margin-top:30px;width:min(390px,86%);display:flex;justify-content:center}
+.cta-beam{position:relative;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:19px 44px;font-size:21px;font-weight:750;color:#fff;letter-spacing:-.01em;
+ background:linear-gradient(90deg,rgba(7,11,24,0) 0%,rgba(20,184,166,.34) 24%,rgba(56,189,248,.46) 50%,rgba(20,184,166,.34) 76%,rgba(7,11,24,0) 100%);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ transition:transform .22s ease,filter .22s ease}
+.cta-beam svg.arr{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.cta-beam:hover{transform:translateY(-2px);filter:brightness(1.22)}
+.cta-beam:hover svg.arr{transform:translateX(5px)}
+
+/* Variant 1: Sof Gorizont */
+.h1{--aur:radial-gradient(ellipse at 50% 50%,rgba(52,211,153,.24),transparent 42%),radial-gradient(ellipse at 50% 8%,rgba(56,189,248,.18),transparent 46%)}
+
+/* Variant 2: Yorqin Impuls */
+.h2{--aur:radial-gradient(ellipse at 50% 54%,rgba(56,189,248,.34),transparent 40%),radial-gradient(ellipse at 50% 44%,rgba(127,248,216,.24),transparent 30%)}
+.h2 .band-bg{background:linear-gradient(90deg,transparent 0%,rgba(8,36,52,.72) 20%,rgba(10,58,74,.86) 50%,rgba(8,36,52,.72) 80%,transparent 100%)}
+.h2 .taper{height:20px;filter:drop-shadow(0 0 12px rgba(127,248,216,.8))}
+.h2 .taper.top{top:-10px}.h2 .taper.bot{bottom:-10px}
+.h2 .cta-beam{background:linear-gradient(90deg,transparent 0%,rgba(127,248,216,.55) 22%,rgba(127,248,216,.92) 50%,rgba(56,189,248,.55) 78%,transparent 100%);color:#041e22;text-shadow:none}
+.h2 .cta-beam .taper{filter:drop-shadow(0 0 9px rgba(255,255,255,.85))}
+
+/* Variant 3: Keng Tasma (Edge-to-edge fading ribbon) */
+.h3{padding-left:0;padding-right:0;--aur:radial-gradient(ellipse at 50% 50%,rgba(127,248,216,.2),transparent 46%),radial-gradient(ellipse at 20% 25%,rgba(99,102,241,.22),transparent 42%),radial-gradient(ellipse at 80% 75%,rgba(56,189,248,.18),transparent 42%)}
+.h3 .band{width:100%;padding:50px 4% 46px}
+.h3 .band-bg{background:linear-gradient(90deg,transparent 0%,rgba(11,18,38,.78) 16%,rgba(13,22,46,.88) 50%,rgba(11,18,38,.78) 84%,transparent 100%)}
+.h3 .cta-wrap{width:min(540px,92%)}
+.h3 .cta-beam{background:linear-gradient(90deg,transparent 0%,rgba(56,189,248,.22) 20%,rgba(127,248,216,.36) 50%,rgba(56,189,248,.22) 80%,transparent 100%);padding:20px 48px}
+
+/* Variant 4: Logo + Gorizont */
+.h4{--aur:radial-gradient(ellipse at 50% 34%,rgba(56,189,248,.28),transparent 36%),radial-gradient(ellipse at 50% 60%,rgba(52,211,153,.2),transparent 40%)}
+.h4 .hero-logo{position:relative;z-index:3;width:96px;height:96px;margin-bottom:24px;filter:drop-shadow(0 12px 34px rgba(56,189,248,.52));animation:bob 3.8s ease-in-out infinite alternate}
+.h4 .hero-logo svg{width:96px;height:96px;display:block}
+.h4 .band{padding:34px 56px 32px;width:min(92%,920px)}
+.h4 .band h1{font-size:68px}
+.h4 .cta-wrap{margin-top:26px}
+.h4 .cta-beam{background:linear-gradient(90deg,transparent 0%,rgba(148,163,184,.18) 22%,rgba(127,248,216,.28) 50%,rgba(148,163,184,.18) 78%,transparent 100%)}
+
+/* Variant 5: Ikki To‘lqinli Koinot */
+.h5{--aur:radial-gradient(ellipse at 42% 48%,rgba(168,85,247,.26),transparent 42%),radial-gradient(ellipse at 60% 56%,rgba(56,189,248,.24),transparent 42%)}
+.h5 .band-bg{background:linear-gradient(90deg,transparent 0%,rgba(18,16,42,.74) 22%,rgba(12,24,48,.84) 50%,rgba(18,16,42,.74) 78%,transparent 100%)}
+.h5 .band h1 span{background:linear-gradient(105deg,#7ff8d8 0%,#38bdf8 48%,#c084fc 100%);-webkit-background-clip:text;background-clip:text}
+.h5 .star-glint{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:22px;height:22px;z-index:4;filter:drop-shadow(0 0 10px #fff);pointer-events:none}
+.h5 .star-glint.bot{top:auto;bottom:-11px}
+.h5 .cta-beam{background:linear-gradient(90deg,transparent 0%,rgba(168,85,247,.32) 22%,rgba(56,189,248,.42) 50%,rgba(127,248,216,.32) 78%,transparent 100%)}
+
+@keyframes lift{from{opacity:0;transform:translateY(14px)}}
+@keyframes bob{to{transform:translateY(-10px)}}
+@keyframes ecgMove{to{stroke-dashoffset:-920}}
+@keyframes ecgMoveRev{to{stroke-dashoffset:920}}
+@keyframes aurMove{0%{transform:translate(-2%,-2%) scale(1)}100%{transform:translate(2%,2%) scale(1.06)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+
+/* ====================================================================== */
+/* MOBILE (390×844) — Zero Clipping on "Axborot Texnalogiyalari"          */
+/* ====================================================================== */
+@container (max-aspect-ratio: 1/1){
+ .view{padding:78px 10px 44px;justify-content:center}
+ .brand{top:22px;left:18px;font-size:13.5px;gap:8px}
+ .brand .lg,.brand .lg svg{width:32px;height:32px}
+ .badge{display:none}
+ .horizon svg{height:210px}
+ .band,.h3 .band,.h4 .band{width:100%;padding:28px 12px 26px}
+ .band h1,.h4 .band h1{font-size:35px;line-height:1.1;letter-spacing:-.03em}
+ .band h1 span{padding-bottom:4px;line-height:1.16}
+ .band p{font-size:18px;margin-top:6px}
+ .h4 .hero-logo,.h4 .hero-logo svg{width:76px;height:76px;margin-bottom:18px}
+ .cta-wrap,.h3 .cta-wrap{width:94%;margin-top:24px}
+ .cta-beam,.h3 .cta-beam{padding:16px 20px;font-size:18px;gap:10px}
+ .taper{height:12px}.taper.top{top:-6px}.taper.bot{bottom:-6px}
+ .h2 .taper{height:14px}.h2 .taper.top{top:-7px}.h2 .taper.bot{bottom:-7px}
+}
+
+@media(max-width:640px){
+ .top-row{justify-content:center}
+ .top-row small{display:none}
+ #gallery{padding:16px 4% 40px;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="top-row">
+  <div><strong>Tibbiy Puls Horizon · 5 ta variant</strong><small>Yondan xiralashuvchi fon + ingichkalashuvchi oq chiziqlar</small></div>
+  <nav class="modes">
+   <button data-view="both">Ikkalasi</button>
+   <button data-view="desktop">Kompyuter</button>
+   <button data-view="mobile">Telefon</button>
+  </nav>
+ </div>
+ <div class="logos-bar" id="logosBar"><span class="lbl">Logo:</span></div>
+</header>
+
+<main id="gallery"></main>
+
+<footer hidden>
+ <button id="back">← Barchasi</button>
+ <button id="prev">←</button>
+ <span id="count"></span>
+ <button id="next">→</button>
+ <button id="pick">Tanlash</button>
+</footer>
+
+<script>
+const NAMES = [
+ ['Sof Gorizont', true],
+ ['Yorqin Impuls', false],
+ ['Keng Tasma', true],
+ ['Logo + Gorizont', true],
+ ['Ikki To‘lqinli Koinot', false]
+];
+
+const LOGOS = [
+ {id:'L1', name:'Yulduzli Impuls'},
+ {id:'L2', name:'Raqamli Qalqon'},
+ {id:'L3', name:'Kvant Kitob'},
+ {id:'L4', name:'Mikrochip Plyus'},
+ {id:'L5', name:'Monogramma AT'},
+ {id:'L6', name:'Orbital Yulduz'}
+];
+
+const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const GLINT = '<svg class="star-glint" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#fff"/></svg>';
+const PAL = ['#38bdf8','#c084fc','#34d399','#fb923c','#f472b6','#7ff8d8','#facc15','#60a5fa'];
+
+function logoSvg(id, uid){
+ const g = `lg_${id}_${uid}`;
+ if(id==='L1') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f46e5"/><stop offset=".52" stop-color="#0ea5e9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#${g})"/>
+  <path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff" fill-opacity=".24"/>
+  <path d="M10 24h8l3-7 4.5 14L29 20l2.5 4H38" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 9l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/>
+ </svg>`;
+ if(id==='L2') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ff8d8"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+  <path d="M24 3l17 6v14c0 10.5-7.2 18.8-17 22C14.2 41.8 7 33.5 7 23V9l17-6z" fill="#0b1530" stroke="url(#${g})" stroke-width="3"/>
+  <path d="M24 14v20M14 24h20" stroke="url(#${g})" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+  <circle cx="15" cy="14" r="1.8" fill="#7ff8d8"/><circle cx="33" cy="14" r="1.8" fill="#38bdf8"/>
+ </svg>`;
+ if(id==='L3') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#0d1836" stroke="url(#${g})" stroke-width="2.2"/>
+  <path d="M10 19q7-3 14 2q7-5 14-2v17q-7-3-14 2q-7-5-14-2Z" fill="url(#${g})" fill-opacity=".22" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M24 21v17" stroke="#7ff8d8" stroke-width="2.2"/>
+  <path d="M24 9v6M21 12h6" stroke="#7ff8d8" stroke-width="2.5" stroke-linecap="round"/>
+ </svg>`;
+ if(id==='L4') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ff8d8"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+  <g stroke="url(#${g})" stroke-width="2.4" stroke-linecap="round">
+   <path d="M17 5v6M24 5v6M31 5v6M17 37v6M24 37v6M31 37v6M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6"/>
+  </g>
+  <rect x="11" y="11" width="26" height="26" rx="7" fill="#08242e" stroke="url(#${g})" stroke-width="2.8"/>
+  <path d="M21.5 17h5v4.5H31v5h-4.5V31h-5v-4.5H17v-5h4.5z" fill="url(#${g})"/>
+ </svg>`;
+ if(id==='L5') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366f1"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#7ff8d8"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#${g})"/>
+  <path d="M10 33L18.5 14L27 33" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 26.5h4l2-4 2.5 7 2-3h3" stroke="#082232" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 15h11M33.5 15v18" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+ </svg>`;
+ return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#7ff8d8"/></linearGradient></defs>
+  <circle cx="24" cy="24" r="19" fill="#0c1532" stroke="url(#${g})" stroke-width="2.5"/>
+  <ellipse cx="24" cy="24" rx="16" ry="7" transform="rotate(-28 24 24)" stroke="#7ff8d8" stroke-opacity=".75" stroke-width="1.8"/>
+  <path d="M24 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="url(#${g})"/>
+  <circle cx="38" cy="17" r="3" fill="#fff"/>
+ </svg>`;
+}
+
+// Diamond-tapered glowing white beam: thick & bright center -> needle-thin 0px transparent edges
+function taperLine(uid, pos, wide=900, thick=2.8, flare=false){
+ const cy=8;
+ return `<svg class="taper ${pos}" viewBox="0 0 ${wide} 16" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+   <linearGradient id="tl_${uid}_${pos}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset=".16" stop-color="#e0f7ff" stop-opacity=".42"/>
+    <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
+    <stop offset=".84" stop-color="#e0f7ff" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+   </linearGradient>
+  </defs>
+  <path d="M0 ${cy} Q${wide/2} ${cy-thick} ${wide} ${cy} Q${wide/2} ${cy+thick} 0 ${cy} Z" fill="url(#tl_${uid}_${pos})"/>
+  ${flare?`<ellipse cx="${wide/2}" cy="${cy}" rx="${wide*0.14}" ry="5" fill="#fff" opacity=".32"/>`:''}
+ </svg>`;
+}
+
+function starSky(seed, w, h){
+ const pts=[];
+ let s=seed*9301+49297;
+ const rand=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const n=w<500?30:56;
+ for(let i=0;i<n;i++)pts.push({x:rand()*w,y:rand()*h,r:0.9+rand()*2.1,c:PAL[i%PAL.length],d:(rand()*3).toFixed(2)});
+ let lines='';
+ const maxD=w<500?115:160;
+ for(let i=0;i<pts.length;i++){
+  for(let j=i+1;j<pts.length;j++){
+   const dist=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+   if(dist<maxD)lines+=`<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" stroke="rgba(148,163,184,${((1-dist/maxD)*0.24).toFixed(2)})" stroke-width="1"/>`;
+  }
+ }
+ const dots=pts.map((p,i)=>`<circle class="${i%3===0?'tw':''}" style="animation-delay:${p.d}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`).join('');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${lines}${dots}</svg>`;
+}
+
+function buildView(n, isMob){
+ const uid=`${n}_${isMob?'m':'d'}`;
+ const w=isMob?390:1280,h=isMob?844:800;
+ const flare=(n===2||n===5);
+ const thick=n===2?3.6:(n===3?2.4:2.8);
+ const wide=n===3?1280:920;
+ const wave1=`M0 150 H280 l32-32 30 68 36-136 38 188 36-92 28 4 H860 l28-28 26 58 28-112 32 154 30-74 24 2 H1440`;
+ const wave2=`M0 170 H360 l26-22 24 46 28-88 30 120 26-60 22 4 H940 l24-20 22 42 24-76 26 106 24-54 20 2 H1440`;
+ const horizon=`<div class="horizon"><svg viewBox="0 0 1440 300" fill="none" preserveAspectRatio="xMidYMid slice">
+  <path d="${wave1}" stroke="#38bdf8" stroke-opacity=".28" stroke-width="3"/>
+  <path class="ecg-glow" d="${wave1}" stroke="#7ff8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  ${n===5?`<path d="${wave2}" stroke="#a855f7" stroke-opacity=".22" stroke-width="2.5"/><path class="ecg-echo" d="${wave2}" stroke="#c084fc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+ </svg></div>`;
+ const heroLogo=n===4?`<div class="hero-logo" data-lg="h4_${uid}">${logoSvg(curLogo,'h4_'+uid)}</div>`:'';
+ const glints=n===5?`${GLINT}<svg class="star-glint bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#fff"/></svg>`:'';
+ return `<div class="view h${n}">
+  <div class="sky">${starSky(n*11+(isMob?3:0),w,h)}</div>
+  <div class="aurora"></div>
+  <div class="brand"><span class="lg" data-lg="${uid}">${logoSvg(curLogo,uid)}</span>Shahrisabz Tibbiyot Texnikumi</div>
+  <span class="badge">01–25 · DARSLIK</span>
+  ${horizon}
+  ${heroLogo}
+  <div class="band">
+   <div class="band-bg"></div>
+   ${taperLine('b_'+uid,'top',wide,thick,flare)}
+   ${taperLine('b_'+uid,'bot',wide,thick,flare)}
+   ${glints}
+   <h1>Axborot <span>Texnalogiyalari</span></h1>
+   <p>darsligi</p>
+  </div>
+  <div class="cta-wrap">
+   <a class="cta-beam" href="#pick">
+    ${taperLine('c_'+uid,'top',440,2.2,n===2)}
+    ${taperLine('c_'+uid,'bot',440,2.2,n===2)}
+    Darsni boshlash ${ARROW}
+   </a>
+  </div>
+ </div>`;
+}
+
+function buildLogoBar(){
+ const bar=document.getElementById('logosBar');
+ bar.innerHTML='<span class="lbl">Logo:</span>'+LOGOS.map(l=>
+  `<button type="button" class="logo-chip" data-logo="${l.id}" aria-pressed="${l.id===curLogo}">
+   <span class="lg-box">${logoSvg(l.id,'bar_'+l.id)}</span>
+   <span><b>${l.id}</b> ${l.name}</span>
+  </button>`
+ ).join('');
+}
+
+function frame(n,isMob){
+ return `<div class="frame${isMob?' phone':''}"><div class="stage">${buildView(n,isMob)}</div></div>`;
+}
+
+function updateAllLogos(){
+ document.querySelectorAll('.logo-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.logo===curLogo));
+ document.querySelectorAll('[data-lg]').forEach(el=>{el.innerHTML=logoSvg(curLogo,el.dataset.lg)});
+}
+
+const gallery=document.getElementById('gallery'),foot=document.querySelector('footer');
+let mode=matchMedia('(max-width:640px)').matches?'mobile':'both',num=0,old=mode,curLogo='L1';
+
+function resize(){
+ document.querySelectorAll('.stage').forEach(s=>{
+  const w=s.parentNode.getBoundingClientRect().width;
+  if(w>0)s.style.transform='scale('+(w/s.offsetWidth)+')';
+ });
+}
+
+function draw(){
+ document.body.dataset.mode=mode;
+ document.body.classList.toggle('single',!!num);
+ document.querySelectorAll('nav.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
+ gallery.innerHTML=NAMES.map(([name,rec],i)=>{
+  if(num&&num!==i+1)return '';
+  return `<figure id="v${i+1}">
+   <figcaption>
+    <small>H${i+1}</small>
+    <span>${name}</span>
+    ${rec?'<span class="rec">Tavsiya</span>':''}
+    <button type="button" data-n="${i+1}">${num?'Yopish':'Kattalashtirish ↗'}</button>
+   </figcaption>
+   <div class="frames">${frame(i+1,false)+frame(i+1,true)}</div>
+  </figure>`;
+ }).join('');
+ foot.hidden=!num;
+ document.getElementById('count').textContent=`${num} / 5`;
+ document.getElementById('pick').textContent=`H${num} + ${curLogo} tanlash`;
+ resize();
+}
+
+function openView(n){if(!num)old=mode;num=n;history.replaceState(null,'','#'+n);draw();scrollTo(0,0)}
+
+document.querySelector('nav.modes').onclick=e=>{
+ const b=e.target.closest('button[data-view]');
+ if(b){mode=b.dataset.view;draw()}
+};
+document.getElementById('logosBar').onclick=e=>{
+ const b=e.target.closest('button[data-logo]');
+ if(!b)return;
+ curLogo=b.dataset.logo;
+ updateAllLogos();
+ if(num)document.getElementById('pick').textContent=`H${num} + ${curLogo} tanlash`;
+};
+gallery.onclick=e=>{
+ if(e.target.closest('a.cta-beam')){e.preventDefault();const f=e.target.closest('figure');if(f&&!num)openView(+f.id.slice(1));return}
+ if(num){if(e.target.closest('figcaption button'))document.getElementById('back').click();return}
+ const f=e.target.closest('figure');
+ if(f)openView(+f.id.slice(1));
+};
+document.getElementById('prev').onclick=()=>openView((num+3)%5+1);
+document.getElementById('next').onclick=()=>openView(num%5+1);
+document.getElementById('back').onclick=()=>{
+ const prev=num;num=0;mode=old;history.replaceState(null,'','#');draw();
+ const el=document.getElementById('v'+prev);
+ if(el)el.scrollIntoView({block:'center'});
+};
+document.getElementById('pick').onclick=e=>{
+ e.currentTarget.textContent=`H${num} va ${curLogo} tanlandi! Chatga yozing.`;
+ try{localStorage.setItem('tat-horizon-choice',JSON.stringify({variant:'H'+num,logo:curLogo}))}catch{}
+};
+addEventListener('keydown',e=>{
+ if(num&&['ArrowLeft','ArrowRight','Escape'].includes(e.key)){
+  document.getElementById(e.key==='Escape'?'back':e.key==='ArrowLeft'?'prev':'next').click();
+ }
+});
+addEventListener('resize',resize);
+
+buildLogoBar();
+if(+location.hash.slice(1)>0&&+location.hash.slice(1)<=5)num=+location.hash.slice(1);
+draw();
+</script>
+</body>
+</html>

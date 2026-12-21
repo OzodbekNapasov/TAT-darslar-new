@@ -1,29 +1,357 @@
 <!doctype html>
-<html lang="uz">
+<html lang="uz" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#041d22">
-<title>TAT · Shahrisabz Tibbiyot Texnikumi</title>
+<meta name="theme-color" content="#070b18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Axborot Texnalogiyalari · Shahrisabz Tibbiyot Texnikumi</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="portal.css">
 </head>
 <body>
+<canvas id="star-sky" aria-hidden="true"></canvas>
 <dialog id="entry" aria-labelledby="title">
  <form method="dialog">
+  <div class="entry-sky" aria-hidden="true"></div>
+  <div class="entry-aurora" aria-hidden="true"></div>
+  <div class="entry-horizon" aria-hidden="true"></div>
   <div class="college"><span class="logo"></span> Shahrisabz Tibbiyot Texnikumi</div>
-  <span class="edition">TAT　/　01–25</span>
-  <div class="chip" aria-hidden="true"></div>
-  <div class="intro"><h1 id="title">Axborot <span>Texnalogiyalari</span></h1>
-   <p>darsligi</p><button class="primary" autofocus>Darsni boshlash <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  <span class="edition">01–25 · DARSLIK</span>
+  <div class="entry-band">
+   <div class="entry-band-bg" aria-hidden="true"></div>
+   <div class="entry-lines" aria-hidden="true"></div>
+   <h1 id="title">Axborot <span>Texnalogiyalari</span></h1>
+   <p>darsligi</p>
+  </div>
+  <div class="entry-cta-wrap">
+   <button class="entry-cta" autofocus>
+    <span class="entry-cta-lines" aria-hidden="true"></span>
+    <span class="entry-cta-txt">Darsni boshlash</span>
+    <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+   </button>
   </div>
  </form>
 </dialog>
 <div id="shell">
- <aside><div class="college"><span class="logo"></span><strong>TAT</strong></div><nav></nav><small>Shahrisabz Tibbiyot Texnikumi</small></aside>
- <main><header><div><small>SHAHRISABZ · TAT</small><h2></h2></div><button id="theme"></button></header>
+ <aside><div class="college"><span class="logo"></span><strong id="brand-name">Axborot Texnalogiyalari</strong></div><nav></nav><small>Shahrisabz Tibbiyot Texnikumi</small></aside>
+ <main><header id="topbar"><div class="tb-left"><small id="tb-eyebrow">SHAHRISABZ · AXBOROT TEXNALOGIYALARI</small><strong id="tb-compact"></strong></div><button id="theme"></button></header>
+ <section class="oneui-hero" id="page-hero"><h2 id="page-title"></h2><p id="page-sub"></p></section>
  <div id="content"></div></main>
 </div>
 <dialog id="modal"><div id="modalContent"></div></dialog>
+<template id="orig-cards">
+<div class="taskello-card-wrapper" style="--c: #38bdf8; --c2: #2563eb;">
+        <a href="./1. Axborot/offline/1-dars.html" data-search="1-dars axborot haqida tushuncha axborot texnologiyalari kompyuter qismlari klaviatura sichqoncha ish stoli test" class="taskello-card" data-lesson="0">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l3.6 3.4M18 6.5l-3.6 3.4M6 17.5l3.6-3.4M18 17.5l-3.6-3.4"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">01</span><span class="card-top-tag">1-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Axborot haqida tushuncha</div>
+            <div class="folder-subtitle">Axborot shakllari va kompyuter asoslari</div>
+          </div>
+          <div class="folder-stat-right">20 Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #c084fc; --c2: #7c3aed;">
+        <a href="./2. Sanoq sistemalari/offline/2-dars.html" data-search="2-dars sanoq sistemalari axborot turlari texnika xavfsizligi ikkilik onlik sanoq test" class="taskello-card" data-lesson="1">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="7" rx="2.5"/><path d="M14 4v7M12.5 5.5L14 4"/><path d="M5.5 14v7M4 15.5L5.5 14"/><rect x="11" y="14" width="5" height="7" rx="2.5"/><path d="M21 12.5v4.5c0 2-1.5 3.5-2 4"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">02</span><span class="card-top-tag">2-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Sanoq sistemalari & Xavfsizlik</div>
+            <div class="folder-subtitle">2 lik va 10 lik sanoq, texnika xavfsizligi</div>
+          </div>
+          <div class="folder-stat-right">20 Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #34d399; --c2: #0d9488;">
+        <a href="./3. Avtomatlashtirish/offline/3-dars.html" data-search="3-dars tibbiyotda ishchi o'rinlarini avtomatlashtirish aio emr elektron tibbiy karta o'lchov birliklari bit bayt kb mb gb tb parol qoidalari tibbiy sir windows papka fayl amaliyot test admin talaba profili" class="taskello-card" data-lesson="2">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M5 10h3l2-4 3 8 2-4h4"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">03</span><span class="card-top-tag">3-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Ishchi o‘rinlari & O‘lchov birliklari</div>
+            <div class="folder-subtitle">AIO, o‘lchov birliklari va EMR karta</div>
+          </div>
+          <div class="folder-stat-right">20 Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #22d3ee; --c2: #0284c7;">
+        <a href="./4-dars/offline/4-dars.html" data-search="4-dars klaviatura va sichqoncha asoslari klaviatura zonalari 10 barmoq tez yozish teztype hotkeys tezkor tugmalar sichqoncha texnikasi dpi sensor kursor viktorina trenajyor" class="taskello-card" data-lesson="3">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">04</span><span class="card-top-tag">4-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Klaviatura va sichqoncha asoslari</div>
+            <div class="folder-subtitle">Klaviatura zonalari, tez yozish va sichqoncha</div>
+          </div>
+          <div class="folder-stat-right">Viktorina &amp; Mashq</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb923c; --c2: #ea580c;">
+        <a href="./5. Kompyuter va uning qurilmalari/dars.html" data-search="5-dars kompyuter va uning qurilmalari protsessor cpu ram operativ xotira ona plata videokarta gpu quvvat bloki kuler korpus monitor klaviatura sichqoncha printer skaner hdd ssd xotira test" class="taskello-card" data-lesson="4">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">05</span><span class="card-top-tag">5-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Kompyuter va uning qurilmalari</div>
+            <div class="folder-subtitle">Asosiy, qo'shimcha qurilmalar va xotira (HDD &amp; SSD)</div>
+          </div>
+          <div class="folder-stat-right">17 Qurilma &amp; Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #818cf8; --c2: #4f46e5;">
+        <a href="./6. Windows operatsion tizimi/dars.html" data-search="6-dars windows operatsion tizim ot dasturlar logo dasturiy taminot tizimli amaliy utilita fayl papka kengaytma trenajyor test" class="taskello-card" data-lesson="5">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20"/><circle cx="5.5" cy="5.5" r=".6"/><circle cx="8" cy="5.5" r=".6"/><path d="M8 22h8"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">06</span><span class="card-top-tag">6-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Windows operatsion tizimi</div>
+            <div class="folder-subtitle">OT tushunchasi, dasturlar logolari, fayllar &amp; trenajyor</div>
+          </div>
+          <div class="folder-stat-right">20 Test &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fbbf24; --c2: #d97706;">
+        <a href="./7. Fayllar va arxivlash/dars.html" data-search="7-dars fayl papka katalog arxiv arxivlash zip rar 7z winrar 7-zip siqish nusxalash kochirish ochirish savat tezkor tugmalar ctrl shift n zaxira nusxa backup" class="taskello-card" data-lesson="6">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 10v6M12 16l-2.5-2.5M12 16l2.5-2.5"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">07</span><span class="card-top-tag">7-dars</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Fayllar, papkalar va arxivlash</div>
+            <div class="folder-subtitle">Papka yaratish, tezkor tugmalar, ZIP / RAR / 7z</div>
+          </div>
+          <div class="folder-stat-right">20 Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #f472b6; --c2: #db2777;">
+        <a href="./8. MS Office va Word/office.html" data-search="8-dars microsoft office paket dasturlar word excel powerpoint outlook access onenote teams onedrive versiya microsoft 365 docx xlsx pptx libreoffice" class="taskello-card" data-lesson="7">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">08</span><span class="card-top-tag">8-dars • 1-mavzu</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Microsoft Office dasturlari</div>
+            <div class="folder-subtitle">Paket tarkibi, versiyalar, umumiy oyna va mashq</div>
+          </div>
+          <div class="folder-stat-right">8 ta dastur &amp; Mashq</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #60a5fa; --c2: #1d4ed8;">
+        <a href="./8. MS Office va Word/dars.html" data-search="8-dars microsoft office ms word matn muharriri excel powerpoint outlook access lenta ribbon hujjat saqlash docx pdf formatlash shrift abzats tekislash tezkor tugmalar ctrl s" class="taskello-card" data-lesson="8">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">08</span><span class="card-top-tag">8-dars • 2-mavzu</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Word matn muharriri</div>
+            <div class="folder-subtitle">Word oynasi, hujjat bilan ishlash, formatlash</div>
+          </div>
+          <div class="folder-stat-right">Trenajyor &amp; Amaliyot</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #2dd4bf; --c2: #0f766e;">
+        <a href="./9. Matn kiritish va rasmiy hujjatlar/dars.html" data-search="9-dars word 2-dars matn kiritish tahrirlash qoidalari probel enter tinish belgilari belgilash ajratish shift ctrl a rasmiy hujjat talablari times new roman 14 maydonlar xatboshi ariza tushuntirish xati bildirishnoma tavsifnoma dalolatnoma hisobot variant amaliy ish" class="taskello-card" data-lesson="9">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><rect x="7" y="11.5" width="10" height="3" rx="0.6"/><path d="M8 18h5"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">09</span><span class="card-top-tag">9-dars • Word 2</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Matn kiritish va rasmiy hujjatlar</div>
+            <div class="folder-subtitle">Matn kiritish qoidalari, belgilash, rasmiy hujjat talablari</div>
+          </div>
+          <div class="folder-stat-right">6 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" data-topic-id="10" data-topic-title="Microsoft Word: Tezkor klavishlar va sichqoncha amallari." data-topic-sub="33 ta asosiy tezkor tugma, fayl, formatlash, tahrirlash va sichqoncha texnikasi." style="--c: #38bdf8; --c2: #0284c7;">
+        <a href="./10. MS Word tezkor tugmalari va sichqoncha amallari/dars.html" data-search="10-dars word tezkor klavishlar klaviatura tugmalar sichqoncha amallari ctrl s ctrl c ctrl v ctrl z ctrl b ctrl i ctrl u ctrl enter f12 f4 ctrl f ctrl h zoom formatlash tahrirlash trenajyor test" class="taskello-card" data-lesson="10">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">10</span><span class="card-top-tag">10-dars — Word amaliy</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Tezkor klavishlar va sichqoncha</div>
+            <div class="folder-subtitle">33 ta tezkor amal, fayl, formatlash, tahrirlash &amp; sichqoncha</div>
+          </div>
+          <div class="folder-stat-right">33 ta amal &amp; Trenajyor &amp; Test</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #a3e635; --c2: #4d7c0f;">
+        <a href="./11. Rasmlar, shakllar, WordArt va kolontitul/dars.html" data-search="11-dars word 3-dars rasm shakl wordart kolontitul sahifa raqami avtomatik kolontitul yuqori pastki rasm qo'yish matn bilan o'rash obtekanie kvadrat kesish crop shakllar guruhlash izoh yulduz strelka bezakli yozuv toq juft bo'lim titul transformatsiya sarlavha plakat byulleten tarqatma variant amaliy ish trenajyor" class="taskello-card" data-lesson="11">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">11</span><span class="card-top-tag">11-dars • Word 3</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Rasmlar, shakllar, WordArt va kolontitul</div>
+            <div class="folder-subtitle">Matn bilan o‘rash, shakllar, WordArt, avtomatik sahifa raqami</div>
+          </div>
+          <div class="folder-stat-right">6 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #4ade80; --c2: #107c41;">
+        <a href="./12-18. Excel darslari/12-dars. Tanishuv/dars.html" data-search="12-dars excel 1-dars tanishuv elektron jadval ish kitobi varaq katak ustun qator manzil nom maydoni formula qatori lenta matn son sana kiritish avtoto'ldirish marker ustun kengligi varaq nomi saqlash xlsx bemorlar ro'yxati trenajyor variant amaliy ish" class="taskello-card" data-lesson="12">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">12</span><span class="card-top-tag">12-dars • Excel 1</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Excel bilan tanishuv</div>
+            <div class="folder-subtitle">Oyna, katak manzili, ma’lumot kiritish, avtoto‘ldirish</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #2dd4bf; --c2: #0f766e;">
+        <a href="./12-18. Excel darslari/13-dars. Formatlash/dars.html" data-search="13-dars excel formatlash smart jadval ctrl+t birlashtirish shrift chegara son formati so'm sana format yacheek dorixona zaxirasi" class="taskello-card" data-lesson="13">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">13</span><span class="card-top-tag">13-dars • Excel 2</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Formatlash va Smart jadval</div>
+            <div class="folder-subtitle">Katakni birlashtirish, Ctrl+T, son va sana formati, chegara</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #a3e635; --c2: #4d7c0f;">
+        <a href="./12-18. Excel darslari/14-dars. Sodda formulalar/dars.html" data-search="14-dars excel formula tenglik ko'paytirish qo'shish marker nusxalash nisbiy manzil jami f2 ctrl+` formulalarni ko'rsatish" class="taskello-card" data-lesson="14">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">14</span><span class="card-top-tag">14-dars • Excel 3</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Sodda formulalar</div>
+            <div class="folder-subtitle">= + − * /, marker bilan nusxalash, Jami</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #facc15; --c2: #a16207;">
+        <a href="./12-18. Excel darslari/15-dars. Funksiyalar/dars.html" data-search="15-dars excel funksiya summ srznach maks min schyot schyotz sum average max min count fx master funksiy avtosumma alt" class="taskello-card" data-lesson="15">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">15</span><span class="card-top-tag">15-dars • Excel 4</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Funksiyalar</div>
+            <div class="folder-subtitle">СУММ, СРЗНАЧ, МАКС, МИН, СЧЁТ, СЧЁТЗ</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb923c; --c2: #c2410c;">
+        <a href="./12-18. Excel darslari/16-dars. Filtr va saralash/dars.html" data-search="16-dars excel saralash sortirovka filtr ctrl+shift+l shartli formatlash yuslovnoe proverka dannyx royxat zakrepit oblasti qotirish" class="taskello-card" data-lesson="16">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">16</span><span class="card-top-tag">16-dars • Excel 5</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Saralash va filtr</div>
+            <div class="folder-subtitle">Saralash, filtr, shartli formatlash, ro‘yxat, qotirish</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #38bdf8; --c2: #0369a1;">
+        <a href="./12-18. Excel darslari/17-dars. Diagrammalar/dars.html" data-search="17-dars excel diagramma grafik doiraviy krug gistogramma ustunli sparklayn foiz harorat bemorlar bo'limlar" class="taskello-card" data-lesson="17">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">17</span><span class="card-top-tag">17-dars • Excel 6</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Diagrammalar va sparklaynlar</div>
+            <div class="folder-subtitle">Grafik, doiraviy, ustunli diagramma, sparklayn</div>
+          </div>
+          <div class="folder-stat-right">4 variant &amp; Trenajyor</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #f472b6; --c2: #be185d;">
+        <a href="./12-18. Excel darslari/18-dars. Yakuniy ish/dars.html" data-search="18-dars excel yakuniy amaliy ish oraliq nazorat a b c daraja baholash excel laboratoriya qon tahlili" class="taskello-card" data-lesson="18">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">18</span><span class="card-top-tag">18-dars • Excel 7</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Yakuniy amaliy ish</div>
+            <div class="folder-subtitle">A, B, C daraja: oraliq nazorat</div>
+          </div>
+          <div class="folder-stat-right">A, B, C daraja</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #38bdf8; --c2: #0369a1;">
+        <a href="./19. Chop etish/dars.html" data-search="19-dars chop etish printer ctrl p word excel pdf bet oraligi nusxa masshtab microsoft print to pdf canon variant amaliy ish test" class="taskello-card" data-lesson="19">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">19</span><span class="card-top-tag">19-dars • Chop etish</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Hujjatlarni chop etish</div>
+            <div class="folder-subtitle">Word, Excel va PDF: Ctrl+P, bet oralig'i, masshtab</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #34d399; --c2: #047857;">
+        <a href="./20. Skanerlash va PDF/dars.html" data-search="20-dars skaner skanerlash adobe scan android telefon pdf word ilovepdf smallpdf pdf-xchange ocr konvertatsiya xavfsizlik variant amaliy ish test" class="taskello-card" data-lesson="20">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><rect x="3" y="12" width="18" height="6" rx="1"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">20</span><span class="card-top-tag">20-dars • Skaner va PDF</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Skanerlash va PDF</div>
+            <div class="folder-subtitle">Adobe Scan, PDF yasash, PDF va Word o'rtasida o'tkazish</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb923c; --c2: #c2410c;">
+        <a href="./21. PowerPoint 1/dars.html" data-search="21-dars powerpoint taqdimot slayd maket tema konstruktor shrift 24 sortirovshik prezentatsiya variant amaliy ish test" class="taskello-card" data-lesson="21">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">21</span><span class="card-top-tag">21-dars • PowerPoint 1</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">PowerPoint 1: taqdimot</div>
+            <div class="folder-subtitle">Slayd, maket, dizayn va matn qoidalari</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb923c; --c2: #c2410c;">
+        <a href="./22. PowerPoint 2/dars.html" data-search="22-dars powerpoint rasm shakl jadval diagramma smartart video slayd ustasi obrazets slaydov variant amaliy ish test" class="taskello-card" data-lesson="22">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">22</span><span class="card-top-tag">22-dars • PowerPoint 2</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">PowerPoint 2: ob'ektlar</div>
+            <div class="folder-subtitle">Rasm, jadval, diagramma, SmartArt, slayd ustasi</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb923c; --c2: #c2410c;">
+        <a href="./23. PowerPoint 3/dars.html" data-search="23-dars powerpoint animatsiya otish perexod ssilka giperbogalanish slayd shou f5 pdf video variant amaliy ish test" class="taskello-card" data-lesson="23">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">23</span><span class="card-top-tag">23-dars • PowerPoint 3</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">PowerPoint 3: animatsiya</div>
+            <div class="folder-subtitle">Animatsiya, o'tish, ssilka, namoyish, PDF</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #60a5fa; --c2: #1d4ed8;">
+        <a href="./24. Chrome va Telegram/dars.html" data-search="24-dars google chrome opera gx brauzer qidiruv telegram desktop xavfsizlik tezkor tugmalar fayl guruh kanal tibbiy sir variant amaliy ish test" class="taskello-card" data-lesson="24">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">24</span><span class="card-top-tag">24-dars • Chrome, Telegram</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Chrome va Telegram</div>
+            <div class="folder-subtitle">Chrome, Opera GX, qidiruv, xavfsizlik, Telegram Desktop</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #a78bfa; --c2: #6d28d9;">
+        <a href="./25. Sun'iy intellekt/dars.html" data-search="25-dars sun'iy intellekt ai gemini chatgpt claude deepseek prompt sorov ocr shablon xavfsizlik bemor malumoti variant amaliy ish test" class="taskello-card" data-lesson="25">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">25</span><span class="card-top-tag">25-dars • AI</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Sun'iy intellekt</div>
+            <div class="folder-subtitle">Gemini, ChatGPT, Claude, DeepSeek, so'rov shablonlari</div>
+          </div>
+          <div class="folder-stat-right">Dars &amp; Test &amp; 4 variant</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #fb7185; --c2: #e11d48;">
+        <a href="./WORD 6 darsi/index.html" data-search="word amaliy mashg'ulot 6 dars ariza jadval tablitsa rasm shakl ro'yxat almashtirish ustun kolonki wordart ramka pdf chop etish printer tarqatma" class="taskello-card" data-lesson="26">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">W6</span><span class="card-top-tag">Word amaliyoti</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">MS Word amaliy mashg‘ulotlari</div>
+            <div class="folder-subtitle">Ariza, jadval, rasm, ro‘yxat, ustunlar, PDF va chop etish</div>
+          </div>
+          <div class="folder-stat-right">6 ta tarqatma PDF</div>
+        </a>
+      </div>
+<div class="taskello-card-wrapper" style="--c: #a3e635; --c2: #65a30d;">
+        <a href="./Oyin markazi/oyin.html" data-search="o'yin oyin markazi kompyuter ustasi sichqoncha klaviatura nishon aim cs2 basketbol drag drop sudrab tashlash scroll tez yozish wpm tezkor tugmalar ball yulduz sertifikat" class="taskello-card" data-lesson="27">
+          <span class="star-bg-ic"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span>
+          <div class="star-top"><span class="folder-big-number">G</span><span class="card-top-tag">O‘yin markazi</span></div>
+          <div class="star-body">
+            <div class="folder-main-title">Kompyuter ustasi: o‘yin</div>
+            <div class="folder-subtitle">Nishon arenasi, basketbol, drag &amp; drop, scroll, tez yozish va tezkor tugmalar</div>
+          </div>
+          <div class="folder-stat-right">7 bosqich &amp; Ball &amp; Sertifikat</div>
+        </a>
+      </div>
+</template>
 <script src="catalog.js"></script>
 <script src="portal.js"></script>
 </body></html>

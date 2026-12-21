@@ -2212,6 +2212,51 @@ html[data-ios][data-ios-pal="slate"] {
 }
 /* Next.js darslari (1-4): o'z yopishqoq sarlavha paneli iOS nav ostida turadi, undagi mavzu nomi takrorlanmaydi */
 html[data-ios] header.glass.sticky { top: 52px !important; }
+/* Windows mashqi: ichki menyuni ish maydoni ichida ochish. */
+@media screen {
+  .cursor-crosshair:has(> .w-48) > .w-48 {
+    top: 8px !important; max-width: calc(100% - 38px); width: 11rem; background: #0f172a;
+    max-height: calc(100% - 16px); overflow: auto;
+  }
+  .cursor-crosshair > .w-48 .left-full { position: static; width: 100%; margin: 4px 0 0; }
+  .cursor-crosshair > .z-10 { max-height: 100%; overflow-y: auto; }
+  .cursor-crosshair:has(> .w-48) > .z-10 { display: none; }
+  .cursor-grab[draggable="true"] { max-width: 100%; overflow-wrap: anywhere; }
+  .cursor-grab[draggable="true"] > div { min-width: 0; }
+  .overflow-hidden:has(> div > .cursor-grab[draggable="true"]) > div:first-child { min-width: 0; max-width: 100%; }
+}
+@media screen and (max-width: 640px) {
+  html[data-ios] .grid.grid-cols-3.max-w-lg.bg-subtle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ios] .grid.grid-cols-3.max-w-lg.bg-subtle > :last-child { grid-column: 1 / -1; overflow-wrap: anywhere; }
+}
+/* Ish stoli va oyna mashqlarida ikonka va boshqaruv paneliga joy ajratish. */
+@media screen {
+  .on-dark > [class*="aspect-"]:has(> button.left-3) { min-height: 364px; container-type: inline-size; }
+  .on-dark > [class*="aspect-"]:has(> button.left-3) > .bottom-0 button { position: static; }
+  @container (max-width: 420px) {
+    .on-dark .bottom-0:has(> button.static.flex-1) { height: auto; flex-wrap: wrap; justify-content: space-between; padding-block: 4px; }
+    .on-dark .bottom-0 > button.static.flex-1 { order: 1; flex-basis: 100%; justify-content: center; height: auto; }
+    .on-dark .bottom-0 > button.static.flex-1 span.truncate { white-space: normal; overflow-wrap: anywhere; padding-inline: 3px; }
+  }
+  .on-dark > [class*="aspect-"]:has(button[aria-label="Kattalashtirish"]) { min-height: 320px; }
+  .on-dark .bg-slate-700:has(button[aria-label="Kattalashtirish"]) { flex-wrap: wrap; }
+  .on-dark .bg-slate-700:has(button[aria-label="Kattalashtirish"]) > span.truncate { white-space: normal; overflow-wrap: anywhere; }
+}
+@media screen {
+  html[data-ios] header.glass .h-10:has(p.truncate) { height: auto; min-height: 40px; padding-block: 5px; }
+  html[data-ios] header.glass p.truncate,
+  html[data-ios] nav.grid button .truncate { white-space: normal; overflow-wrap: anywhere; }
+  html[data-ios] nav.grid button { min-width: 0; }
+}
+@media screen and (max-width: 760px) {
+  html[data-ios] header.glass.sticky { position: static; }
+  html[data-ios] nav.grid:has(button .truncate) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ios] nav.grid:has(button .truncate) > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 540px) {
+  html[data-ios] nav.grid:has(button .truncate) { grid-template-columns: minmax(0, 1fr); }
+  html[data-ios] nav.grid:has(button .truncate) > button { justify-content: flex-start; text-align: left; padding: 10px 12px; min-height: 44px; }
+}
 html[data-ios] header.glass.sticky div:has(> .min-w-0 > h1) { display: none !important; }
 html[data-ios] .hero-card .header-top-row { display: none !important; }
 html[data-ios] .hero-card::before { display: none !important; }
@@ -2523,7 +2568,7 @@ html[data-ios] .page { box-shadow: var(--ios-shadow), 0 0 0 0.5px var(--ios-sep)
 /* ---------- "faqat test" rejimi (?test): ism/guruh formasi, yashirilgan qismlar ---------- */
 html[data-ios-gate] body > *:not(#ios-cover):not(#ios-nav):not(#ios-head):not(.ios-dim):not(.ios-menu):not(.ios-sheet) { display: none !important; }
 html[data-ios] [data-ios-hid] { display: none !important; }
-html[data-ios-test] .ios-back { display: none !important; }
+html[data-ios-test]:not([data-ios-portal]) .ios-back { display: none !important; }
 html[data-ios-test] body { overflow: auto !important; }
 /* "Ikki qism" muqovasi: chapda dars rangidagi panel va katta mavzu, o'ngda forma; telefonda ustma-ust */
 #ios-cover { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-columns: 1.15fr 1fr; overflow: auto; font-family: var(--ios-font); background: var(--ios-card); }
@@ -2614,6 +2659,34 @@ html[data-ios] .xfx-row .xfx-input, html[data-ios] .xfx-row .xfx-input:disabled 
 html[data-ios] .xfx-row .nav-btn { border-radius: 9px; }
 html[data-ios] :is(.xfmt-row, .xsrt-ctrl) :is(input, select) { background: var(--ios-fill2); color: var(--ios-label); border-color: var(--ios-sep); }
 html[data-ios] .xi-bar input { background: transparent; color: #222; }
+
+/* portal sozlamalaridan sinxronlanadigan reduced-motion rejimi */
+html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* dars ichidagi test natijasi saqlanganda chiqadigan bildirishnoma */
+.ios-toast {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 99999;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  max-width: min(92vw, 480px); padding: 12px 16px; border-radius: 16px;
+  background: color-mix(in srgb, var(--ios-card) 92%, transparent);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  color: var(--ios-label); border: 1px solid var(--ios-sep);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  font: 600 14px/1.35 var(--ios-font);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.ios-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.ios-toast a {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: 10px;
+  background: var(--ios-blue); color: #fff !important;
+  font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.ios-toast a:hover { filter: brightness(1.08); }
+@media print { .ios-toast { display: none !important; } }
 </style>
 <script>window.TAT_IOS = {"num": "8-dars", "title": "Word matn muharriri bilan tanishuv", "back": "../index.html", "color": ["#60a5fa", "#1d4ed8"]};
 /* TAT darslari: iOS qatlami (rejim, navigatsiya paneli, katta sarlavha, bo'limlar varag'i).
@@ -2629,10 +2702,25 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
      C.test: test bo'limi tanlovchisi ('#sec-quiz') yoki true (butun sahifa test).
      C.testClick: avval bosiladigan tab tugmasi ('#tab-quiz-btn' yoki 'text:Bilimni sinash'). */
   var TEST = !!C.test && (/[?&]test(?:[=&]|$)/.test(location.search) || location.hash === '#test');
+  var FROM_PORTAL = false;
+  try { FROM_PORTAL = sessionStorage.getItem('tat-from-portal') === 'yes'; } catch (e) {}
+  if (!FROM_PORTAL && document.referrer && /\/TAT(?:%20|\s)darslar\/index\.html/i.test(document.referrer)) FROM_PORTAL = true;
   var tReady = false, who = null, tStarted = false;
-  if (TEST) { d.setAttribute('data-ios-test', ''); d.setAttribute('data-ios-gate', ''); }
+  if (TEST) { d.setAttribute('data-ios-test', ''); d.setAttribute('data-ios-gate', ''); if (FROM_PORTAL) d.setAttribute('data-ios-portal', ''); }
 
-  function mode() { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } }
+  function readPrefs() {
+    try { return JSON.parse(localStorage.getItem('tat:prefs') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function portalHref(hash) {
+    var base = C.back && /index\.html$/i.test(C.back) ? C.back : '';
+    if (!base) {
+      var p = location.pathname;
+      try { p = decodeURIComponent(p); } catch (e) {}
+      base = (p.indexOf('/offline/') >= 0 || p.indexOf('/12-18.') >= 0) ? '../../index.html' : '../index.html';
+    }
+    return base + (hash ? '#' + hash : '');
+  }
+  function mode() { try { return localStorage.getItem(KEY) || readPrefs().theme || 'system'; } catch (e) { return 'system'; } }
   function resolved() { var m = mode(); return m === 'system' ? (mq && mq.matches ? 'dark' : 'light') : m; }
   function apply() {
     var t = resolved();
@@ -2640,6 +2728,10 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     d.classList.toggle('dark', t === 'dark');
     d.classList.toggle('light', t === 'light');
     d.style.colorScheme = t;
+    var prefs = readPrefs();
+    if (prefs.large) d.style.fontSize = '112%';
+    else d.style.removeProperty('font-size');
+    d.classList.toggle('ios-reduce', !!prefs.reduced);
     /* Next.js darslari (1-4) va 5-dars o'z kalitini o'qiydi: ular ham shu rejimga moslanadi */
     try { localStorage.setItem('tat-theme', t); localStorage.setItem('tat_theme', t); } catch (e) {}
     return t;
@@ -2652,6 +2744,7 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     if (!d.hasAttribute('data-ios')) d.setAttribute('data-ios', '');
     if (C.pal && !d.hasAttribute('data-ios-pal')) d.setAttribute('data-ios-pal', C.pal);
     if (TEST && !d.hasAttribute('data-ios-test')) d.setAttribute('data-ios-test', '');
+    if (TEST && FROM_PORTAL && !d.hasAttribute('data-ios-portal')) d.setAttribute('data-ios-portal', '');
     if (TEST && !(tReady && who) && !d.hasAttribute('data-ios-gate')) d.setAttribute('data-ios-gate', '');
     if (d.getAttribute('data-theme') !== resolved()) apply();
     if (built && document.body && !C.noNav && !document.getElementById('ios-nav')) {
@@ -2660,7 +2753,7 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     }
     /* React (1-4-darslar) sahifani qayta chizganda muqova yo'qolishi mumkin: qaytadan qo'yamiz */
     var nv = document.getElementById('ios-nav');
-    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nv);
+    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && (C.testClick || document.querySelector('#splash, .splash-overlay, #tat-topic-cover'))) lessonCover(nv);
   }
   [600, 1500, 3000].forEach(function (t) { setTimeout(ensure, t); });
   function later() { if (!pending) pending = setTimeout(ensure, 30); }
@@ -2751,7 +2844,12 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
   }
 
   function setMode(m) {
-    try { if (m === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, m); } catch (e) {}
+    try {
+      localStorage.setItem(KEY, m);
+      var prefs = readPrefs();
+      prefs.theme = m;
+      localStorage.setItem('tat:prefs', JSON.stringify(prefs));
+    } catch (e) {}
     apply(); paintToggle(); fix();
   }
   var tbTheme, menu, dim, sheet;
@@ -2782,8 +2880,13 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     var title = TEST ? testTitle() : (C.title || (document.title || '').split(/[—|]/)[0]);
     var cap = TEST ? (C.title || '') : C.num;  // test rejimida: katta sarlavha "N-dars testi", ustida mavzu
     var nav = el('nav', { id: 'ios-nav', 'aria-label': 'Navigatsiya' });
-    nav.innerHTML = '<div class="ios-in"><div class="ios-left">' + (TEST ? '' : '<a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back +
-      '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a>') + '</div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+    var backHtml = !TEST
+      ? '<a class="ios-back" href="' + esc(C.back || '../index.html') + '">' + SVG.back + '<span>' + esc(C.backLabel || 'Mundarija') + '</span></a>'
+      : (FROM_PORTAL ? '<a class="ios-back" href="' + esc(portalHref('tests')) + '">' + SVG.back + '<span>Testlar</span></a>' : '');
+    nav.innerHTML = '<div class="ios-in"><div class="ios-left">' + backHtml +
+      '</div><div class="ios-mid">' + esc(title) + '</div><div class="ios-right"></div></div>';
+    var backEl = nav.querySelector('.ios-back');
+    if (backEl) backEl.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
     var right = nav.querySelector('.ios-right');
     var secs = TEST ? [] : sections();
     if (secs.length > 1) {
@@ -2816,7 +2919,7 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
-    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav);
+    if (!TEST && !C.noCover && (C.testClick || document.querySelector('#splash, .splash-overlay, #tat-topic-cover'))) lessonCover(nav);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -3065,7 +3168,10 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     var onSys = function () { if (mode() === 'system') { apply(); paintToggle(); fix(); } };
     if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  // React dastlabki HTML bilan bog'lanib olgach, navigatsiyani joylaymiz.
+  if (document.querySelector('script[src*="_next/"]')) {
+    window.addEventListener('load', function () { setTimeout(build, 200); });
+  } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   window.addEventListener('load', function () { fix(); });
   window.TAT_IOS_FIX = fix;
 
@@ -3263,6 +3369,186 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
       new MutationObserver(function () { setTimeout(function () { pass(document.body); }, 350); }).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     }
     window.addEventListener('load', function () { setTimeout(start, 500); setTimeout(function () { pass(document.body); }, 1800); });
+  })();
+
+  /* ---------- dars ichidagi asl test natijalarini "Mening natijalarim"ga saqlash ---------- */
+  (function () {
+    var nm = String(C.num || '').match(/^(\d+)/);
+    var lessonNum = nm ? +nm[1] : 0;
+    var activeSig = null, toastEl = null, toastTimer = 0, checkTimer = 0;
+
+    function isVisible(el) {
+      if (!el || !el.isConnected) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+
+    function showToast(correct, total) {
+      if (!document.body) return;
+      if (!toastEl) {
+        toastEl = el('div', { 'class': 'ios-toast', role: 'status', 'aria-live': 'polite' });
+        document.body.appendChild(toastEl);
+      }
+      var showLink = !TEST || FROM_PORTAL;
+      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+        (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
+      var lnk = toastEl.querySelector('a');
+      if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
+      toastEl.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { if (toastEl) toastEl.classList.remove('on'); }, 6000);
+    }
+
+    function recordScore(correct, total, subLabel) {
+      correct = Number(correct); total = Number(total);
+      if (!total || total <= 0 || isNaN(correct) || correct < 0 || correct > total) return;
+      var label = String(subLabel || '').trim();
+      var sig = lessonNum + '|' + label + '|' + correct + '/' + total;
+      if (activeSig === sig) return;
+      activeSig = sig;
+      try {
+        var rows = JSON.parse(localStorage.getItem('tat:scores') || '[]');
+        if (!Array.isArray(rows)) rows = [];
+        var now = Date.now();
+        var prev = rows[0];
+        if (prev && prev.original && prev.n === lessonNum && (prev.label || '') === label &&
+            prev.correct === correct && prev.total === total && now - prev.date < 5000) {
+          return;
+        }
+        var decPath = location.pathname;
+        try { decPath = decodeURIComponent(decPath); } catch (e) {}
+        var relUrl = decPath.indexOf('/TAT darslar/') >= 0
+          ? decPath.split('/TAT darslar/')[1] + location.search
+          : '';
+        rows.unshift({
+          date: now,
+          n: lessonNum,
+          correct: correct,
+          total: total,
+          original: true,
+          label: label,
+          title: C.title || document.title || '',
+          url: relUrl
+        });
+        localStorage.setItem('tat:scores', JSON.stringify(rows.slice(0, 200)));
+        showToast(correct, total);
+      } catch (e) {}
+    }
+
+    function detectResult() {
+      var m, txt;
+
+      // 1) Lessons 1–4 (React)
+      var h3s = document.querySelectorAll('h3');
+      for (var i = 0; i < h3s.length; i++) {
+        var h = h3s[i];
+        var ht = h.textContent || '';
+        if (/yakunlandi!/i.test(ht) && isVisible(h)) {
+          var box = h.closest('div.rounded-3xl') || (h.parentElement && h.parentElement.parentElement) || h.parentElement;
+          var btxt = box ? (box.textContent || '') : '';
+          m = btxt.match(/To[‘'’]plagan balingiz:\s*(\d+)\s*\/\s*(\d+)/i);
+          if (m) return { c: +m[1], t: +m[2], l: 'Test' };
+          var sub = ht.replace(/\s*yakunlandi!.*/i, '').trim();
+          var em = box && box.querySelector('.text-emerald-ink');
+          m = em ? (em.textContent || '').match(/(\d+)\s*\/\s*(\d+)/) : null;
+          if (!m) m = btxt.match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: sub };
+        }
+      }
+
+      // 2) Lesson 5 (test-5.html)
+      var s5 = document.getElementById('screen-result');
+      var rc5 = document.getElementById('resCorrectCount');
+      if (s5 && rc5 && (s5.classList.contains('active') || s5.offsetParent !== null) && isVisible(s5)) {
+        m = (rc5.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 3) Lesson 6 (6/test.html)
+      var rb6 = document.getElementById('result-box');
+      var rs6 = document.getElementById('res-score');
+      if (rb6 && rs6 && getComputedStyle(rb6).display !== 'none' && isVisible(rb6)) {
+        m = (rs6.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 4) Lessons 7 & 10 (test.html)
+      var rs7 = document.getElementById('resultScreen');
+      var num7 = document.getElementById('resScore');
+      if (rs7 && num7 && rs7.classList.contains('active') && isVisible(rs7)) {
+        var totEl = rs7.querySelector('.res-score-total');
+        var cm = (num7.textContent || '').match(/(\d+)/);
+        var tm = totEl ? (totEl.textContent || '').match(/\/\s*(\d+)/) : null;
+        if (cm && tm) return { c: +cm[1], t: +tm[1], l: 'Dars testi' };
+      }
+
+      // 5) Lesson 8 (office.html)
+      var qs8 = document.getElementById('quiz-score');
+      if (qs8 && !document.getElementById('quiz')) {
+        txt = qs8.textContent || '';
+        if (txt.indexOf('—') >= 0) {
+          m = txt.match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: 'Office testi' };
+        }
+      }
+
+      // 6) Lesson 11 (11/dars.html)
+      var qz11 = document.getElementById('qz-status');
+      if (qz11) {
+        m = (qz11.textContent || '').match(/^Natija:\s*(\d+)\s*\/\s*(\d+)/i);
+        if (m) return { c: +m[1], t: +m[2], l: 'Mini-test' };
+      }
+
+      // 7) Lessons 12–18 (Excel .xq trainer)
+      var xqf = document.querySelectorAll('.xq-final b');
+      for (var j = 0; j < xqf.length; j++) {
+        if (isVisible(xqf[j])) {
+          m = (xqf[j].textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+          if (m) return { c: +m[1], t: +m[2], l: 'Trenajyor' };
+        }
+      }
+
+      // 8) Lessons 19–25 (qolip.py)
+      if (document.getElementById('quiz') && qs8) {
+        m = (qs8.textContent || '').match(/Natija:\s*(\d+)\s*\/\s*(\d+)\s*\(javob berildi:\s*(\d+)\)/i);
+        if (m && +m[3] === +m[2]) return { c: +m[1], t: +m[2], l: 'Dars testi' };
+      }
+
+      // 9) Avtomatlashtirish sistemalari testi
+      var bigs = document.querySelectorAll('.big');
+      for (var k = 0; k < bigs.length; k++) {
+        var b = bigs[k];
+        if (!isVisible(b)) continue;
+        m = (b.textContent || '').match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);
+        if (m && b.parentElement && /Baho:/i.test(b.parentElement.textContent || '')) {
+          return { c: +m[1], t: +m[2], l: 'Test' };
+        }
+      }
+
+      return null;
+    }
+
+    function scan() {
+      checkTimer = 0;
+      var res = detectResult();
+      if (res) recordScore(res.c, res.t, res.l);
+      else activeSig = null;
+    }
+    function schedule() { if (!checkTimer) checkTimer = setTimeout(scan, 150); }
+    function startWatch() {
+      if (!document.body) return;
+      scan();
+      if (!window.MutationObserver) return;
+      new MutationObserver(schedule).observe(document.body, {
+        subtree: true, childList: true, characterData: true,
+        attributes: true, attributeFilter: ['class', 'style', 'hidden']
+      });
+    }
+    if (document.querySelector('script[src*="_next/"]')) window.addEventListener('load', function () { setTimeout(startWatch, 400); });
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWatch);
+    else startWatch();
   })();
 })();
 </script>

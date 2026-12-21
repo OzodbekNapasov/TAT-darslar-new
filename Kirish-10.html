@@ -1,70 +1,603 @@
-<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TAT — kirish oynalari</title>
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axborot Texnalogiyalari — Kirish oynasi (10 variant + 6 logo)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101117;color:#fafafa;font-family:"Segoe UI",Arial,sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0}button:focus-visible,a:focus-visible{outline:3px solid #ff9950;outline-offset:3px}
-header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:16px 3vw}header{border-bottom:1px solid #30313a}header strong{font-size:18px}nav button,footer button,footer a{padding:8px 14px;border-radius:10px;background:#252630;font-size:14px}button[aria-pressed=true],footer a{color:#13141b;background:#fff}#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));gap:24px;padding:22px 3vw}figure{margin:0;min-width:0}figcaption{display:flex;align-items:center;gap:10px;padding:0 0 10px;font-size:15px;font-weight:600}figcaption button{margin-left:auto;font-size:13px;color:#c1c9dd}figcaption small{color:#9aa4c1;font:14px Consolas,monospace}.frames{display:flex;align-items:center;gap:2%}.frame{width:76%;aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:10px}.phone{width:22%;aspect-ratio:390/844}.stage{position:absolute;top:0;left:0;width:1280px;height:800px;transform-origin:top left;container-type:size}.phone .stage{width:390px;height:844px}
-body[data-mode=desktop] .phone,body[data-mode=mobile] .frame:not(.phone){display:none}body[data-mode=desktop] .frame,body[data-mode=mobile] .phone{width:100%}body[data-mode=mobile] #gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}body[data-mode=mobile] figure{max-width:390px;margin:auto;width:100%}
-body.single #gallery{display:block;padding:14px}body.single figure{margin:auto;max-width:min(100%,145vh)}body.single[data-mode=mobile] figure{max-width:min(100%,36vh)}body.single figcaption{justify-content:center}body.single figcaption button{margin:0}footer{position:sticky;bottom:0;background:#101117ee;backdrop-filter:blur(15px);border-top:1px solid #333;z-index:5;font-size:14px}footer[hidden]{display:none}#count{color:#c6c9d7}
-@media(max-width:600px){header{justify-content:center}nav{gap:5px}nav button,footer button,footer a{padding:9px 10px;font-size:13px}footer{justify-content:center}body[data-mode=mobile] figure{max-width:320px}}
-/* Kirish ekranlari */
-.view{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;display:flex;align-items:center;padding:7%;--ink:#fff;--btn:#fff;--txt:#101720;--r:80px}
-.art{position:absolute;inset:0;z-index:-1;pointer-events:none}.art>svg{width:100%;height:100%;overflow:visible}.brand,.index{position:absolute;top:6%;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;letter-spacing:.02em}.brand{left:7%}.index{right:7%;font:600 15px Consolas,monospace;letter-spacing:.1em}.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--solid,var(--bg));border-radius:10px}.mark svg{width:24px;height:24px}.copy{position:relative;animation:lift .65s ease-out both}.copy h1{font-size:6cqw;letter-spacing:-.063em;line-height:1.04;margin:0;font-weight:750}.copy h1 span{display:block}.copy p{margin:20px 0 0;font-size:26px;font-weight:400;opacity:.8}.go{margin-top:44px;display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:19px 30px;background:var(--btn);color:var(--txt);border-radius:var(--r);font-weight:650;font-size:21px;transition:transform .2s}.go:hover{transform:translateY(-4px)}.go svg{width:24px;height:24px}.go:hover svg{transform:translateX(4px)}.go svg{transition:.2s}
-@keyframes lift{from{opacity:0;transform:translateY(14px)}}@keyframes bob{to{transform:translateY(-14px)}}@keyframes spin{to{transform:rotate(360deg)}}.float{animation:bob 3s ease-in-out infinite alternate}.spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}.view .art{animation:lift .8s both}
-.v1{--bg:#031b21;--btn:#7ff8d8;background:radial-gradient(circle at 78% 49%,#0b625e,transparent 42%),#031b21}.v1 h1 span{color:#92fbe4}
-.v2{--bg:#f4f3ea;--ink:#1728c8;--btn:#1728c8;--txt:white;--r:6px}.v2 .copy h1{font-family:Arial;font-weight:900;letter-spacing:-.075em}.v2 .go{gap:65px}.v2 .index{border:1px solid;padding:8px 13px}
-.v3{--bg:#faf2e1;--ink:#412620;--btn:#a83225;--txt:#fff7ed;background:repeating-linear-gradient(0deg,transparent 0 43px,#83624216 44px 45px),#faf2e1}.v3 h1,.v3 p{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}.v3 h1 span{font-style:italic;color:#a83225}.v3 .go{border-radius:10px}
-.v4{--bg:#ffad52;--ink:#231c2d;--btn:#ffefcb;--txt:#231c2d;--r:0px;background:radial-gradient(#4222332a 1.6px,transparent 2px) 0 0/17px 17px,#ffad52}.v4 h1{font:900 5.65cqw/1.02 Consolas,monospace;letter-spacing:-.075em}.v4 .go{border:4px solid;box-shadow:7px 7px 0}.v4 .brand,.v4 .go,.v4 p{font-family:Consolas,monospace}
-.v5{--bg:#efebff;--ink:#281c50;--btn:#5232b7;--txt:white;--r:20px;background:radial-gradient(ellipse at 80% 70%,#bdabf4,transparent 52%),linear-gradient(120deg,#fff9ff,#dcd7ff)}.v5 .go{box-shadow:0 16px 36px #6341c33d}.v5 h1{font-weight:600}
-.v6{--bg:#13243d;--btn:#ffd293;--txt:#172643;background:linear-gradient(#111b37,#2b4f66)}.v6 h1{font:400 6cqw/1.08 Georgia,serif}.v6 .go{border:1px solid #fff9}
-.v7{--bg:#dcf6eb;--ink:#004b42;--btn:#006555;--txt:white;--r:14px;background:linear-gradient(90deg,#0086700d 1px,transparent 1px),linear-gradient(#0086700d 1px,transparent 1px),#dcf6eb;background-size:42px 42px}.v7 .art{inset:0}.v7 .copy{text-align:center;margin:auto;padding-top:70px}.v7 .copy h1{font-size:5.6cqw}.v7 .copy h1 span{display:inline}.v7 p{font-size:24px}.v7 .go{margin-top:36px}
-.v8{--bg:#0e0d14;--btn:#ece7ff;--txt:#211735;background:radial-gradient(circle at 75% 52%,#372552,transparent 43%),#0e0d14}.v8 .copy h1{font-weight:500}.v8 .go{background:linear-gradient(110deg,#bcf8fc,#d4ccff,#ffcdf0)}.v8 .mark{border-radius:50%}
-.v9{--bg:#3885cc;--btn:#fff;--txt:#164478;background:linear-gradient(#1e65b5,#59a3e4 58%,#ccedff)}.v9 h1{text-shadow:0 3px 20px #17548e33}.v9 .go{box-shadow:0 9px 25px #15498733}
-.v10{--bg:#161713;--btn:#dfff56;--txt:#12140e;--r:0px}.v10 .copy h1{font:900 6cqw/.96 Arial;letter-spacing:-.075em}.v10 .go{gap:75px}.v10 p{font:20px Consolas,monospace;color:#dfff56}.v10 .mark{background:#dfff56;border-radius:0}
+*{box-sizing:border-box}
+:root{--bg:#060a14;--panel:rgba(13,20,38,.86);--line:rgba(148,163,184,.2);--txt:#f8fafc;--muted:#94a3b8;--accent:#7ff8d8}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#131f44 0%,#060a14 58%,#03050b 100%) fixed;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Sticky Gallery Header */
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line);padding:12px 3vw}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-row strong{font-size:16px;letter-spacing:-.02em}
+.top-row small{color:var(--muted);font-weight:500;margin-left:8px;font-size:13px}
+nav.modes{display:flex;gap:6px;background:rgba(2,6,23,.55);padding:4px;border-radius:999px;border:1px solid var(--line)}
+nav.modes button{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:.18s}
+nav.modes button[aria-pressed=true]{background:#fff;color:#081020}
+
+/* Logo Selector Bar */
+.logos-bar{display:flex;align-items:center;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.logos-bar .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap;margin-right:4px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(15,23,42,.72);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;transition:.18s;flex:none}
+.logo-chip:hover{border-color:rgba(127,248,216,.5);color:var(--txt)}
+.logo-chip[aria-pressed=true]{border-color:var(--accent);background:rgba(127,248,216,.14);color:var(--txt);box-shadow:0 0 0 1px rgba(127,248,216,.25)}
+.logo-chip .lg-box{width:30px;height:30px;display:grid;place-items:center;flex:none}
+.logo-chip .lg-box svg{width:30px;height:30px;display:block}
+.logo-chip b{color:var(--accent);font:700 11px Consolas,monospace;margin-right:2px}
+
+/* Gallery Grid */
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:26px;padding:24px 3vw 48px}
+figure{margin:0;min-width:0;cursor:pointer}
+figcaption{display:flex;align-items:center;gap:10px;padding:0 2px 10px;font-size:15px;font-weight:650}
+figcaption small{color:var(--accent);font:700 13px Consolas,monospace;background:rgba(127,248,216,.12);padding:3px 8px;border-radius:8px;border:1px solid rgba(127,248,216,.25)}
+figcaption .rec{font-size:11px;font-weight:700;color:#052727;background:#7ff8d8;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+figcaption button{margin-left:auto;font-size:13px;font-weight:600;color:#cbd5e1;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(15,23,42,.6);transition:.18s}
+figcaption button:hover{border-color:var(--accent);color:#fff}
+.frames{display:flex;align-items:center;gap:2%}
+.frame{width:76%;aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(148,163,184,.2);box-shadow:0 20px 50px -24px rgba(0,0,0,.95);background:#070b18}
+.phone{width:22%;aspect-ratio:390/844;border-radius:20px}
+.stage{position:absolute;top:0;left:0;width:1280px;height:800px;transform-origin:top left;container-type:size}
+.phone .stage{width:390px;height:844px}
+
+body[data-mode=desktop] .phone,body[data-mode=mobile] .frame:not(.phone){display:none}
+body[data-mode=desktop] .frame,body[data-mode=mobile] .phone{width:100%}
+body[data-mode=mobile] #gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+body[data-mode=mobile] figure{max-width:390px;margin:auto;width:100%}
+body.single #gallery{display:block;padding:18px 3vw 96px}
+body.single figure{margin:auto;max-width:min(100%,142vh);cursor:default}
+body.single[data-mode=mobile] figure{max-width:min(100%,38vh)}
+body.single figcaption{justify-content:center}
+body.single figcaption button{margin-left:8px}
+
+/* Single View Footer */
+footer{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 3vw;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);font-size:14px}
+footer[hidden]{display:none}
+footer button,footer a{padding:9px 16px;border-radius:999px;background:rgba(30,41,59,.85);border:1px solid var(--line);font-weight:600;transition:.18s}
+footer button:hover,footer a:hover{border-color:var(--accent)}
+footer #pick{background:linear-gradient(120deg,#7ff8d8,#38bdf8);color:#041e22;border:0;font-weight:750;padding:10px 22px}
+#count{color:var(--muted);font:600 13px Consolas,monospace;min-width:64px;text-align:center}
+
+/* ====================================================================== */
+/* WELCOME SCREEN BASE (Starry Galaxy like Mundarija)                     */
+/* ====================================================================== */
+.view{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--vbg,radial-gradient(ellipse at 50% -10%,#172554 0%,#070b18 55%,#03040a 100%));color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:72px 7% 64px}
+.sky{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
+.aurora{position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:var(--aur,radial-gradient(circle at 75% 42%,rgba(56,189,248,.22),transparent 42%),radial-gradient(circle at 20% 78%,rgba(168,85,247,.16),transparent 45%));animation:aurMove 14s ease-in-out infinite alternate}
+.brand,.badge{position:absolute;top:5.5%;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650;letter-spacing:-.01em;z-index:2}
+.brand{left:6.5%}
+.brand .lg{width:40px;height:40px;display:grid;place-items:center;flex:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.35))}
+.brand .lg svg{width:40px;height:40px;display:block}
+.badge{right:6.5%;font:700 13px/1 Consolas,monospace;letter-spacing:.12em;color:#a5f3fc;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(127,248,216,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+.copy{position:relative;z-index:2;max-width:54%;animation:lift .65s cubic-bezier(.22,1,.36,1) both}
+.copy h1{margin:0;font-size:74px;font-weight:850;line-height:1.03;letter-spacing:-.042em;text-shadow:0 0 42px rgba(99,102,241,.35)}
+.copy h1 span{display:block;background:linear-gradient(110deg,#7ff8d8 0%,#38bdf8 55%,#a5b4fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy p{margin:16px 0 34px;font-size:26px;color:#cbd5e1;font-weight:450;letter-spacing:-.01em}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:18px 32px;border-radius:999px;font-size:21px;font-weight:750;background:linear-gradient(120deg,#7ff8d8,#38bdf8);color:#041e22;box-shadow:0 12px 34px rgba(56,189,248,.32),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .22s ease,box-shadow .22s ease;position:relative;overflow:hidden}
+.cta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.cta:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(127,248,216,.4)}
+.cta:hover svg{transform:translateX(4px)}
+
+.art{position:relative;z-index:1;width:44%;display:grid;place-items:center;flex:none}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+
+/* Animations */
+@keyframes lift{from{opacity:0;transform:translateY(16px)}}
+@keyframes bob{to{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes pulseDash{to{stroke-dashoffset:-220}}
+@keyframes ecgMove{to{stroke-dashoffset:-900}}
+@keyframes aurMove{0%{transform:translate(-2%,-2%) scale(1)}100%{transform:translate(2%,2%) scale(1.07)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.bob{animation:bob 3.6s ease-in-out infinite alternate}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 42s linear infinite}
+.spin-rev{transform-box:fill-box;transform-origin:center;animation:spinRev 58s linear infinite}
+.sig{stroke-dasharray:14 96;animation:pulseDash 2.8s linear infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+
+/* Variant-specific Styles */
+/* V1: Kvant Mikrochip */
+.v1{--aur:radial-gradient(circle at 76% 48%,rgba(16,185,129,.22),transparent 42%),radial-gradient(circle at 18% 20%,rgba(56,189,248,.16),transparent 44%)}
+
+/* V2: One UI 9 Suyuq Shisha */
+.v2{justify-content:center;text-align:center;--aur:radial-gradient(circle at 50% 36%,rgba(99,102,241,.28),transparent 44%),radial-gradient(circle at 75% 78%,rgba(45,212,191,.2),transparent 45%)}
+.v2 .glass-card{position:relative;z-index:2;width:min(760px,90%);padding:54px 58px;border-radius:38px;background:linear-gradient(160deg,rgba(15,23,42,.66),rgba(7,11,24,.56));border:1.5px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:0 32px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.26);animation:lift .7s cubic-bezier(.22,1,.36,1) both}
+.v2 .hero-lg{width:96px;height:96px;margin:0 auto 22px;filter:drop-shadow(0 12px 28px rgba(127,248,216,.38));animation:bob 4s ease-in-out infinite alternate}
+.v2 .hero-lg svg{width:96px;height:96px;display:block}
+.v2 .copy{max-width:none;animation:none}
+.v2 .copy h1{font-size:66px}
+.v2 .copy p{margin:12px 0 24px}
+.v2 .pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.v2 .pills span{padding:9px 18px;border-radius:999px;font-size:15px;font-weight:650;color:#e2e8f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+
+/* V3: Tibbiy Puls Horizon */
+.v3{flex-direction:column;justify-content:center;text-align:center;--aur:radial-gradient(ellipse at 50% 54%,rgba(52,211,153,.24),transparent 42%),radial-gradient(ellipse at 50% 10%,rgba(56,189,248,.18),transparent 45%)}
+.v3 .horizon{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);z-index:0;pointer-events:none}
+.v3 .horizon svg{width:100%;height:260px;display:block}
+.v3 .ecg-glow{stroke-dasharray:260 640;animation:ecgMove 3.2s linear infinite;filter:drop-shadow(0 0 12px #7ff8d8)}
+.v3 .copy{max-width:860px;padding:32px 44px;border-radius:32px;background:rgba(7,11,24,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.v3 .copy h1{font-size:78px}
+
+/* V4: Orbital Portal */
+.v4{--aur:radial-gradient(circle at 74% 50%,rgba(168,85,247,.26),transparent 40%),radial-gradient(circle at 25% 70%,rgba(56,189,248,.18),transparent 45%)}
+.v4 .copy h1 span{background:linear-gradient(110deg,#c084fc,#38bdf8,#7ff8d8);-webkit-background-clip:text;background-clip:text}
+
+/* V5: 3D Shisha Qatlamlar */
+.v5{--aur:radial-gradient(circle at 76% 48%,rgba(56,189,248,.24),transparent 42%),radial-gradient(circle at 30% 25%,rgba(192,132,252,.2),transparent 42%)}
+.v5 .art{width:43%}
+
+/* V6: Koinot Konsoli */
+.v6{--aur:radial-gradient(circle at 78% 52%,rgba(45,212,191,.2),transparent 42%),radial-gradient(circle at 15% 80%,rgba(99,102,241,.22),transparent 44%)}
+.v6 .console{width:490px;max-width:100%;border-radius:26px;padding:24px;background:linear-gradient(160deg,rgba(15,23,42,.82),rgba(7,11,24,.88));border:1px solid rgba(127,248,216,.28);box-shadow:0 30px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:bob 4.5s ease-in-out infinite alternate}
+.v6 .c-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(148,163,184,.18)}
+.v6 .dots{display:flex;gap:7px}.v6 .dots i{width:11px;height:11px;border-radius:50%;background:#f87171;display:block}.v6 .dots i:nth-child(2){background:#fbbf24}.v6 .dots i:nth-child(3){background:#34d399}
+.v6 .c-head span{font:700 12px Consolas,monospace;color:#7ff8d8;letter-spacing:.12em}
+.v6 .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.v6 .c-box{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.14)}
+.v6 .c-box strong{display:block;font-size:32px;font-weight:850;color:#7ff8d8;line-height:1;letter-spacing:-.03em}
+.v6 .c-box:nth-child(2) strong{color:#c084fc}
+.v6 .c-box small{display:block;margin-top:6px;font-size:13px;color:#94a3b8}
+.v6 .c-wave{padding:14px;border-radius:18px;background:rgba(2,6,23,.5);border:1px solid rgba(56,189,248,.22);margin-bottom:14px}
+.v6 .c-wave svg{width:100%;height:70px;display:block}
+.v6 .c-bars{display:grid;gap:10px}
+.v6 .c-bar{display:flex;align-items:center;gap:12px;font-size:13px;color:#cbd5e1}
+.v6 .c-bar span{width:92px}.v6 .c-bar i{flex:1;height:8px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden;position:relative;display:block}
+.v6 .c-bar b{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#7ff8d8)}
+
+/* V7: Minimal Markaziy Nur */
+.v7{flex-direction:column;justify-content:center;text-align:center;--aur:radial-gradient(circle at 50% 34%,rgba(56,189,248,.32),transparent 36%),radial-gradient(circle at 50% 62%,rgba(127,248,216,.16),transparent 42%)}
+.v7 .spot-lg{position:relative;width:128px;height:128px;display:grid;place-items:center;margin-bottom:26px}
+.v7 .spot-lg::before{content:"";position:absolute;inset:-46px;border-radius:50%;border:1px solid rgba(127,248,216,.24);animation:spin 28s linear infinite}
+.v7 .spot-lg::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(165,180,252,.35);animation:spinRev 22s linear infinite}
+.v7 .spot-lg svg{width:120px;height:120px;filter:drop-shadow(0 16px 40px rgba(56,189,248,.5));animation:bob 3.8s ease-in-out infinite alternate}
+.v7 .copy{max-width:860px}
+.v7 .copy h1{font-size:80px}
+.v7 .cta{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.v7 .cta:hover{background:rgba(127,248,216,.2);border-color:#7ff8d8}
+
+/* V8: Neyron Yulduzlar */
+.v8{--aur:radial-gradient(circle at 75% 48%,rgba(244,114,182,.2),transparent 38%),radial-gradient(circle at 68% 60%,rgba(56,189,248,.22),transparent 42%)}
+.v8 .copy h1 span{background:linear-gradient(110deg,#f9a8d4,#a5b4fc,#7ff8d8);-webkit-background-clip:text;background-clip:text}
+
+/* V9: Darslar Vitrina */
+.v9{--aur:radial-gradient(circle at 74% 48%,rgba(56,189,248,.22),transparent 44%),radial-gradient(circle at 82% 78%,rgba(167,139,250,.22),transparent 42%)}
+.v9 .stack-cards{position:relative;width:460px;height:440px;max-width:100%}
+.v9 .mc{position:absolute;width:360px;padding:22px 24px;border-radius:24px;display:flex;align-items:center;gap:18px;background:linear-gradient(155deg,rgba(17,24,44,.94),rgba(9,13,26,.94));border:1px solid color-mix(in srgb,var(--mc) 48%,rgba(255,255,255,.1));box-shadow:0 24px 54px rgba(0,0,0,.62),0 0 36px -14px var(--mc);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:bob 4s ease-in-out infinite alternate}
+.v9 .mc strong{font-size:40px;font-weight:900;color:var(--mc);line-height:1;letter-spacing:-.05em;min-width:58px;text-align:center;text-shadow:0 0 22px color-mix(in srgb,var(--mc) 55%,transparent)}
+.v9 .mc b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
+.v9 .mc small{display:block;font-size:14px;color:#cbd5e1}
+.v9 .mc1{--mc:#38bdf8;top:16px;left:18px;transform:rotate(-5deg);animation-delay:0s}
+.v9 .mc2{--mc:#4ade80;top:155px;right:6px;transform:rotate(3deg);animation-delay:-1.2s}
+.v9 .mc3{--mc:#a78bfa;bottom:14px;left:36px;transform:rotate(-2deg);animation-delay:-2.4s}
+
+/* V10: Aurora Nur Halqasi */
+.v10{flex-direction:column;justify-content:center;text-align:center;--aur:radial-gradient(ellipse at 50% 85%,rgba(56,189,248,.26),transparent 48%),radial-gradient(ellipse at 50% 25%,rgba(168,85,247,.2),transparent 45%)}
+.v10 .arc{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v10 .arc svg{width:100%;height:100%;display:block}
+.v10 .copy{max-width:880px}
+.v10 .copy h1{font-size:84px;text-shadow:0 0 60px rgba(127,248,216,.35)}
+.v10 .copy h1 span{background:linear-gradient(100deg,#7ff8d8,#38bdf8,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text}
+.v10 .copy p{margin:14px 0 42px}
+.v10 .cta{padding:20px 40px;font-size:22px;background:rgba(15,23,42,.72);color:#fff;border:1.5px solid rgba(127,248,216,.55);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 16px 46px rgba(56,189,248,.28),inset 0 1px 0 rgba(255,255,255,.26)}
+
+/* ====================================================================== */
+/* MOBILE (390×844) via Container Queries                                 */
+/* ====================================================================== */
 @container (max-aspect-ratio: 1/1){
-.view{padding:7%;align-items:flex-end;justify-content:center;text-align:center}.brand,.index{top:5%;font-size:13px}.brand{gap:8px}.index{display:none}.copy{width:100%;margin-bottom:7cqh}.copy h1,.v7 .copy h1{font-size:10.6cqw;line-height:1.06}.v4 .copy h1{font-size:9.5cqw}.v10 .copy h1{font-size:11cqw}.copy p,.v7 p{font-size:21px;margin-top:13px}.go,.v7 .go{margin-top:32px;width:100%;padding:17px 20px;font-size:18px}.v4 .go{width:95%}.v7 .copy{margin:auto;padding-top:50px}.v7 .copy h1 span{display:block}.v9{background:linear-gradient(#4287cc,#85c4f8 38%,#1a60a8 79%)}.v1{background:radial-gradient(circle at 48% 30%,#095851,transparent 40%),#031b21}
+ .view{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:86px 26px 40px}
+ .brand{top:24px;left:22px;font-size:14px;gap:9px}
+ .brand .lg,.brand .lg svg{width:34px;height:34px}
+ .badge{display:none}
+ .art{order:0;width:min(86%,310px);margin:10px 0 4px}
+ .copy{order:1;max-width:100%;width:100%;padding:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .copy h1,.v2 .copy h1,.v3 .copy h1,.v7 .copy h1,.v10 .copy h1{font-size:40px;line-height:1.06}
+ .copy p,.v2 .copy p,.v10 .copy p{font-size:19px;margin:10px 0 24px}
+ .cta,.v10 .cta{width:100%;padding:17px 22px;font-size:18px;gap:12px}
+
+ .v2{justify-content:center}
+ .v2 .glass-card{width:100%;padding:34px 22px;border-radius:30px}
+ .v2 .hero-lg,.v2 .hero-lg svg{width:76px;height:76px;margin-bottom:16px}
+ .v2 .pills{gap:7px;margin-bottom:24px}
+ .v2 .pills span{font-size:13px;padding:7px 12px}
+
+ .v3{justify-content:flex-end;padding-bottom:46px}
+ .v3 .horizon{top:34%}
+ .v3 .horizon svg{height:200px}
+
+ .v6 .console{width:100%;padding:16px;border-radius:22px;margin-bottom:8px}
+ .v6 .c-head{margin-bottom:12px;padding-bottom:10px}
+ .v6 .c-box{padding:11px}
+ .v6 .c-box strong{font-size:24px}
+ .v6 .c-wave{padding:8px;margin-bottom:10px}
+ .v6 .c-wave svg{height:48px}
+ .v6 .c-bars{gap:7px}
+ .v6 .c-bar{font-size:11.5px}.v6 .c-bar span{width:74px;text-align:left}
+
+ .v7{justify-content:center;gap:24px}
+ .v7 .spot-lg{width:104px;height:104px;margin-bottom:8px}
+ .v7 .spot-lg svg{width:98px;height:98px}
+ .v7 .spot-lg::before{inset:-30px}.v7 .spot-lg::after{inset:-14px}
+
+ .v9 .stack-cards{width:100%;height:262px;margin-top:4px}
+ .v9 .mc{width:290px;padding:13px 15px;gap:12px;border-radius:18px}
+ .v9 .mc strong{font-size:28px;min-width:44px}
+ .v9 .mc b{font-size:15px}
+ .v9 .mc small{font-size:12px}
+ .v9 .mc1{top:4px;left:4px;transform:rotate(-3deg)}
+ .v9 .mc2{top:92px;right:4px;transform:rotate(2.5deg)}
+ .v9 .mc3{bottom:6px;left:18px;transform:rotate(-1.5deg)}
+
+ .v10{justify-content:flex-end;padding-bottom:46px}
+}
+
+@media(max-width:640px){
+ .top-row{justify-content:center}
+ .top-row small{display:none}
+ #gallery{padding:16px 4% 40px;gap:22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#preview{width:min(92vw,640px);padding:0 24px 18px;background:#181a23;border:1px solid #414459;color:#fff;border-radius:23px;max-height:80dvh}#preview::backdrop{background:#050610bc;backdrop-filter:blur(12px)}#preview div{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:17px 0;background:#181a23;font-size:19px;font-weight:600}#preview button{font-size:14px;border-radius:8px;padding:10px;background:#323747}#preview a{display:block;padding:14px 4px;border-top:1px solid #ffffff26}#preview a:hover{color:#75e1f4}#preview small{margin-right:12px;color:#96abce}
 </style>
-<header><strong>Kirish oynasi · 10 variant</strong><nav><button data-view="both">Ikkalasi</button><button data-view="desktop">Kompyuter</button><button data-view="mobile">Telefon</button></nav></header>
-<main id="gallery"></main><footer hidden><button id="back">Barchasi</button><button id="prev">←</button><span id="count"></span><button id="next">→</button><a id="pick" href="#">Tanlash</a></footer>
-<dialog id="preview"><div>Mundarija<button onclick="this.closest('dialog').close()">Orqaga</button></div><a href="TAT%20darslar/1. Axborot/offline/1-dars.html" target="_blank" rel="noopener"><small>1</small>Axborot haqida tushuncha</a><a href="TAT%20darslar/2. Sanoq sistemalari/offline/2-dars.html" target="_blank" rel="noopener"><small>2</small>Sanoq sistemalari & Xavfsizlik</a><a href="TAT%20darslar/3. Avtomatlashtirish/offline/3-dars.html" target="_blank" rel="noopener"><small>3</small>Ishchi o‘rinlari & O‘lchov birliklari</a><a href="TAT%20darslar/4-dars/offline/4-dars.html" target="_blank" rel="noopener"><small>4</small>Klaviatura va sichqoncha asoslari</a><a href="TAT%20darslar/5. Kompyuter va uning qurilmalari/dars.html" target="_blank" rel="noopener"><small>5</small>Kompyuter va uning qurilmalari</a><a href="TAT%20darslar/6. Windows operatsion tizimi/dars.html" target="_blank" rel="noopener"><small>6</small>Windows operatsion tizimi</a><a href="TAT%20darslar/7. Fayllar va arxivlash/dars.html" target="_blank" rel="noopener"><small>7</small>Fayllar, papkalar va arxivlash</a><a href="TAT%20darslar/8. MS Office va Word/office.html" target="_blank" rel="noopener"><small>8a</small>Microsoft Office dasturlari</a><a href="TAT%20darslar/8. MS Office va Word/dars.html" target="_blank" rel="noopener"><small>8b</small>Word matn muharriri</a><a href="TAT%20darslar/9. Matn kiritish va rasmiy hujjatlar/dars.html" target="_blank" rel="noopener"><small>9</small>Matn kiritish va rasmiy hujjatlar</a><a href="TAT%20darslar/10. MS Word tezkor tugmalari va sichqoncha amallari/dars.html" target="_blank" rel="noopener"><small>10</small>Tezkor klavishlar va sichqoncha</a><a href="TAT%20darslar/11. Rasmlar, shakllar, WordArt va kolontitul/dars.html" target="_blank" rel="noopener"><small>11</small>Rasmlar, shakllar, WordArt va kolontitul</a><a href="TAT%20darslar/12-18. Excel darslari/12-dars. Tanishuv/dars.html" target="_blank" rel="noopener"><small>12</small>Excel bilan tanishuv</a><a href="TAT%20darslar/12-18. Excel darslari/13-dars. Formatlash/dars.html" target="_blank" rel="noopener"><small>13</small>Formatlash va Smart jadval</a><a href="TAT%20darslar/12-18. Excel darslari/14-dars. Sodda formulalar/dars.html" target="_blank" rel="noopener"><small>14</small>Sodda formulalar</a><a href="TAT%20darslar/12-18. Excel darslari/15-dars. Funksiyalar/dars.html" target="_blank" rel="noopener"><small>15</small>Funksiyalar</a><a href="TAT%20darslar/12-18. Excel darslari/16-dars. Filtr va saralash/dars.html" target="_blank" rel="noopener"><small>16</small>Saralash va filtr</a><a href="TAT%20darslar/12-18. Excel darslari/17-dars. Diagrammalar/dars.html" target="_blank" rel="noopener"><small>17</small>Diagrammalar va sparklaynlar</a><a href="TAT%20darslar/12-18. Excel darslari/18-dars. Yakuniy ish/dars.html" target="_blank" rel="noopener"><small>18</small>Yakuniy amaliy ish</a><a href="TAT%20darslar/19. Chop etish/dars.html" target="_blank" rel="noopener"><small>19</small>Hujjatlarni chop etish</a><a href="TAT%20darslar/20. Skanerlash va PDF/dars.html" target="_blank" rel="noopener"><small>20</small>Skanerlash va PDF</a><a href="TAT%20darslar/21. PowerPoint 1/dars.html" target="_blank" rel="noopener"><small>21</small>PowerPoint 1: taqdimot</a><a href="TAT%20darslar/22. PowerPoint 2/dars.html" target="_blank" rel="noopener"><small>22</small>PowerPoint 2: ob'ektlar</a><a href="TAT%20darslar/23. PowerPoint 3/dars.html" target="_blank" rel="noopener"><small>23</small>PowerPoint 3: animatsiya</a><a href="TAT%20darslar/24. Chrome va Telegram/dars.html" target="_blank" rel="noopener"><small>24</small>Chrome va Telegram</a><a href="TAT%20darslar/25. Sun'iy intellekt/dars.html" target="_blank" rel="noopener"><small>25</small>Sun'iy intellekt</a><a href="TAT%20darslar/WORD 6 darsi/index.html" target="_blank" rel="noopener"><small>+</small>MS Word amaliy mashg‘ulotlari</a><a href="TAT%20darslar/Oyin markazi/oyin.html" target="_blank" rel="noopener"><small>+</small>Kompyuter ustasi: o‘yin</a></dialog>
+</head>
+<body>
+<header class="top">
+ <div class="top-row">
+  <div><strong>Kirish oynasi · 10 yulduzli variant</strong><small>Mundarija orqa foni + 6 ta logo</small></div>
+  <nav class="modes">
+   <button data-view="both">Ikkalasi</button>
+   <button data-view="desktop">Kompyuter</button>
+   <button data-view="mobile">Telefon</button>
+  </nav>
+ </div>
+ <div class="logos-bar" id="logosBar"><span class="lbl">Logo:</span></div>
+</header>
+
+<main id="gallery"></main>
+
+<footer hidden>
+ <button id="back">← Barchasi</button>
+ <button id="prev">←</button>
+ <span id="count"></span>
+ <button id="next">→</button>
+ <button id="pick">Tanlash</button>
+</footer>
+
 <script>
-const preview=document.querySelector('#preview');
-const names=['Raqamli sayyora','Ko‘k geometrika','Daftar va qalam','Retro kompyuter','Shisha qatlamlar','Tonggi tog‘lar','Yurak ritmi','Nur halqasi','Qog‘oz samolyot','Neon zinapoya'];
-const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
-function art(n,m){
-const w=m?390:1280,h=m?844:800,id='g'+n+(m?'m':'d'),url='url(#'+id+')';
-const put=(s,x=944,y=402,k=1,my=280,mk=.57)=>'<g transform="translate('+(m?195:x)+' '+(m?my:y)+') scale('+(m?mk:k)+')">'+s+'</g>';
-let a='';
-if(n===1)a=many(120,i=>`<circle cx="${i*449%w}" cy="${i*i*331%h}" r="${.4+i%3*.45}" fill="#95ffed" opacity=".4"/>`)+put(`<g transform="rotate(-22)" stroke="#83ffe0" fill="none"><circle r="226" fill="#052728" fill-opacity=".52"/>${many(17,i=>`<ellipse rx="${226*Math.sin(i*.093)}" ry="226" opacity=".53"/>`)}${many(21,i=>`<ellipse cy="${Math.cos((i+1)*Math.PI/22)*226}" rx="${Math.sin((i+1)*Math.PI/22)*226}" ry="${Math.sin((i+1)*Math.PI/22)*39}" opacity=".42"/>`)}<ellipse rx="322" ry="94" stroke-width="2"/><circle cx="322" r="11" fill="#97ffdb"/><circle r="266" stroke-dasharray="3 11"/></g><g class="spin"><circle cx="264" cy="47" r="7" fill="#fff"/><circle cx="-211" cy="-158" r="5" fill="#aaffec"/></g>`);
-if(n===2)a=put(`<g class="spin" fill="#1728c8">${many(18,i=>`<path transform="rotate(${i*20})" d="M-14 -65L-30 -276H30L14 -65Z"/>`)}</g><circle r="34" fill="#ff5934"/><circle cx="203" cy="-193" r="25" fill="#ff5934"/>`,965,412,.93);
-if(n===3)a=put(`<g transform="rotate(-11)"><rect x="-184" y="-226" width="389" height="486" rx="20" fill="#5b362f" opacity=".18"/><rect x="-198" y="-246" width="390" height="486" rx="18" fill="#631b16"/><rect x="-197" y="-242" width="388" height="468" rx="16" fill="#fff6d9"/>${many(3,i=>`<path d="M-176 ${207+i*6}H180" stroke="#c9aa83" stroke-width="2"/>`)}<rect x="-206" y="-253" width="398" height="453" rx="17" fill="#b23427"/><path d="M-166 -252V200" stroke="#7b201a" stroke-width="5"/><rect x="-144" y="-225" width="308" height="395" fill="none" stroke="#ffc695" stroke-width="2"/><text x="10" y="-84" font-family="Georgia" font-size="80" text-anchor="middle" fill="#ffdcaa">TAT</text><path d="M-109 -54H130M-109 -45H130" stroke="#ffdcaa" stroke-width="2"/><path d="M-13 0H26V38H64V77H26V115H-13V77H-51V38H-13Z" fill="#ffd6a4"/></g><g transform="translate(195 55) rotate(24)"><rect x="-17" y="-214" width="34" height="354" rx="4" fill="#192f43"/><path d="M-17 140H17L0 208Z" fill="#ebad6e"/><path d="M-6 184H6L0 208Z" fill="#202c37"/><path d="M-17 -187H17" stroke="#e5c384" stroke-width="15"/></g>`);
-if(n===4)a=put(`<g stroke="#231c2d" stroke-width="9" stroke-linejoin="round"><path fill="#231c2d" d="M-180 -175H231V147H-180Z"/><path fill="#ffe6ad" d="M-201 -202H210V126H-201Z"/><rect x="-164" y="-165" width="338" height="225" fill="#292539"/><path stroke="#8fe8bc" stroke-width="16" fill="none" d="M-107 -44H-65L-40 -94L-4 7L29 -65L46 -44H115"/><path d="M-160 95H-60"/><circle cx="155" cy="94" r="11" fill="#f86a5b"/><path fill="#fff0c5" d="M-67 126H71V169H-67Z M-204 166H204L258 249H-258Z"/>${many(3,i=>many(11,j=>`<path stroke-width="11" d="M${(j-5)*(34+i*3)-10} ${187+i*20}h21"/>`))}<path fill="#fffbea" d="M126 -53L257 63L199 65L226 119L189 136L162 81L128 117Z"/></g>`,940,405,1,266,.56);
-if(n===5)a=put(`<defs><linearGradient id="${id}" x2=".9" y2="1"><stop stop-color="white"/><stop offset=".47" stop-color="#b8a4ff"/><stop offset="1" stop-color="#784eed"/></linearGradient></defs><g class="float">${many(4,i=>`<g transform="translate(0 ${146-i*90}) scale(1 .55) rotate(45)"><rect x="-170" y="-145" width="340" height="340" rx="54" fill="#46219d" opacity=".56"/><rect x="-180" y="-180" width="340" height="340" rx="54" stroke="#ffffff" stroke-width="3" fill="${url}" opacity=".95"/></g>`)}<path transform="translate(0 -143) scale(1 .55) rotate(45)" d="M-43 -120H43V-43H120V43H43V120H-43V43H-120V-43H-43Z" fill="#fff"/><circle cx="213" cy="-172" r="31" fill="${url}"/><circle cx="-222" cy="202" r="17" fill="${url}"/></g>`);
-if(n===6)a=put(`<defs><clipPath id="${id}"><rect x="-215" y="-285" width="430" height="570" rx="215"/></clipPath><linearGradient id="${id}s" x2="0" y2="1"><stop stop-color="#ff876e"/><stop offset=".6" stop-color="#ffdf9f"/></linearGradient></defs><rect x="-232" y="-302" width="464" height="604" rx="232" stroke="#f8dcac" stroke-width="2" fill="none"/><g clip-path="${url}"><rect x="-215" y="-285" width="430" height="570" fill="url(#${id}s)"/><circle cy="-90" r="89" fill="#fff4ce"/><path d="M-230 0L-91 -110L-7 -16L97 -66L243 44V300H-230" fill="#c26755"/><path d="M-230 63L-65 0L12 30L163 -92L245 -21V300H-230" fill="#82415c"/><path d="M-230 -54L-70 68L15 53L222 115V300H-230" fill="#412f53"/><path d="M-230 126Q-90 180 11 107L240 47V302H-230" fill="#162c43"/><path d="M-180 282Q121 154 -45 152Q-115 151 14 107Q-76 151 0 150Q198 158 -35 290" fill="#ffc384"/><path d="M-166 -166q16 -4 25 11q10 -13 25 -7M76 -200q13 -5 23 9q9 -12 22 -8" fill="none" stroke="#522f47" stroke-width="4"/></g>`,943,409,.96,279,.55)
-if(n===7)a=put(`<path d="M-675 0H-150l24-30 27 54 28-105 35 140 31-59H675" stroke="#0b976b" stroke-width="5" fill="none"/><circle cx="68" r="12" fill="#00966c"/><path d="M-24 -122H24V-74H72V-26H24V22H-24V-26H-72V-74H-24Z" transform="translate(0 -50) scale(.45)" fill="#00876d"/>`,640,228,1,212,.7);
-if(n===8)a=put(`<g transform="rotate(-35)"><g class="float">${many(105,i=>{let t=i/105*Math.PI*2;return `<ellipse cx="${Math.cos(t)*179}" cy="${Math.sin(t)*154}" rx="${88+30*Math.sin(3*t)}" ry="${96+22*Math.cos(2*t)}" transform="rotate(${i*360/105} ${Math.cos(t)*179} ${Math.sin(t)*154})" fill="none" stroke="hsl(${185+i*1.4} 94% 77%)" stroke-width="2.6"/>`})}</g></g>`);
-if(n===9)a=many(5,i=>`<g fill="white" opacity="${.11+i*.04}" transform="translate(${[0,w*.24,w*.51,w*.86,w][i]} ${m?330+i%2*46:742-i%3*45}) scale(${m?.5:1.3})"><circle r="107"/><circle cx="94" cy="26" r="76"/><circle cx="-100" cy="33" r="54"/><rect x="-135" y="44" width="280" height="47"/></g>`)+put(`<path d="M-380 160Q-242 214 -133 82Q-70 6 -139 14Q-224 31 -164 100Q-95 174 25 25" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" fill="none"/><g class="float"><path d="M-272 -65L254 -191L11 186L-44 24Z" fill="#ebf6ff"/><path d="M-44 24L254 -191L-28 115Z" fill="#81b3e5"/><path d="M-28 115L64 71L254 -191Z" fill="#406fb3"/><path d="M-4 15L254 -191L110 194Z" fill="#fff"/><path d="M-272 -65L254 -191L-44 24Z" fill="#fff"/></g>`,940,394,1,258,.55);
-if(n===10)a=put(`<g transform="rotate(-12)">${many(8,i=>`<rect x="${-260+i*30}" y="${-120-i*17}" width="310" height="310" rx="6" fill="#161713" stroke="#dcff50" stroke-width="4"/>`)}<path d="M-10 38L201 -171M35 -171H201V-5" fill="none" stroke="#dcff50" stroke-width="43"/></g>`,980,415,.90,274,.56);
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+a+'</svg>'}
-const gallery=document.querySelector('main'),foot=document.querySelector('footer'),small=matchMedia('(max-width:600px)');
-let mode=small.matches?'mobile':'both',num=0,old=mode;
-function frame(n,m){return `<div class="frame${m?' phone':''}"><div class="stage"><div class="view v${n}"><div class="art">${art(n,m)}</div><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5q6-2 10 2q4-4 10-2v13q-6-2-10 2q-4-4-10-2ZM12 7v13"/></svg></span>Shahrisabz Tibbiyot Texnikumi</div><span class="index">TAT &nbsp; / &nbsp; 01–25</span><div class="copy"><h1>Axborot <span>Texnalogiyalari</span></h1><p>darsligi</p><a class="go" href="#preview">Darsni boshlash ${arrow}</a></div></div></div></div>`}
-function resize(){document.querySelectorAll('.stage').forEach(s=>{s.style.transform='scale('+s.parentNode.getBoundingClientRect().width/s.offsetWidth+')'})}
+const NAMES = [
+ ['Kvant Mikrochip', true],
+ ['One UI 9 Suyuq Shisha', true],
+ ['Tibbiy Puls Horizon', false],
+ ['Orbital Portal', false],
+ ['3D Shisha Qatlamlar', false],
+ ['Koinot Konsoli', false],
+ ['Minimal Markaziy Nur', false],
+ ['Neyron Yulduzlar', false],
+ ['Darslar Vitrina', true],
+ ['Aurora Nur Halqasi', false]
+];
+
+const LOGOS = [
+ {id:'L1', name:'Yulduzli Impuls'},
+ {id:'L2', name:'Raqamli Qalqon'},
+ {id:'L3', name:'Kvant Kitob'},
+ {id:'L4', name:'Mikrochip Plyus'},
+ {id:'L5', name:'Monogramma AT'},
+ {id:'L6', name:'Orbital Yulduz'}
+];
+
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const PAL = ['#38bdf8','#c084fc','#34d399','#fb923c','#f472b6','#7ff8d8','#facc15','#60a5fa'];
+
+function logoSvg(id, uid){
+ const g = `lg_${id}_${uid}`;
+ if(id==='L1') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f46e5"/><stop offset=".52" stop-color="#0ea5e9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#${g})"/>
+  <path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff" fill-opacity=".24"/>
+  <path d="M10 24h8l3-7 4.5 14L29 20l2.5 4H38" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 9l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/>
+ </svg>`;
+ if(id==='L2') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ff8d8"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+  <path d="M24 3l17 6v14c0 10.5-7.2 18.8-17 22C14.2 41.8 7 33.5 7 23V9l17-6z" fill="#0b1530" stroke="url(#${g})" stroke-width="3"/>
+  <path d="M24 14v20M14 24h20" stroke="url(#${g})" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+  <circle cx="15" cy="14" r="1.8" fill="#7ff8d8"/><circle cx="33" cy="14" r="1.8" fill="#38bdf8"/>
+ </svg>`;
+ if(id==='L3') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#0d1836" stroke="url(#${g})" stroke-width="2.2"/>
+  <path d="M10 19q7-3 14 2q7-5 14-2v17q-7-3-14 2q-7-5-14-2Z" fill="url(#${g})" fill-opacity=".22" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M24 21v17" stroke="#7ff8d8" stroke-width="2.2"/>
+  <path d="M24 9v6M21 12h6" stroke="#7ff8d8" stroke-width="2.5" stroke-linecap="round"/>
+ </svg>`;
+ if(id==='L4') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ff8d8"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+  <g stroke="url(#${g})" stroke-width="2.4" stroke-linecap="round">
+   <path d="M17 5v6M24 5v6M31 5v6M17 37v6M24 37v6M31 37v6M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6"/>
+  </g>
+  <rect x="11" y="11" width="26" height="26" rx="7" fill="#08242e" stroke="url(#${g})" stroke-width="2.8"/>
+  <path d="M21.5 17h5v4.5H31v5h-4.5V31h-5v-4.5H17v-5h4.5z" fill="url(#${g})"/>
+ </svg>`;
+ if(id==='L5') return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366f1"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#7ff8d8"/></linearGradient></defs>
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#${g})"/>
+  <path d="M10 33L18.5 14L27 33" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 26.5h4l2-4 2.5 7 2-3h3" stroke="#082232" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 15h11M33.5 15v18" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+ </svg>`;
+ return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#7ff8d8"/></linearGradient></defs>
+  <circle cx="24" cy="24" r="19" fill="#0c1532" stroke="url(#${g})" stroke-width="2.5"/>
+  <ellipse cx="24" cy="24" rx="16" ry="7" transform="rotate(-28 24 24)" stroke="#7ff8d8" stroke-opacity=".75" stroke-width="1.8"/>
+  <path d="M24 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="url(#${g})"/>
+  <circle cx="38" cy="17" r="3" fill="#fff"/>
+ </svg>`;
+}
+
+// Deterministic Starry Constellation Sky matching the Mundarija
+function starSky(seed, w, h){
+ const pts=[];
+ let s=seed*9301+49297;
+ const rand=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const n=w<500?28:54;
+ for(let i=0;i<n;i++){
+  pts.push({x:rand()*w,y:rand()*h,r:0.9+rand()*2.1,c:PAL[i%PAL.length],d:(rand()*3).toFixed(2)});
+ }
+ let lines='';
+ const maxD=w<500?115:160;
+ for(let i=0;i<pts.length;i++){
+  for(let j=i+1;j<pts.length;j++){
+   const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,dist=Math.hypot(dx,dy);
+   if(dist<maxD){
+    const op=((1-dist/maxD)*0.24).toFixed(2);
+    lines+=`<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" stroke="rgba(148,163,184,${op})" stroke-width="1"/>`;
+   }
+  }
+ }
+ const dots=pts.map((p,i)=>`<circle class="${i%3===0?'tw':''}" style="animation-delay:${p.d}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`).join('');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${lines}${dots}</svg>`;
+}
+
+function artHtml(n, uid){
+ if(n===1){
+  const tracks=Array.from({length:7},(_,j)=>{
+   const y=184+38*j,dy=(j-3)*20,x=142-Math.abs(j-3)*12,end=18+(j%3)*16;
+   return `<path d="M180 ${y}H${x}l${-Math.abs(dy)} ${dy}H${end}"/><circle cx="${end}" cy="${y+dy}" r="4"/>`;
+  }).join('');
+  const side=Array.from({length:4},(_,j)=>`<g transform="rotate(${j*90} 300 300)">${tracks}</g>`).join('');
+  return `<div class="art bob"><svg viewBox="0 0 600 600" fill="none">
+   <defs><linearGradient id="c_${uid}" x1="0" x2="1" y2="1"><stop stop-color="#7ff8d8"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
+   <circle class="spin" cx="300" cy="300" r="275" stroke="#7ff8d8" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 12"/>
+   <g stroke="#38bdf8" stroke-width="2" opacity=".52">${side}</g>
+   <g class="sig" stroke="#b9fff1" stroke-width="3">${side}</g>
+   <rect x="172" y="172" width="256" height="256" rx="44" fill="#0d1b36" stroke="url(#c_${uid})" stroke-width="5"/>
+   <rect x="190" y="190" width="220" height="220" rx="33" fill="#071124" stroke="#7ff8d8" stroke-opacity=".45"/>
+   <rect x="210" y="210" width="180" height="180" rx="24" fill="url(#c_${uid})" fill-opacity=".16" stroke="#38bdf8" stroke-opacity=".6"/>
+   <path d="M279 234h42v45h45v42h-45v45h-42v-45h-45v-42h45z" fill="url(#c_${uid})"/>
+   <path d="M214 300h52l14-24 20 52 15-42 12 14h59" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></div>`;
+ }
+ if(n===4){
+  const nodes=[{a:0,c:'#38bdf8',r:235},{a:62,c:'#c084fc',r:235},{a:135,c:'#34d399',r:180},{a:210,c:'#fb923c',r:235},{a:288,c:'#f472b6',r:180},{a:325,c:'#facc15',r:128}];
+  const orbs=nodes.map(nd=>{
+   const rad=nd.a*Math.PI/180,x=300+Math.cos(rad)*nd.r,y=300+Math.sin(rad)*nd.r;
+   return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${nd.c}" stroke="#fff" stroke-width="2.5"/>`;
+  }).join('');
+  return `<div class="art"><svg viewBox="0 0 600 600" fill="none">
+   <defs><linearGradient id="o_${uid}" x1="0" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#7ff8d8"/></linearGradient></defs>
+   <g class="spin"><circle cx="300" cy="300" r="235" stroke="#a5b4fc" stroke-opacity=".38" stroke-width="2" stroke-dasharray="12 10"/>${orbs}</g>
+   <g class="spin-rev"><circle cx="300" cy="300" r="180" stroke="#38bdf8" stroke-opacity=".48" stroke-width="2"/><circle cx="300" cy="300" r="128" stroke="#7ff8d8" stroke-opacity=".42" stroke-width="2" stroke-dasharray="4 10"/></g>
+   <circle cx="300" cy="300" r="88" fill="#0d1734" stroke="url(#o_${uid})" stroke-width="4"/>
+   <path d="M270 300h20l10-22 14 48 12-34 8 8h20" stroke="#7ff8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-12 0)"/>
+   <circle cx="300" cy="300" r="102" stroke="#fff" stroke-opacity=".14"/>
+  </svg></div>`;
+ }
+ if(n===5){
+  const labels=[['Darslar','#38bdf8'],['Mashqlar','#c084fc'],['Testlar','#34d399'],['Natijalar','#fb923c']];
+  const plates=labels.map(([lb,c],i)=>`<g transform="translate(300 ${415-i*68}) scale(1 .52) rotate(45)">
+   <rect x="-152" y="-152" width="304" height="304" rx="44" fill="#0c1633" fill-opacity=".86" stroke="${c}" stroke-width="5"/>
+   <rect x="-126" y="-126" width="252" height="252" rx="30" fill="${c}" fill-opacity=".14"/>
+  </g>`).join('');
+  return `<div class="art bob"><svg viewBox="0 0 600 580" fill="none">
+   ${plates}
+   <g transform="translate(300 211) scale(1 .52) rotate(45)">
+    <path d="M-36 -96h72v60h60v72h-60v60h-72v-60h-60v-72h60z" fill="#fff" fill-opacity=".92"/>
+   </g>
+   <circle cx="480" cy="120" r="18" fill="#7ff8d8" fill-opacity=".85"/>
+   <circle cx="110" cy="450" r="14" fill="#c084fc" fill-opacity=".8"/>
+  </svg></div>`;
+ }
+ if(n===8){
+  const ring=[];
+  for(let i=0;i<14;i++){
+   const a=i/14*Math.PI*2,rad=190+(i%2)*40;
+   ring.push([300+Math.cos(a)*rad,300+Math.sin(a)*rad,PAL[i%PAL.length]]);
+  }
+  const inner=[];
+  for(let i=0;i<7;i++){
+   const a=i/7*Math.PI*2+0.2;
+   inner.push([300+Math.cos(a)*96,300+Math.sin(a)*96,PAL[(i+3)%PAL.length]]);
+  }
+  let links='';
+  ring.forEach((p,i)=>{
+   links+=`<line x1="${p[0]}" y1="${p[1]}" x2="${inner[i%inner.length][0]}" y2="${inner[i%inner.length][1]}" stroke="rgba(165,180,252,.28)" stroke-width="1.6"/>`;
+   links+=`<line x1="${p[0]}" y1="${p[1]}" x2="${ring[(i+1)%ring.length][0]}" y2="${ring[(i+1)%ring.length][1]}" stroke="rgba(127,248,216,.2)" stroke-width="1.4"/>`;
+  });
+  inner.forEach((p,i)=>{
+   links+=`<line x1="${p[0]}" y1="${p[1]}" x2="300" y2="300" stroke="${p[2]}" stroke-opacity=".55" stroke-width="2"/>`;
+  });
+  const dots=[...ring,...inner].map((p,i)=>`<circle class="${i%2===0?'tw':''}" style="animation-delay:${(i*0.2).toFixed(1)}s" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i<ring.length?9:7}" fill="${p[2]}"/>`).join('');
+  return `<div class="art"><svg class="spin" style="animation-duration:85s" viewBox="0 0 600 600" fill="none">${links}${dots}<circle cx="300" cy="300" r="24" fill="#7ff8d8"/><circle cx="300" cy="300" r="42" stroke="#7ff8d8" stroke-opacity=".45" stroke-width="2"/></svg></div>`;
+ }
+ return '';
+}
+
+function buildView(n, isMob){
+ const uid = `${n}_${isMob?'m':'d'}`;
+ const w = isMob?390:1280, h = isMob?844:800;
+ const sky = `<div class="sky">${starSky(n*7+(isMob?3:0),w,h)}</div><div class="aurora"></div>`;
+ const hdr = `<div class="brand"><span class="lg" data-lg="${uid}">${logoSvg(curLogo,uid)}</span>Shahrisabz Tibbiyot Texnikumi</div><span class="badge">01–25 · DARSLIK</span>`;
+ const copy = `<div class="copy"><h1>Axborot <span>Texnalogiyalari</span></h1><p>darsligi</p><a class="cta" href="#pick">Darsni boshlash ${ARROW}</a></div>`;
+ if(n===2){
+  return `<div class="view v2">${sky}${hdr}
+   <div class="glass-card">
+    <div class="hero-lg" data-lg="h2_${uid}">${logoSvg(curLogo,'h2_'+uid)}</div>
+    <div class="copy"><h1>Axborot <span>Texnalogiyalari</span></h1><p>darsligi</p>
+     <div class="pills"><span>25 dars</span><span>400 test</span><span>100% Offline</span></div>
+     <a class="cta" href="#pick">Darsni boshlash ${ARROW}</a>
+    </div>
+   </div></div>`;
+ }
+ if(n===3){
+  const wave=`M0 130 H320 l30-28 28 60 32-122 36 168 34-80 28 2 H800 l26-24 24 50 26-98 30 138 28-68 24 2 H1440`;
+  return `<div class="view v3">${sky}${hdr}
+   <div class="horizon"><svg viewBox="0 0 1440 260" fill="none" preserveAspectRatio="xMidYMid slice">
+    <path d="${wave}" stroke="#38bdf8" stroke-opacity=".28" stroke-width="3"/>
+    <path class="ecg-glow" d="${wave}" stroke="#7ff8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg></div>
+   ${copy}</div>`;
+ }
+ if(n===6){
+  return `<div class="view v6">${sky}${hdr}${copy}
+   <div class="art"><div class="console">
+    <div class="c-head"><div class="dots"><i></i><i></i><i></i></div><span>LIVE · DARSLIK</span></div>
+    <div class="c-grid">
+     <div class="c-box"><strong>25</strong><small>Interaktiv dars</small></div>
+     <div class="c-box"><strong>400</strong><small>Test savollari</small></div>
+    </div>
+    <div class="c-wave"><svg viewBox="0 0 400 70" fill="none"><path d="M0 36h90l18-24 20 50 22-56 18 38 14-8h218" stroke="#7ff8d8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="c-bars">
+     <div class="c-bar"><span>MS Word</span><i><b style="width:92%"></b></i></div>
+     <div class="c-bar"><span>MS Excel</span><i><b style="width:84%;background:linear-gradient(90deg,#4ade80,#22d3ee)"></b></i></div>
+     <div class="c-bar"><span>PowerPoint</span><i><b style="width:76%;background:linear-gradient(90deg,#fb923c,#f472b6)"></b></i></div>
+    </div>
+   </div></div></div>`;
+ }
+ if(n===7){
+  return `<div class="view v7">${sky}${hdr}
+   <div class="spot-lg" data-lg="h7_${uid}">${logoSvg(curLogo,'h7_'+uid)}</div>
+   ${copy}</div>`;
+ }
+ if(n===9){
+  return `<div class="view v9">${sky}${hdr}${copy}
+   <div class="art"><div class="stack-cards">
+    <div class="mc mc1"><strong>01</strong><div><b>Axborot asoslari</b><small>Axborot shakllari va kompyuter</small></div></div>
+    <div class="mc mc2"><strong>12</strong><div><b>Excel bilan tanishuv</b><small>Jadvallar, formula va grafiklar</small></div></div>
+    <div class="mc mc3"><strong>25</strong><div><b>Sun’iy intellekt</b><small>Tibbiyotda zamonaviy AI</small></div></div>
+   </div></div></div>`;
+ }
+ if(n===10){
+  return `<div class="view v10">${sky}${hdr}
+   <div class="arc"><svg viewBox="0 0 1280 800" fill="none" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="a_${uid}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38bdf8" stop-opacity="0"/><stop offset=".25" stop-color="#38bdf8"/><stop offset=".5" stop-color="#7ff8d8"/><stop offset=".75" stop-color="#c084fc"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient></defs>
+    <path d="M-120 660 Q640 80 1400 660" stroke="url(#a_${uid})" stroke-width="58" stroke-opacity=".22" stroke-linecap="round"/>
+    <path d="M-120 660 Q640 80 1400 660" stroke="url(#a_${uid})" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-80 720 Q640 180 1360 720" stroke="url(#a_${uid})" stroke-width="2" stroke-opacity=".55" stroke-dasharray="6 14"/>
+   </svg></div>
+   ${copy}</div>`;
+ }
+ return `<div class="view v${n}">${sky}${hdr}${copy}${artHtml(n,uid)}</div>`;
+}
+
+function buildLogoBar(){
+ const bar=document.getElementById('logosBar');
+ bar.innerHTML='<span class="lbl">Logo:</span>'+LOGOS.map(l=>
+  `<button type="button" class="logo-chip" data-logo="${l.id}" aria-pressed="${l.id===curLogo}">
+   <span class="lg-box">${logoSvg(l.id,'bar_'+l.id)}</span>
+   <span><b>${l.id}</b> ${l.name}</span>
+  </button>`
+ ).join('');
+}
+
+function frame(n,isMob){
+ return `<div class="frame${isMob?' phone':''}"><div class="stage">${buildView(n,isMob)}</div></div>`;
+}
+
+function updateAllLogos(){
+ document.querySelectorAll('.logo-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.logo===curLogo));
+ document.querySelectorAll('[data-lg]').forEach(el=>{el.innerHTML=logoSvg(curLogo,el.dataset.lg)});
+}
+
+const gallery=document.getElementById('gallery'),foot=document.querySelector('footer');
+let mode=matchMedia('(max-width:640px)').matches?'mobile':'both',num=0,old=mode,curLogo='L1';
+
+function resize(){
+ document.querySelectorAll('.stage').forEach(s=>{
+  const w=s.parentNode.getBoundingClientRect().width;
+  if(w>0)s.style.transform='scale('+(w/s.offsetWidth)+')';
+ });
+}
+
 function draw(){
-document.body.dataset.mode=mode;document.body.classList.toggle('single',!!num);
-document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
-gallery.innerHTML=names.map((name,i)=>num&&num!==i+1?'':`<figure id="v${i+1}"><figcaption><small>${String(i+1).padStart(2,'0')}</small>${name}<button data-n="${i+1}">${num?'Qayta ko‘rish':'Kattalashtirish ↗'}</button></figcaption><div class="frames">${frame(i+1,false)+frame(i+1,true)}</div></figure>`).join('');
-foot.hidden=!num;document.querySelector('#count').textContent=num+' / 10';document.querySelector('#pick').textContent=num+'-variantni tanlash';resize()}
+ document.body.dataset.mode=mode;
+ document.body.classList.toggle('single',!!num);
+ document.querySelectorAll('nav.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
+ gallery.innerHTML=NAMES.map(([name,rec],i)=>{
+  if(num&&num!==i+1)return '';
+  return `<figure id="v${i+1}">
+   <figcaption>
+    <small>${String(i+1).padStart(2,'0')}</small>
+    <span>${name}</span>
+    ${rec?'<span class="rec">Tavsiya</span>':''}
+    <button type="button" data-n="${i+1}">${num?'Yopish':'Kattalashtirish ↗'}</button>
+   </figcaption>
+   <div class="frames">${frame(i+1,false)+frame(i+1,true)}</div>
+  </figure>`;
+ }).join('');
+ foot.hidden=!num;
+ document.getElementById('count').textContent=`${num} / 10`;
+ document.getElementById('pick').textContent=`${num}-variant + ${curLogo} tanlash`;
+ resize();
+}
+
 function openView(n){if(!num)old=mode;num=n;history.replaceState(null,'','#'+n);draw();scrollTo(0,0)}
-document.querySelector('nav').onclick=e=>{if(e.target.dataset.view){mode=e.target.dataset.view;draw()}}
-gallery.onclick=e=>{if(e.target.closest('a')){e.preventDefault();preview.showModal();return;}let f=e.target.closest('figure');if(f)openView(+f.id.slice(1))}
-document.querySelector('#prev').onclick=()=>openView((num+8)%10+1)
-document.querySelector('#next').onclick=()=>openView(num%10+1)
-document.querySelector('#back').onclick=()=>{let n=num;num=0;mode=old;history.replaceState(null,'','#');draw();document.querySelector('#v'+n).scrollIntoView({block:'center'})}
-document.querySelector('#pick').onclick=e=>{e.preventDefault();e.currentTarget.textContent=num+'-variant tanlandi. Raqamini chatga yozing.';try{localStorage.setItem('tat-intro-choice',num)}catch{}}
-addEventListener('keydown',e=>{if(!preview.open&&num&&['ArrowLeft','ArrowRight','Escape'].includes(e.key))document.querySelector(e.key==='Escape'?'#back':e.key==='ArrowLeft'?'#prev':'#next').click()})
+
+document.querySelector('nav.modes').onclick=e=>{
+ const b=e.target.closest('button[data-view]');
+ if(b){mode=b.dataset.view;draw()}
+};
+document.getElementById('logosBar').onclick=e=>{
+ const b=e.target.closest('button[data-logo]');
+ if(!b)return;
+ curLogo=b.dataset.logo;
+ updateAllLogos();
+ if(num)document.getElementById('pick').textContent=`${num}-variant + ${curLogo} tanlash`;
+};
+gallery.onclick=e=>{
+ if(e.target.closest('a.cta')){e.preventDefault();const f=e.target.closest('figure');if(f&&!num)openView(+f.id.slice(1));return}
+ if(num){if(e.target.closest('figcaption button'))document.getElementById('back').click();return}
+ const f=e.target.closest('figure');
+ if(f)openView(+f.id.slice(1));
+};
+document.getElementById('prev').onclick=()=>openView((num+8)%10+1);
+document.getElementById('next').onclick=()=>openView(num%10+1);
+document.getElementById('back').onclick=()=>{
+ const prev=num;num=0;mode=old;history.replaceState(null,'','#');draw();
+ const el=document.getElementById('v'+prev);
+ if(el)el.scrollIntoView({block:'center'});
+};
+document.getElementById('pick').onclick=e=>{
+ e.currentTarget.textContent=`${num}-variant va ${curLogo} tanlandi! Chatga yozing.`;
+ try{localStorage.setItem('tat-intro-choice',JSON.stringify({variant:num,logo:curLogo}))}catch{}
+};
+addEventListener('keydown',e=>{
+ if(num&&['ArrowLeft','ArrowRight','Escape'].includes(e.key)){
+  document.getElementById(e.key==='Escape'?'back':e.key==='ArrowLeft'?'prev':'next').click();
+ }
+});
 addEventListener('resize',resize);
-if(+location.hash.slice(1)>0&&+location.hash.slice(1)<=10)num=+location.hash.slice(1);draw();
-</script></html>
+
+buildLogoBar();
+if(+location.hash.slice(1)>0&&+location.hash.slice(1)<=10)num=+location.hash.slice(1);
+draw();
+</script>
+</body>
+</html>
