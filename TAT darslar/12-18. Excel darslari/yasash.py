@@ -933,8 +933,6 @@ html:not([data-role="teacher"]) .teacher-only { display: none !important; }
 }
 """
 
-ROLE_JS = ("<script>try{if(localStorage.getItem('tat-role')==='teacher')"
-           "document.documentElement.setAttribute('data-role','teacher');}catch(e){}</script>")
 
 
 def dl_bar(dars, mavzu, items):
@@ -955,7 +953,7 @@ def pdf(path, varaqlar, dars, mavzu, downloads=()):
         pages.append(f'<div class="page">{"".join(halves)}<div class="cut"><span>✂</span></div></div>')
     bar = dl_bar(dars, mavzu, downloads) if downloads else ""
     doc = (f'<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-           f'<title>{dars}-dars variantlar</title>{ROLE_JS}<style>{CSS}{DL_CSS}</style></head>'
+           f'<title>{dars}-dars variantlar</title><style>{CSS}{DL_CSS}</style></head>'
            f'<body>{bar}{"".join(pages)}{FIT_JS}</body></html>')
     if downloads:
         doc = inject(doc, num=f"{dars}-dars tarqatma", title=mavzu, back="dars.html", backLabel=f"{dars}-dars",

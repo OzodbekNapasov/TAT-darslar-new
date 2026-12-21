@@ -6,14 +6,6 @@
   <title>18-Dars: Yakuniy amaliy ish — Excel bo‘yicha oraliq nazorat — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="Excel bo‘limi yakuni: jadval, formatlash, formulalar, funksiyalar, saralash, filtr, shartli formatlash va diagramma — A, B, C darajali vazifalar.">
   <link rel="icon" type="image/svg+xml" href="./images/excel.svg">
-  <script>
-    // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida savol-javob bo'limi ochiladi
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
     :root {
       --bg-page: #07090e;
@@ -37,7 +29,7 @@
     }
 
     /* Nazorat savollari javoblari bilan faqat o'qituvchi rolida ko'rinadi
-       (rol mundarijada tanlanadi va localStorage'da 'tat-role' sifatida saqlanadi) */
+       (talaba rejimi) */
     html:not([data-role="teacher"]) .teacher-only {
       display: none !important;
     }
@@ -2624,12 +2616,12 @@
     .xshot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border-color); box-shadow: 0 8px 24px rgba(0,0,0,0.45); cursor: zoom-in; }
     .xshot figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.55rem; line-height: 1.5; }
     .xshot figcaption b { color: var(--text-main); }
-    .xshot-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+    .xshot-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
     .xshot-2 .xshot { margin: 0.4rem 0 0.8rem; }
     .xlb { position: fixed; inset: 0; z-index: 9999; background: rgba(3, 5, 9, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2vh 2vw; cursor: zoom-out; }
     .xlb[hidden] { display: none; }
     .xlb img { max-width: 96vw; max-height: 84vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
-    .xlb p { color: #cbd5e1; max-width: 900px; text-align: center; font-size: 0.95rem; margin-top: 0.8rem; line-height: 1.5; }
+    .xlb p { overflow-y: auto; min-height: 0; overflow-wrap: anywhere; color: #cbd5e1; max-width: 900px; text-align: center; font-size: 0.95rem; margin-top: 0.8rem; line-height: 1.5; }
     .callout.xc { display: block; line-height: 1.6; }
     .callout.xc .key-cap { margin: 0 0.1rem; }
     /* --- Atamalar --- */
@@ -2706,6 +2698,7 @@
     .xi-cell tr th:first-child { width: 30px; }
     .xi-cell td { border: 1px solid #e3e3e3; height: 26px; padding: 0 6px; white-space: nowrap; overflow: hidden; }
     .xi-cell td.xi-active { outline: 2px solid var(--xl-d); outline-offset: -2px; }
+    .xi-cell td { white-space: normal; overflow-wrap: anywhere; }
     .xi-res { margin-top: 0.7rem; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; min-height: 3em; }
     .xi-res .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; margin-right: 0.4rem; }
     .tag.t-text { background: rgba(56,189,248,0.18); color: #7dd3fc; }
@@ -2791,6 +2784,22 @@
     .xc-ctrl { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.6rem; }
     .xc-ctrl .nav-btn { white-space: nowrap; }
     .xc-range { flex: 1; accent-color: #f59e0b; }
+    @media screen and (max-width: 600px) {
+      .xc-ctrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .xc-ctrl .nav-btn { white-space: normal; height: auto; align-self: stretch; justify-content: center; }
+      .xc-range { grid-area: 2 / 1 / 3 / -1; width: 100%; min-width: 0; }
+      .xc-tag { max-width: calc(50% - 10px); line-height: 1.25; }
+    }
+    /* Bir-birini qamragan sohalarning raqamlarini ajratish. */
+    .xs-wrap:has(> img[src$="13-tayyor.png"]) [data-i="3"] .xs-pin,
+    .xs-wrap:has(> img[src$="18-C.png"]) [data-i="0"] .xs-pin { right: 70%; }
+    .xs-wrap:has(> img[src$="13-tayyor.png"]) [data-i="2"] .xs-pin { right: 20%; }
+    .xs-wrap:has(> img[src$="17-grafik.png"]) [data-i="2"] .xs-pin { right: 48%; }
+    .xs-wrap [data-p="formula"] .xs-pin { right: 45%; }
+    .xs-wrap [data-p="cells"] .xs-pin { right: 25%; }
+    .xs-wrap [data-p="rowhead"] .xs-pin { top: 55%; }
+    .xs-wrap [data-p="active"] .xs-pin { right: 60%; }
+    .xs-wrap [data-p="ribbon"] .xs-pin { right: 35%; }
     .xc figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
     .xc figcaption b { color: var(--text-main); }
     .xfx { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem; margin-top: 1rem; }

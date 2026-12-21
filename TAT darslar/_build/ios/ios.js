@@ -42,7 +42,7 @@
     }
     /* React (1-4-darslar) sahifani qayta chizganda muqova yo'qolishi mumkin: qaytadan qo'yamiz */
     var nv = document.getElementById('ios-nav');
-    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nv);
+    if (built && nv && !TEST && !C.noCover && !document.getElementById('ios-lcover') && (C.testClick || document.querySelector('#splash, .splash-overlay, #tat-topic-cover'))) lessonCover(nv);
   }
   [600, 1500, 3000].forEach(function (t) { setTimeout(ensure, t); });
   function later() { if (!pending) pending = setTimeout(ensure, 30); }
@@ -198,7 +198,7 @@
     else { b.insertBefore(first, b.firstChild); if (head) b.insertBefore(nav, head); }
     [dim, menu, sheet].forEach(function (x) { if (x) b.appendChild(x); });
     paintToggle();
-    if (!TEST && !C.noCover && document.querySelector('#splash, .splash-overlay, #tat-topic-cover')) lessonCover(nav);
+    if (!TEST && !C.noCover && (C.testClick || document.querySelector('#splash, .splash-overlay, #tat-topic-cover'))) lessonCover(nav);
 
     var h1 = head ? head.querySelector('h1') : (document.querySelector(C.titleEl || 'h1') || nav);
     function onScroll() { nav.classList.toggle('on', h1.getBoundingClientRect().bottom < 52); }
@@ -447,7 +447,10 @@
     var onSys = function () { if (mode() === 'system') { apply(); paintToggle(); fix(); } };
     if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  // React dastlabki HTML bilan bog'lanib olgach, navigatsiyani joylaymiz.
+  if (document.querySelector('script[src*="_next/"]')) {
+    window.addEventListener('load', function () { setTimeout(build, 200); });
+  } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   window.addEventListener('load', function () { fix(); });
   window.TAT_IOS_FIX = fix;
 

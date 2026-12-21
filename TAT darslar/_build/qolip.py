@@ -19,14 +19,6 @@ HERE = Path(__file__).resolve().parent
 TAT = HERE.parent
 BASE = TAT / "11. Rasmlar, shakllar, WordArt va kolontitul" / "dars.html"
 
-TZ_SCRIPT = """<script>
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>"""
-
 EXTRA_CSS = """
 .shot { margin: 1rem 0 1.4rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; }
 .shot img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #fff; }
@@ -230,7 +222,6 @@ def build_page(L):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  {tz}
   {css}
   <style>:root {{ --folder: {c1}; }} .nav-logo-box {{ background: rgba({r},{g},{b},0.14); border-color: rgba({r},{g},{b},0.4); padding: 7px; }} {extra}</style>
   {cover_css}
@@ -297,7 +288,7 @@ def build_page(L):
   </script>
 </body>
 </html>
-""".format(title=e(title), desc=e(L["desc"]), tz=TZ_SCRIPT, css=css, c1=c1, r=r, g=g, b=b, extra=EXTRA_CSS,
+""".format(title=e(title), desc=e(L["desc"]), css=css, c1=c1, r=r, g=g, b=b, extra=EXTRA_CSS,
            cover_css=_cover_css(c1, L["icon"]), cover_title=L["cover"], icon20=ico(L["icon"], 20), n=L["n"], short=e(L["short"]),
            back=ico('<polyline points="15 18 9 12 15 6"/>', 15, 2.5), fwd=ico('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 15, 2.5),
            icon13=ico(L["icon"], 13, 2.5), badge=e(L["badge"]), hero_title=L["hero_title"], hero_desc=L["hero_desc"],

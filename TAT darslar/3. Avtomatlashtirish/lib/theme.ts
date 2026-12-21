@@ -47,7 +47,8 @@ export function getMode(): ThemeMode {
   return cache;
 }
 
-export const SERVER_MODE: ThemeMode = 'system';
+// Match the prerendered icon until the browser preference is available.
+export const SERVER_MODE: ThemeMode = 'dark';
 
 export function subscribe(onChange: () => void): () => void {
   listeners.add(onChange);

@@ -6,14 +6,6 @@
   <title>7-Dars: Fayllar va papkalar bilan ishlash va ularni arxivlash usullari — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="Fayl va papka tushunchasi, ular ustida amallar, papka yaratish va boshqa tezkor tugmalar, arxivlash nima, nima uchun kerak, ZIP, RAR, 7z arxivlari va nazorat savollari javoblari bilan.">
   <link rel="icon" type="image/svg+xml" href="./images/logos/7zip.svg">
-  <script>
-    // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida savol-javob bo'limi ochiladi
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
     :root {
       --bg-page: #07090e;
@@ -37,7 +29,7 @@
     }
 
     /* Nazorat savollari javoblari bilan faqat o'qituvchi rolida ko'rinadi
-       (rol mundarijada tanlanadi va localStorage'da 'tat-role' sifatida saqlanadi) */
+       (talaba rejimi) */
     html:not([data-role="teacher"]) .teacher-only {
       display: none !important;
     }

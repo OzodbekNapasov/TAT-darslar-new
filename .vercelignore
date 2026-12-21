@@ -27,3 +27,9 @@ _build
 *.mtf
 26-0*oraliq*.xlsx
 Natijalar*.mtr
+
+# Talaba saytiga ichki sozlamalar va o'qituvchi fayllari yuklanmaydi
+**/vercel-env.txt
+**/*qituvchi*.xlsx
+**/*qituvchi*.pdf
+**/tarqatma/etalon/**

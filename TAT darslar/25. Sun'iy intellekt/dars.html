@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>25-Dars: Sun&#x27;iy intellektdan foydalanish — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="Gemini, ChatGPT, Claude: imkoniyatlari, so&#x27;rov yozish, OCR va boshqa tayyor shablonlar, xavfsizlik.">
-  <script>
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
     :root {
       --bg-page: #07090e;
@@ -35,7 +28,7 @@
     }
 
     /* Nazorat savollari javoblari bilan faqat o'qituvchi rolida ko'rinadi
-       (rol mundarijada tanlanadi va localStorage'da 'tat-role' sifatida saqlanadi) */
+       (talaba rejimi) */
     html:not([data-role="teacher"]) .teacher-only {
       display: none !important;
     }

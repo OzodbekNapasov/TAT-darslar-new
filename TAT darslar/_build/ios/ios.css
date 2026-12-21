@@ -78,6 +78,51 @@ html[data-ios][data-ios-pal="slate"] {
 }
 /* Next.js darslari (1-4): o'z yopishqoq sarlavha paneli iOS nav ostida turadi, undagi mavzu nomi takrorlanmaydi */
 html[data-ios] header.glass.sticky { top: 52px !important; }
+/* Windows mashqi: ichki menyuni ish maydoni ichida ochish. */
+@media screen {
+  .cursor-crosshair:has(> .w-48) > .w-48 {
+    top: 8px !important; max-width: calc(100% - 38px); width: 11rem; background: #0f172a;
+    max-height: calc(100% - 16px); overflow: auto;
+  }
+  .cursor-crosshair > .w-48 .left-full { position: static; width: 100%; margin: 4px 0 0; }
+  .cursor-crosshair > .z-10 { max-height: 100%; overflow-y: auto; }
+  .cursor-crosshair:has(> .w-48) > .z-10 { display: none; }
+  .cursor-grab[draggable="true"] { max-width: 100%; overflow-wrap: anywhere; }
+  .cursor-grab[draggable="true"] > div { min-width: 0; }
+  .overflow-hidden:has(> div > .cursor-grab[draggable="true"]) > div:first-child { min-width: 0; max-width: 100%; }
+}
+@media screen and (max-width: 640px) {
+  html[data-ios] .grid.grid-cols-3.max-w-lg.bg-subtle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ios] .grid.grid-cols-3.max-w-lg.bg-subtle > :last-child { grid-column: 1 / -1; overflow-wrap: anywhere; }
+}
+/* Ish stoli va oyna mashqlarida ikonka va boshqaruv paneliga joy ajratish. */
+@media screen {
+  .on-dark > [class*="aspect-"]:has(> button.left-3) { min-height: 364px; container-type: inline-size; }
+  .on-dark > [class*="aspect-"]:has(> button.left-3) > .bottom-0 button { position: static; }
+  @container (max-width: 420px) {
+    .on-dark .bottom-0:has(> button.static.flex-1) { height: auto; flex-wrap: wrap; justify-content: space-between; padding-block: 4px; }
+    .on-dark .bottom-0 > button.static.flex-1 { order: 1; flex-basis: 100%; justify-content: center; height: auto; }
+    .on-dark .bottom-0 > button.static.flex-1 span.truncate { white-space: normal; overflow-wrap: anywhere; padding-inline: 3px; }
+  }
+  .on-dark > [class*="aspect-"]:has(button[aria-label="Kattalashtirish"]) { min-height: 320px; }
+  .on-dark .bg-slate-700:has(button[aria-label="Kattalashtirish"]) { flex-wrap: wrap; }
+  .on-dark .bg-slate-700:has(button[aria-label="Kattalashtirish"]) > span.truncate { white-space: normal; overflow-wrap: anywhere; }
+}
+@media screen {
+  html[data-ios] header.glass .h-10:has(p.truncate) { height: auto; min-height: 40px; padding-block: 5px; }
+  html[data-ios] header.glass p.truncate,
+  html[data-ios] nav.grid button .truncate { white-space: normal; overflow-wrap: anywhere; }
+  html[data-ios] nav.grid button { min-width: 0; }
+}
+@media screen and (max-width: 760px) {
+  html[data-ios] header.glass.sticky { position: static; }
+  html[data-ios] nav.grid:has(button .truncate) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ios] nav.grid:has(button .truncate) > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 540px) {
+  html[data-ios] nav.grid:has(button .truncate) { grid-template-columns: minmax(0, 1fr); }
+  html[data-ios] nav.grid:has(button .truncate) > button { justify-content: flex-start; text-align: left; padding: 10px 12px; min-height: 44px; }
+}
 html[data-ios] header.glass.sticky div:has(> .min-w-0 > h1) { display: none !important; }
 html[data-ios] .hero-card .header-top-row { display: none !important; }
 html[data-ios] .hero-card::before { display: none !important; }

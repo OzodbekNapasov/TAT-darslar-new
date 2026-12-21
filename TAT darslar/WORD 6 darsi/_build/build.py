@@ -190,14 +190,6 @@ def head(title, desc, extra_css=''):
   <title>%s — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="%s">
   <link rel="icon" type="image/svg+xml" href="./images/word.svg">
-  <script>
-    // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida tuzatishlar va javoblar ochiladi
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
 %s%s%s%s  </style>
 </head>

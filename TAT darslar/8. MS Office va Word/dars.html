@@ -6,14 +6,6 @@
   <title>8-Dars: Microsoft Office Word matn muharriri bilan tanishuv — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="Word matn muharririni ishga tushirish, Word oynasi tuzilishi, hujjat yaratish, saqlash va ochish, matn kiritish qoidalari, shrift va abzatsni formatlash, tezkor tugmalar va amaliy topshiriq.">
   <link rel="icon" type="image/svg+xml" href="./images/logos/word.svg">
-  <script>
-    // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida savol-javob bo'limi ochiladi
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
     :root {
       --bg-page: #07090e;
@@ -37,7 +29,7 @@
     }
 
     /* Nazorat savollari javoblari bilan faqat o'qituvchi rolida ko'rinadi
-       (rol mundarijada tanlanadi va localStorage'da 'tat-role' sifatida saqlanadi) */
+       (talaba rejimi) */
     html:not([data-role="teacher"]) .teacher-only {
       display: none !important;
     }
@@ -1378,6 +1370,8 @@
     }
 
     .ww-tabs-wrap { background: var(--word-deep); }
+    .ww-tabs-wrap, .ww-ribbon-wrap { padding-right: 34px; }
+    .ww-part :is(.ww-tabs, .ww-ribbon) { padding-right: 4px; }
 
     .ww-ribbon-wrap {
       background: #f3f3f3;
@@ -1571,6 +1565,7 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .ww-status {
+      flex-wrap: wrap;
       background: #f3f3f3;
       border-top: 1px solid #d4d4d4;
       display: flex;

@@ -844,6 +844,10 @@
     }
 
     /* Context Menu */
+    .sim-mobile-btn:disabled, #sim-context-menu [aria-disabled="true"] { opacity: .55; cursor: default; pointer-events: none; }
+    #sim-user-folder { width: 116px; max-width: 100%; }
+    #folder-name-input { width: 100%; box-sizing: border-box; }
+    #sim-context-menu { min-width: min(170px, 95%); width: min(205px, 95%); max-height: 95%; overflow: auto; }
     .context-menu {
       position: absolute;
       background: #182030;
@@ -1463,6 +1467,10 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    .win11-titlebar:has(.win11-titlebar-left) { height: auto; min-height: 40px; align-items: stretch; }
+    .win11-titlebar-left span { white-space: normal; overflow-wrap: anywhere; line-height: 1.3; padding-block: 5px; }
+    .win11-titlebar .win11-controls-group, .win11-titlebar .win11-ctrl-btn { height: auto; }
 
     .win11-titlebar-left img {
       width: 16px;
@@ -4494,7 +4502,7 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
           </div>
 
           <div class="sim-tasks-bar">
-            <div class="sim-task-instruction" id="sim-task-text">
+            <div class="sim-task-instruction" id="sim-task-text" aria-live="polite">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span><strong>1-Topshiriq:</strong> Ish stolida "Yangi papka" oching (o‘ng tugma yoki pastdagi tugma orqali).</span>
             </div>
@@ -4507,7 +4515,7 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               1. Yangi papka ochish
             </button>
-            <button type="button" class="sim-mobile-btn" onclick="renameFolderAction(); setTimeout(function(){ var e = {key:'Enter'}; handleRenameKey(e); }, 400);">
+            <button type="button" class="sim-mobile-btn" onclick="renameFolderAction()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               2. "Bemorlar_2026" deb nomlash
             </button>
@@ -4532,10 +4540,10 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
               </div>
 
               <!-- Dynamically Created Folder -->
-              <div class="desktop-icon" id="sim-user-folder" style="display:none;" onclick="selectDesktopIcon(this)">
+              <div class="desktop-icon" id="sim-user-folder" tabindex="0" style="display:none;" onclick="selectDesktopIcon(this)">
                 <svg viewBox="0 0 48 48" fill="none"><path d="M8 12h12l4 4h16a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#f59e0b"/></svg>
                 <span id="folder-name-label">Yangi papka</span>
-                <input type="text" id="folder-name-input" value="Bemorlar_2026" style="display:none;" onkeydown="handleRenameKey(event)">
+                <input type="text" id="folder-name-input" aria-label="Papka nomi" enterkeyhint="done" maxlength="32" value="Bemorlar_2026" style="display:none;" onkeydown="handleRenameKey(event)">
               </div>
             </div>
 
@@ -4655,6 +4663,27 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     var simStep = 1; // 1: Create, 2: Rename, 3: Delete
     var folderCreated = false;
 
+    var desktop = document.getElementById('sim-desktop');
+    var userFolder = document.getElementById('sim-user-folder');
+    var renameInput = document.getElementById('folder-name-input');
+    function syncActions() {
+      document.querySelectorAll('.sim-mobile-btn').forEach(function (button, index) {
+        button.disabled = index + 1 !== simStep;
+      });
+      document.querySelectorAll('#sim-context-menu .ctx-item').forEach(function (item, index) {
+        item.setAttribute('aria-disabled', String(index + 1 !== simStep));
+      });
+    }
+    syncActions();
+    desktop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeContextMenu();
+      if (e.target === renameInput) return;
+      if (e.key === 'F2' && simStep === 2) { e.preventDefault(); renameFolderAction(); }
+      if (e.key === 'Delete' && simStep === 3 && e.target === userFolder) deleteFolderAction();
+    });
+    userFolder.addEventListener('dblclick', renameFolderAction);
+    window.addEventListener('resize', closeContextMenu);
+
     function openContextMenu(e) {
       e.preventDefault();
       var menu = document.getElementById('sim-context-menu');
@@ -4662,9 +4691,9 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
       var rect = screen.getBoundingClientRect();
       var x = e.clientX - rect.left;
       var y = e.clientY - rect.top;
-      menu.style.left = x + 'px';
-      menu.style.top = y + 'px';
       menu.style.display = 'flex';
+      menu.style.left = Math.max(4, Math.min(x, screen.clientWidth - menu.offsetWidth - 4)) + 'px';
+      menu.style.top = Math.max(4, Math.min(y, screen.clientHeight - menu.offsetHeight - 4)) + 'px';
     }
 
     function closeContextMenu() {
@@ -4685,7 +4714,8 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
         folder.style.display = 'flex';
         folderCreated = true;
         simStep = 2;
-        updateSimProgress("2-Topshiriq: Papka nomini 'Bemorlar_2026' ga o‘zgartiring (F2 yoki sichqoncha bilan)", "Bosqich: 2 / 3");
+        userFolder.focus({ preventScroll: true });
+        updateSimProgress("2-Topshiriq: Papka nomini 'Bemorlar_2026' ga o‘zgartiring (F2 yoki ikki marta bosish), so‘ng Enter ni bosing", "Bosqich: 2 / 3");
       }
     }
 
@@ -4702,13 +4732,26 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     }
 
     function handleRenameKey(e) {
+      if (simStep !== 2 || !folderCreated) return;
+      if (e.key === 'Escape') {
+        renameInput.style.display = 'none';
+        document.getElementById('folder-name-label').style.display = 'block';
+        userFolder.focus();
+        return;
+      }
       if (e.key === 'Enter') {
         var label = document.getElementById('folder-name-label');
         var input = document.getElementById('folder-name-input');
-        label.textContent = input.value.trim() || 'Bemorlar_2026';
+        if (input.value.trim() !== 'Bemorlar_2026') {
+          updateSimProgress("Papka nomini Bemorlar_2026 deb yozing va Enter tugmasini bosing.", "Bosqich: 2 / 3");
+          input.select();
+          return;
+        }
+        label.textContent = input.value.trim();
         label.style.display = 'block';
         input.style.display = 'none';
         simStep = 3;
+        userFolder.focus({ preventScroll: true });
         updateSimProgress("3-Topshiriq: Ushbu papkani o‘chiring (Savatga tashlash)", "Bosqich: 3 / 3");
       }
     }
@@ -4716,6 +4759,8 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     function deleteFolderAction() {
       closeContextMenu();
       if (simStep === 3 && folderCreated) {
+        simStep = 4;
+        folderCreated = false;
         var folder = document.getElementById('sim-user-folder');
         folder.style.display = 'none';
         document.getElementById('sim-congrats').style.display = 'flex';
@@ -4724,11 +4769,15 @@ html[data-ios] .xi-bar input { background: transparent; color: #222; }
     }
 
     function updateSimProgress(taskText, badgeText) {
+      syncActions();
       document.getElementById('sim-task-text').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span><strong>' + taskText + '</strong></span>';
       document.getElementById('sim-progress').textContent = badgeText;
     }
 
     function resetSim() {
+      closeContextMenu();
+      renameInput.value = 'Bemorlar_2026';
+      desktop.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
       simStep = 1;
       folderCreated = false;
       document.getElementById('sim-user-folder').style.display = 'none';

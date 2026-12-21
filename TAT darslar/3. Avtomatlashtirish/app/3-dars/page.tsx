@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import type {LucideIcon} from 'lucide-react';
-import {Award, BookOpen, CheckCircle2, Laptop, Sparkles, ExternalLink, GraduationCap, ShieldCheck} from 'lucide-react';
+import {Award, BookOpen, CheckCircle2, Laptop, Sparkles, ExternalLink, GraduationCap} from 'lucide-react';
 
 import {SiteFooter} from '@/components/site-footer';
 import {SiteHeader} from '@/components/site-header';
@@ -113,16 +113,7 @@ export default function Lesson3Page() {
               <ExternalLink className="h-3.5 w-3.5 opacity-75" />
             </a>
 
-            <a
-              href="https://ozodbeknapasov.github.io/3-dars-uchun/admin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-indigo-500 hover:scale-[1.02] active:scale-[0.98] sm:text-sm md:flex-initial"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              <span>Admin profili</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-75" />
-            </a>
+
           </div>
         </div>
       </div>

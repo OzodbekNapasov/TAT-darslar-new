@@ -6,14 +6,6 @@
   <title>11-Dars: Word’da rasmlar, shakllar, WordArt va kolontitul — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="Word’da rasmlar, shakllar, WordArt, kolontitul va avtomatik sahifa raqami bilan ishlash: matn bilan o‘rash va kolontitul laboratoriyalari, trenajyor va 6 variantli amaliy ish.">
   <link rel="icon" type="image/svg+xml" href="./images/logos/word.svg">
-  <script>
-    // Rol mundarijadagi tanlovdan olinadi: faqat o'qituvchida savol-javob bo'limi ochiladi
-    try {
-      if (localStorage.getItem('tat-role') === 'teacher') {
-        document.documentElement.setAttribute('data-role', 'teacher');
-      }
-    } catch (e) {}
-  </script>
   <style>
     :root {
       --bg-page: #07090e;
@@ -37,7 +29,7 @@
     }
 
     /* Nazorat savollari javoblari bilan faqat o'qituvchi rolida ko'rinadi
-       (rol mundarijada tanlanadi va localStorage'da 'tat-role' sifatida saqlanadi) */
+       (talaba rejimi) */
     html:not([data-role="teacher"]) .teacher-only {
       display: none !important;
     }
