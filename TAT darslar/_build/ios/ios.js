@@ -715,7 +715,7 @@
     window.addEventListener('load', function () { setTimeout(start, 500); setTimeout(function () { pass(document.body); }, 1800); });
   })();
 
-  /* ---------- dars ichidagi asl test natijalarini "Mening natijalarim"ga saqlash ---------- */
+  /* ---------- dars ichidagi asl test natijalarini "Natijalarim"ga saqlash ---------- */
   (function () {
     var nm = String(C.num || '').match(/^(\d+)/);
     var lessonNum = nm ? +nm[1] : 0;
@@ -736,7 +736,7 @@
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });

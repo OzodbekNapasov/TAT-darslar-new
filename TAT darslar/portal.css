@@ -51,7 +51,6 @@ dialog{color:inherit;border:0;padding:0}html:has(dialog[open]){overflow:hidden}
 @keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes dockPop{0%{transform:scale(.86)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes spinPop{from{transform:rotate(-75deg) scale(.8);opacity:.4}to{transform:none;opacity:1}}
 /* Nom logoning o'zida yozilgan, matn ekran o'quvchilar uchun qoladi */
 #entry h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -196,7 +195,7 @@ h3{font-size:1.19rem;letter-spacing:-.02em;line-height:1.35}small,.muted{color:v
 .switch input:not([type=checkbox]){padding:10px 13px;border-radius:12px;background:rgba(2,6,23,.4);border:1px solid var(--line);color:var(--text);width:min(100%,240px)}
 :root.light .switch input:not([type=checkbox]){background:#f8fafc}
 .switch input:not([type=checkbox]):focus{outline:none;border-color:var(--accent)}
-.tab-short{display:none}
+#dock-grip{display:none}
 .taskello-card-wrapper,.tile,.set-card,.set-action,.line,.stats .panel{animation:cardIn .42s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(min(var(--i,0),12)*32ms)}
 .set-action>svg{transition:transform .2s ease}
 @media(hover:hover){.set-action:hover>svg{transform:translateX(4px)}}
@@ -216,19 +215,30 @@ progress{display:block;width:100%;height:9px;border:0;accent-color:#0baa89;margi
 @media(hover:hover){.tile:hover,.primary:hover{transform:translateY(-3px)}.tile:hover,.option:hover:not(:disabled){border-color:var(--accent)}nav button:hover{color:var(--accent)}}
 @media(max-width:900px){
 #shell{display:block}
-.rail-bg,#rail-toggle,#rail-hide,#rail-show{display:none}.nav-ic{display:contents}
-aside{position:fixed;left:50%;right:auto;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;width:fit-content;max-width:calc(100vw - 24px);height:auto;padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 14px 36px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.16)}
-:root.light aside{background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 12px 32px rgba(15,23,42,.12),inset 0 1px 0 rgba(255,255,255,.9)}
-aside .college,aside small{display:none}
-nav{display:flex;align-items:center;gap:4px;margin:0}
-nav button{flex-direction:row;justify-content:center;align-items:center;width:46px;height:46px;min-height:46px;padding:0;gap:0;border-radius:999px;color:var(--muted);background:transparent;transition:background .24s ease,color .24s ease,padding .24s ease}
-nav button svg{width:22px;height:22px}
-nav button span{display:none!important}
-nav button[aria-current]{width:auto;padding:0 18px;gap:8px;background:rgba(127,248,216,.18);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-:root.light nav button[aria-current]{background:rgba(15,23,42,.08);color:#0f172a;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-nav button[aria-current] .tab-short{display:inline!important;font-size:.9rem;font-weight:700;white-space:nowrap}
-nav button[aria-current] svg{animation:dockPop .32s cubic-bezier(.22,1,.36,1) both}
-main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
+#rail-toggle,#rail-hide,#rail-show{display:none}
+/* Telefon va planshet: ekran pastidagi menyu. Tanlangan belgi doirada ko'tariladi, uning tagidagi chuqurcha railDraw() da chiziladi */
+aside{position:fixed;inset:auto 0 0;z-index:10;width:auto;height:calc(66px + env(safe-area-inset-bottom));padding:0 14px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;touch-action:none}
+.rail-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 -8px 18px rgba(0,0,0,.34))}
+.rf1{stop-color:#0c7670}.rf2{stop-color:#0a4656}.rf3{stop-color:#07162a}
+.re1{stop-color:rgba(190,255,240,.55)}.re2{stop-color:rgba(148,163,184,.2)}
+:root.light .rail-bg{filter:drop-shadow(0 -6px 16px rgba(15,60,80,.14))}
+:root.light .rf1{stop-color:#9ee7db}:root.light .rf2{stop-color:#c8f2eb}:root.light .rf3{stop-color:#f0fcfa}
+:root.light .re1{stop-color:rgba(255,255,255,.95)}:root.light .re2{stop-color:rgba(15,118,110,.2)}
+aside .college,aside small,nav .tab-full{display:none}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;width:100%;max-width:460px;margin:0 auto}
+nav button,nav button[aria-current]{position:static;justify-content:center;height:54px;min-height:54px;padding:0;gap:0;border-radius:18px;color:var(--text);background:none}
+nav button:active{transform:none}
+.nav-ic{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;transition:transform .34s cubic-bezier(.22,1,.36,1),background .22s,color .22s}
+.nav-ic svg{width:23px;height:23px}
+nav button[aria-current] .nav-ic{transform:translateY(-27px);color:#06202a;background:#fff;box-shadow:0 0 22px rgba(127,248,216,.42)}
+:root.light nav button[aria-current] .nav-ic{color:#fff;background:#0f766e;box-shadow:0 8px 18px rgba(15,118,110,.34)}
+#dock-grip{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);z-index:11;display:grid;place-items:center;width:92px;height:18px;min-height:0;padding:0;border:0;background:none;box-shadow:none;transform:translateX(-50%);cursor:pointer;touch-action:none}
+#dock-grip::after{content:"";width:42px;height:4px;border-radius:9px;background:var(--text);opacity:.45;transition:width .3s,height .3s,opacity .3s,background .3s}
+.rail-anim aside{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
+.rail-off aside{transform:translateY(calc(100% + 40px));visibility:hidden}
+.rail-off.rail-anim aside{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
+.rail-off #dock-grip{width:120px;height:30px}.rail-off #dock-grip::after{width:72px;height:6px;opacity:1;background:var(--accent);box-shadow:0 0 0 5px var(--card-solid),0 0 0 6px var(--line)}
+main{padding:12px 5% calc(116px + env(safe-area-inset-bottom))}.rail-off main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 #topbar{top:calc(8px + env(safe-area-inset-top));margin:0;padding:6px 2px}
 #topbar.scrolled{padding:6px 8px 6px 18px}
 .oneui-hero{padding:20px 0 22px;text-align:center}
@@ -285,7 +295,6 @@ aside small{width:12rem;margin-left:4px;margin-right:0;transition:opacity .2s ea
 }
 @media(min-width:901px) and (max-height:480px){aside small{display:none}nav{gap:4px;margin-top:40px}}
 @media(max-width:560px){.field-grid{grid-template-columns:1fr}.set-card{padding:6px 16px;border-radius:22px}.dd-btn{min-width:118px;padding:0 10px 0 12px}}
-@media(max-width:500px){.tab-full{display:none}.tab-short{display:inline}}
 @media(max-width:700px),(max-aspect-ratio:4/5){
 #entry form{padding:calc(70px + env(safe-area-inset-top)) 10px calc(44px + env(safe-area-inset-bottom))}
 #entry .college{left:18px;top:calc(18px + env(safe-area-inset-top));font-size:13.5px;gap:9px}

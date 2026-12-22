@@ -91,8 +91,7 @@ const t=(uz,ru,en)=>cfg.lang==='ru'?ru:cfg.lang==='en'?en:uz;
 const english=['','Information basics','Number systems and safety','Security and automation','Keyboard and mouse','Computer hardware','Windows','Files and archives','Microsoft Office and Word','Text and documents','Word shortcuts','Images, shapes and WordArt','Excel basics','Formatting and tables','Simple formulas','Excel functions','Sorting and filtering','Charts','Excel final assignment','Printing','Scanning and PDF','PowerPoint · Slides','PowerPoint · Objects','PowerPoint · Animation','Chrome and Telegram','Artificial intelligence'];
 const topic=n=>t(topics,ruTopics,english)[n];
 const screens=['home','tests','settings','results'];
-const labels=()=>t(['Asosiy','Testlar','Sozlamalar','Mening natijalarim'],['Главная','Тесты','Настройки','Мои результаты'],['Home','Tests','Settings','My results']);
-const shortLabels=()=>t(['Asosiy','Testlar','Sozlamalar','Natijalar'],['Главная','Тесты','Настройки','Итоги'],['Home','Tests','Settings','Results']);
+const labels=()=>t(['Asosiy','Testlar','Sozlamalar','Natijalarim'],['Главная','Тесты','Настройки','Мои результаты'],['Home','Tests','Settings','My results']);
 const GROUPS=['26-02','26-03','26-04','26-05','26-06'];
 function readProfile(){try{return JSON.parse(localStorage.getItem('tat-talaba')||'{}')||{}}catch{return {}}}
 function saveProfile(p){try{localStorage.setItem('tat-talaba',JSON.stringify(p))}catch{storageOK=false}}
@@ -121,6 +120,8 @@ function paint(){
  [['#rail-hide','railHide',t('Panelni butunlay yashirish','Скрыть панель','Hide sidebar')],['#rail-show','railShow',t('Panelni ko‘rsatish','Показать панель','Show sidebar')]].forEach(([s,ic,l])=>{
   const b=$(s);b.innerHTML=icon(ic);b.title=l;b.setAttribute('aria-label',l)
  });
+ $('#dock-grip').setAttribute('aria-label',cfg.railOff?t('Menyuni ko‘rsatish','Показать меню','Show menu'):t('Menyuni yashirish','Скрыть меню','Hide menu'));
+ $('#dock-grip').setAttribute('aria-expanded',String(!cfg.railOff));
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
  $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
@@ -135,19 +136,26 @@ function savePrefs(){
 mq.addEventListener('change',paint);
 /* ---------- yon panel (kompyuter) ----------
    Panel shakli SVG yo'li: tanlangan bo'lim o'rni o'ng chetgacha kesib olinadi, u yerdan orqadagi yulduzli fon ko'rinadi. */
+/* Telefonda (900px gacha) o'sha yo'l pastdagi menyuni chizadi: tanlangan belgi tagida chuqurcha. railY u yerda gorizontal o'rin. */
 const rail=$('aside'),railPath=$('.rail-bg path'),railWide=matchMedia('(min-width:901px)');
 let railY=null,railRaf=0;
+const railPos=b=>railWide.matches?b.offsetTop:b.offsetLeft+b.offsetWidth/2;
 function railDraw(){
  const b=rail.querySelector('[aria-current]');
- if(!railWide.matches||!b||railY===null)return;
+ if(!b||railY===null)return;
+ if(!railWide.matches){
+  const c=railY,w=rail.offsetWidth+2,h=rail.offsetHeight+4;
+  railPath.setAttribute('d',`M-2 1H${c-48}C${c-34} 1 ${c-33} 9 ${c-29} 17C${c-22} 31 ${c-11} 36 ${c} 36C${c+11} 36 ${c+22} 31 ${c+29} 17C${c+33} 9 ${c+34} 1 ${c+48} 1H${w}V${h}H-2Z`);
+  return
+ }
  const o=.75,w=rail.offsetWidth-o,h=rail.offsetHeight-o,R=28,f=16,x=b.offsetLeft,y=railY,r=b.offsetHeight/2,q=y+2*r;
  railPath.setAttribute('d',`M${R} ${o}H${w-R}A${R-o} ${R-o} 0 0 1 ${w} ${R}V${y-f}A${f} ${f} 0 0 1 ${w-f} ${y}H${x+r}A${r} ${r} 0 0 0 ${x+r} ${q}H${w-f}A${f} ${f} 0 0 1 ${w} ${q+f}V${h-R}A${R-o} ${R-o} 0 0 1 ${w-R} ${h}H${R}A${R-o} ${R-o} 0 0 1 ${o} ${h-R}V${R}A${R-o} ${R-o} 0 0 1 ${R} ${o}Z`)
 }
 function railTo(){
  const b=rail.querySelector('[aria-current]');
  cancelAnimationFrame(railRaf);
- if(!railWide.matches||!b)return;
- const from=railY,to=b.offsetTop,t0=performance.now();
+ if(!b)return;
+ const from=railY,to=railPos(b),t0=performance.now();
  if(from===null||from===to||cfg.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){railY=to;return railDraw()}
  railRaf=requestAnimationFrame(function step(now){
   const k=Math.min(1,Math.max(0,(now-t0)/340));
@@ -155,10 +163,21 @@ function railTo(){
   if(k<1)railRaf=requestAnimationFrame(step)
  })
 }
-new ResizeObserver(()=>{const b=rail.querySelector('[aria-current]');if(b){cancelAnimationFrame(railRaf);railY=b.offsetTop;railDraw()}}).observe(rail);
+new ResizeObserver(()=>{const b=rail.querySelector('[aria-current]');if(b){cancelAnimationFrame(railRaf);railY=railPos(b);railDraw()}}).observe(rail);
 const railOff=v=>{root.classList.add('rail-anim');cfg.railOff=v;savePrefs();paint();$(v?'#rail-show':'#rail-hide').focus({preventScroll:true})};
 $('#rail-hide').onclick=()=>railOff(true);
 $('#rail-show').onclick=()=>railOff(false);
+$('#dock-grip').onclick=()=>{if(!dockSwiped)railOff(!cfg.railOff)};
+/* telefonda menyuni pastga surib yashirish, chiziqchani tepaga surib qaytarish */
+let dockY=null,dockSwiped=false;
+[rail,$('#dock-grip')].forEach(el=>el.addEventListener('pointerdown',e=>{dockSwiped=false;dockY=railWide.matches?null:e.clientY}));
+window.addEventListener('pointercancel',()=>{dockY=null});
+window.addEventListener('pointerup',e=>{
+ if(dockY===null)return;
+ const d=e.clientY-dockY;dockY=null;
+ dockSwiped=Math.abs(d)>18;
+ if(d>18&&!cfg.railOff)railOff(true);else if(d<-18&&cfg.railOff)railOff(false)
+});
 $('#rail-toggle').onclick=()=>{root.classList.add('rail-anim');cfg.railMini=!cfg.railMini;savePrefs();paint();document.querySelectorAll('nav button').forEach((b,i)=>cfg.railMini?b.title=labels()[i]:b.removeAttribute('title'))};
 $('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';savePrefs();paint();if(page==='settings')render()};
 let page='home',attempt=read('attempt',null),historyRows=read('scores',[]),last=read('last',0);
@@ -367,7 +386,16 @@ function render(){
  if(brand)brand.textContent=t('Axborot Texnologiyalari','Информационные технологии','Information Technology');
  const eye=$('#tb-eyebrow');
  if(eye)eye.textContent=t('SHAHRISABZ · AXBOROT TEXNOLOGIYALARI','ШАХРИСАБЗ · ИНФ. ТЕХНОЛОГИИ','SHAHRISABZ · INFORMATION TECHNOLOGY');
- $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}${cfg.railMini?` title="${labels()[i]}"`:''}><i class="nav-ic">${icon(k)}</i><span class="tab-full">${labels()[i]}</span><span class="tab-short">${shortLabels()[i]}</span></button>`).join('');
+ /* tugmalar faqat til o'zgarganda qayta yaratiladi, aks holda tanlov silliq ko'chadi */
+ const nav=$('nav'),navKey=labels().join();
+ if(nav.dataset.key!==navKey){
+  nav.dataset.key=navKey;
+  nav.innerHTML=screens.map((k,i)=>`<button data-page="${k}" aria-label="${labels()[i]}"><i class="nav-ic">${icon(k)}</i><span class="tab-full">${labels()[i]}</span></button>`).join('')
+ }
+ nav.querySelectorAll('button').forEach((b,i)=>{
+  if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  if(cfg.railMini)b.title=labels()[i];else b.removeAttribute('title')
+ });
  railTo();
  $('#page-title').textContent=titleText;
  $('#tb-compact').textContent=titleText;
