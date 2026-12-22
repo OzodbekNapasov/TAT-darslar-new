@@ -19,11 +19,29 @@ if errorlevel 1 (
     goto :fail
 )
 
+:: Loyiha ikki repoda turadi:
+::   origin  - asosiy repo (TAT-darslar-new)
+::   tat2026 - Vercel sayti shu repodan olinadi (tat-darslari-2026)
+git remote get-url tat2026 > nul 2>&1
+if errorlevel 1 git remote add tat2026 https://github.com/talabapc-tech/tat-darslari-2026.git
+
+:: Oldingi yangilashdan hal qilinmagan to'qnashuv qolgan bo'lsa, buzuq fayl saytga chiqib ketmasin
+git ls-files --unmerged | findstr "." > nul
+if not errorlevel 1 (
+    set "REASON=Oldingi yangilashdan hal qilinmagan to'qnashuv qolgan. Avval uni hal qiling: 'git status' qaysi fayl ekanini ko'rsatadi."
+    goto :fail
+)
+
 :: 1. GitHub bilan aloqa (internet va login shu yerda tekshiriladi)
 echo   [███░░░░░░░░░░░░░░░░░] 15%%  — GitHub bilan aloqa tekshirilmoqda...
 git ls-remote --heads origin main > nul 2>&1
 if errorlevel 1 (
     set "REASON=GitHub'ga ulanib bo'lmadi. Internet aloqasini yoki GitHub login ma'lumotlarini tekshiring."
+    goto :fail
+)
+git fetch -q tat2026 main
+if errorlevel 1 (
+    set "REASON=Sayt reposiga (tat-darslari-2026) ulanib bo'lmadi. Internet aloqasini yoki GitHub login ma'lumotlarini tekshiring."
     goto :fail
 )
 
@@ -60,12 +78,31 @@ if errorlevel 1 (
     goto :fail
 )
 
-:: 5. Yuklash
-echo   [██████████████████░░] 90%%  — GitHub serveriga yuklanmoqda: git push origin main
+:: Sayt reposida bizda yo'q commit bo'lsa, uni ham qo'shib olamiz
+git merge-base --is-ancestor tat2026/main HEAD
+if errorlevel 1 (
+    git merge --no-edit tat2026/main
+    if errorlevel 1 (
+        git merge --abort > nul 2>&1
+        set "REASON=Sayt reposidagi va shu kompyuterdagi o'zgarishlar bir xil faylda to'qnashdi. Hech narsa yo'qolmadi, lekin buni qo'lda hal qilish kerak."
+        goto :fail
+    )
+)
+
+:: 5. Yuklash: avval asosiy repo, keyin sayt reposi
+echo   [████████████████░░░░] 80%%  — Asosiy repoga yuklanmoqda: git push origin main
 echo.
-git push origin main
+git push origin HEAD:main
 if errorlevel 1 (
     set "REASON=GitHub yuklashni qabul qilmadi. Yuqoridagi git xabarini o'qing."
+    goto :fail
+)
+echo.
+echo   [██████████████████░░] 90%%  — Sayt reposiga yuklanmoqda: git push tat2026 main
+echo.
+git push tat2026 HEAD:main
+if errorlevel 1 (
+    set "REASON=Asosiy repoga yuklandi, lekin SAYT YANGILANMADI: tat-darslari-2026 yuklashni qabul qilmadi. Yuqoridagi git xabarini o'qing."
     goto :fail
 )
 
@@ -73,7 +110,8 @@ color 0A
 echo.
 echo   [████████████████████] 100%% — MUVAFFAQIYATLI YUKLANDI!
 echo ============================================================================
-echo   Barcha fayllar GitHub'ga yuklandi. Vercel saytni 1-2 daqiqada yangilaydi.
+echo   Barcha fayllar ikkala repoga yuklandi. Vercel saytni 1-2 daqiqada yangilaydi:
+echo   https://tat-darslari-2026.vercel.app
 echo ============================================================================
 echo.
 pause

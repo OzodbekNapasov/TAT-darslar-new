@@ -23,7 +23,9 @@ HTML fayllarni shundayligicha tarqatadi.
 
 4. **Deploy** tugmasini bosing. Bir daqiqada sayt tayyor bo'ladi.
 
-Shundan keyin `main` tarmog'iga har bir push avtomatik yangi deploy qiladi.
+Shundan keyin `tat-darslari-2026` reposining `main` tarmog'iga har bir push
+avtomatik yangi deploy qiladi. Asosiy repo (`TAT-darslar-new`) ga push qilish
+saytni yangilamaydi, shuning uchun `1-githubga_yuklash.bat` ikkalasiga yuklaydi.
 
 ## Qisqa havolalar
 
@@ -60,7 +62,8 @@ shart. Uzun manzillar ham avvalgidek ishlayveradi.
 | --- | --- |
 | Qisqa havolalar | `vercel.json` → `redirects` |
 
-Faylni tahrirlab, GitHub'ga push qilsangiz Vercel o'zi yangilaydi.
+Faylni tahrirlab, `1-githubga_yuklash.bat` ni ishga tushirsangiz, Vercel o'zi
+yangilaydi.
 
 ## Darsni qayta yig'ish
 

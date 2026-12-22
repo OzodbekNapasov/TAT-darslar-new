@@ -2,7 +2,9 @@
 
 Ushbu repozitoriy Shahrisabz Tibbiyot Texnikumi uchun "Tibbiyotda axborot texnologiyalari" (TAT) fanidan interaktiv elektron qo'llanma hisoblanadi.
 
-GitHub repozitoriy: https://github.com/talabapc-tech/tat-darslari-2026 (Branch: `main`)
+GitHub repozitoriylar (Branch: `main`, ikkalasi doim bir xil holatda bo'lishi kerak):
+- `origin`: https://github.com/OzodbekNapasov/TAT-darslar-new (asosiy)
+- `tat2026`: https://github.com/talabapc-tech/tat-darslari-2026 (Vercel sayti shundan olinadi)
 
 ---
 
@@ -12,6 +14,7 @@ GitHub repozitoriy: https://github.com/talabapc-tech/tat-darslari-2026 (Branch: 
   git add .
   git commit -m "<aniq va lo'nda tushuntirish>"
   git push origin main
+  git push tat2026 main   # busiz sayt yangilanmaydi
   ```
 * Hech bir o'zgarish faqat lokalda qolib ketmasligi, GitHub bilan doimiy to'liq sinxron holatda turishi lozim.
 

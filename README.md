@@ -54,4 +54,11 @@ Mundarijadan boshqa barcha dars, test va tarqatma sahifalari Apple iOS uslubida:
 - Output directory: bo'sh
 
 ## Repozitoriy
-- GitHub: https://github.com/talabapc-tech/tat-darslari-2026.git
+Loyiha ikkita GitHub reposida bir xil holatda turadi:
+- `origin` (asosiy): https://github.com/OzodbekNapasov/TAT-darslar-new.git
+- `tat2026` (Vercel sayti shundan olinadi): https://github.com/talabapc-tech/tat-darslari-2026.git
+
+Sayt: https://tat-darslari-2026.vercel.app
+
+- `1-githubga_yuklash.bat`: o'zgarishlarni ikkala repoga yuklaydi, sayt 1-2 daqiqada yangilanadi. `tat2026` ulanmagan bo'lsa, o'zi qo'shadi.
+- `2-githubdan_yangilash.bat`: asosiy repodagi so'nggi versiyani kompyuterga oladi.
