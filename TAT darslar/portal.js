@@ -7,7 +7,7 @@ home:'M3 10l9-8 9 8v11h-6v-7H9v7H3Z',
 tests:'M8 5H4v17h16V5h-4M8 3h8v4H8zM8 13l3 3 5-5',
 settings:'M3 6h5m4 0h9M3 18h10m4 0h4M3 12h11m4 0h3M8 4h4v4H8zM14 10h4v4h-4zM13 16h4v4h-4z',
 results:'M3 20h18M6 16v-5m6 5V3m6 13V7',
-right:'M9 5l7 7-7 7',arrow:'M3 12h17m-7-7 7 7-7 7',
+right:'M9 5l7 7-7 7',railHide:'M3 5h18v14H3zM9 5v14M17 9l-3 3 3 3',railShow:'M3 5h18v14H3zM9 5v14M14 9l3 3-3 3',arrow:'M3 12h17m-7-7 7 7-7 7',
 moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
 sun:'M17 12a5 5 0 1 0-10 0a5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
 search:'M17 10a7 7 0 1 0-14 0a7 7 0 1 0 14 0M15 15l6 6',close:'M6 6l12 12M6 18 18 6',
@@ -117,6 +117,10 @@ function paint(){
  rt.title=cfg.railMini?t('Panelni ochish','Развернуть панель','Expand sidebar'):t('Panelni yig‘ish','Свернуть панель','Collapse sidebar');
  rt.setAttribute('aria-label',rt.title);
  rt.setAttribute('aria-expanded',String(!cfg.railMini));
+ root.classList.toggle('rail-off',!!cfg.railOff);
+ [['#rail-hide','railHide',t('Panelni butunlay yashirish','Скрыть панель','Hide sidebar')],['#rail-show','railShow',t('Panelni ko‘rsatish','Показать панель','Show sidebar')]].forEach(([s,ic,l])=>{
+  const b=$(s);b.innerHTML=icon(ic);b.title=l;b.setAttribute('aria-label',l)
+ });
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
  $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
@@ -152,6 +156,9 @@ function railTo(){
  })
 }
 new ResizeObserver(()=>{const b=rail.querySelector('[aria-current]');if(b){cancelAnimationFrame(railRaf);railY=b.offsetTop;railDraw()}}).observe(rail);
+const railOff=v=>{root.classList.add('rail-anim');cfg.railOff=v;savePrefs();paint();$(v?'#rail-show':'#rail-hide').focus({preventScroll:true})};
+$('#rail-hide').onclick=()=>railOff(true);
+$('#rail-show').onclick=()=>railOff(false);
 $('#rail-toggle').onclick=()=>{root.classList.add('rail-anim');cfg.railMini=!cfg.railMini;savePrefs();paint();document.querySelectorAll('nav button').forEach((b,i)=>cfg.railMini?b.title=labels()[i]:b.removeAttribute('title'))};
 $('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';savePrefs();paint();if(page==='settings')render()};
 let page='home',attempt=read('attempt',null),historyRows=read('scores',[]),last=read('last',0);

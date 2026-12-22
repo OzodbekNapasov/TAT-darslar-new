@@ -216,7 +216,7 @@ progress{display:block;width:100%;height:9px;border:0;accent-color:#0baa89;margi
 @media(hover:hover){.tile:hover,.primary:hover{transform:translateY(-3px)}.tile:hover,.option:hover:not(:disabled){border-color:var(--accent)}nav button:hover{color:var(--accent)}}
 @media(max-width:900px){
 #shell{display:block}
-.rail-bg,#rail-toggle{display:none}.nav-ic{display:contents}
+.rail-bg,#rail-toggle,#rail-hide,#rail-show{display:none}.nav-ic{display:contents}
 aside{position:fixed;left:50%;right:auto;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;width:fit-content;max-width:calc(100vw - 24px);height:auto;padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 14px 36px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.16)}
 :root.light aside{background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 12px 32px rgba(15,23,42,.12),inset 0 1px 0 rgba(255,255,255,.9)}
 aside .college,aside small{display:none}
@@ -238,7 +238,7 @@ main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
 @media(min-width:901px){
 #shell{max-width:none;grid-template-columns:auto minmax(0,1fr)}
 aside{--rail:16.5rem;box-sizing:border-box;top:12px;align-self:start;width:var(--rail);height:calc(100dvh - 24px);margin:12px 0 12px 12px;padding:20px 14px 22px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
-.rail-anim aside{transition:width .36s cubic-bezier(.22,1,.36,1)}
+.rail-anim aside{transition:width .36s cubic-bezier(.22,1,.36,1),margin-left .36s cubic-bezier(.22,1,.36,1),visibility 0s}
 main{padding-inline:clamp(20px,2.2vw,56px)}
 .rail-mini aside{--rail:80px}
 .rail-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -266,9 +266,22 @@ nav button[aria-current],nav button[aria-current]:hover,:root.light nav button[a
 nav button[aria-current] .nav-ic{color:#06202a;background:#fff;box-shadow:0 0 22px rgba(127,248,216,.42)}
 :root.light nav button[aria-current] .nav-ic{color:#fff;background:#0f766e;box-shadow:0 6px 16px rgba(15,118,110,.3)}
 nav .tab-full{transition:opacity .2s ease .1s}
-aside small{width:12rem;transition:opacity .2s ease .1s}
+aside small{width:12rem;margin-left:4px;margin-right:0;transition:opacity .2s ease .1s}
 .rail-mini aside .college strong,.rail-mini nav .tab-full,.rail-mini aside small{opacity:0;pointer-events:none;transition-delay:0s}
 .rail-mini aside small{visibility:hidden}
+/* butunlay yashirish: panel chapga chiqib ketadi, yuqorida qaytarish tugmasi qoladi */
+#rail-hide{position:absolute;right:14px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;color:var(--text);background:rgba(255,255,255,.13);box-shadow:none;cursor:pointer;transition:background .2s}
+#rail-hide:hover{background:rgba(255,255,255,.28)}
+:root.light #rail-hide{background:rgba(15,118,110,.12)}:root.light #rail-hide:hover{background:rgba(15,118,110,.22)}
+#rail-hide svg{width:18px;height:18px}
+.rail-mini #rail-hide{right:24px}
+.rail-off aside{margin-left:calc(-1*var(--rail));visibility:hidden}
+.rail-off.rail-anim aside{transition:width .36s cubic-bezier(.22,1,.36,1),margin-left .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
+#rail-show{display:none}
+.rail-off #rail-show{display:grid;place-items:center;flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;color:var(--text);background:var(--card);border:1px solid var(--line);box-shadow:none;cursor:pointer}
+.rail-off #rail-show:hover{border-color:var(--accent);color:var(--accent)}
+#rail-show svg{width:20px;height:20px}
+.rail-off #topbar.scrolled{padding-left:10px}
 }
 @media(min-width:901px) and (max-height:480px){aside small{display:none}nav{gap:4px;margin-top:40px}}
 @media(max-width:560px){.field-grid{grid-template-columns:1fr}.set-card{padding:6px 16px;border-radius:22px}.dd-btn{min-width:118px;padding:0 10px 0 12px}}
