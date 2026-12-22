@@ -189,7 +189,6 @@ def head(title, desc, extra_css=''):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>%s — Tibbiyotda Axborot Texnologiyalari</title>
   <meta name="description" content="%s">
-  <link rel="icon" type="image/svg+xml" href="./images/word.svg">
   <style>
 %s%s%s%s  </style>
 </head>

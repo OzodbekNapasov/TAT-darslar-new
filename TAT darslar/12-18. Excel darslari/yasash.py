@@ -956,7 +956,7 @@ def pdf(path, varaqlar, dars, mavzu, downloads=()):
            f'<title>{dars}-dars variantlar</title><style>{CSS}{DL_CSS}</style></head>'
            f'<body>{bar}{"".join(pages)}{FIT_JS}</body></html>')
     if downloads:
-        doc = inject(doc, num=f"{dars}-dars tarqatma", title=mavzu, back="dars.html", backLabel=f"{dars}-dars",
+        doc = inject(doc, num=f"{dars}-dars tarqatma", title=mavzu, back="dars.html", root="../../", backLabel=f"{dars}-dars",
                      noHead=True, titleEl=".dl h1")
     hp = path.with_suffix(".html")
     hp.write_text(doc, encoding="utf-8")
