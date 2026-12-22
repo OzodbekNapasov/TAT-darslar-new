@@ -15,7 +15,7 @@ dialog{color:inherit;border:0;padding:0}html:has(dialog[open]){overflow:hidden}
 .entry-sky{position:absolute;inset:0;z-index:-3;pointer-events:none}
 .entry-sky svg{width:100%;height:100%;display:block}
 .entry-aurora{position:absolute;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(52,211,153,.24),transparent 42%),radial-gradient(ellipse at 50% 8%,rgba(56,189,248,.18),transparent 46%);animation:auroraDrift 14s ease-in-out infinite alternate}
-.entry-horizon{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.entry-horizon{position:absolute;left:50%;top:50%;width:100vw;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
 .entry-horizon svg{width:100%;height:300px;display:block}
 .ecg-glow{stroke-dasharray:260 660;animation:ecgMove 3.2s linear infinite;filter:drop-shadow(0 0 12px #7ff8d8)}
 .tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
@@ -24,12 +24,13 @@ dialog{color:inherit;border:0;padding:0}html:has(dialog[open]){overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#befff956 1px,transparent 1.4px) 0 0/47px 47px,radial-gradient(#90fff659 1px,transparent 1.5px) 16px 18px/83px 83px;opacity:.55;pointer-events:none}
 .college,.primary,.row,.flex,.actions,header,nav button,.hero,.switch,.tile,.option,.line{display:flex;align-items:center;gap:12px}
 .college{font-weight:600}
-.logo{display:block;width:56px;height:56px;flex:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.32))}
+.logo{display:block;width:50px;height:50px;flex:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.32))}
 #entry .college{position:absolute;top:max(22px,5%);left:6%;z-index:4;font-size:clamp(13.5px,1.3vw,18px);font-weight:650}
 #entry .edition{position:absolute;top:max(22px,5%);right:6%;z-index:4;font:700 13px/1 Consolas,monospace;letter-spacing:.12em;color:#a5f3fc;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(127,248,216,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.entry-band{position:relative;z-index:2;width:min(96%,980px);padding:clamp(28px,4.5vh,46px) clamp(16px,5vw,56px);display:flex;flex-direction:column;align-items:center;isolation:isolate;animation:rise .65s cubic-bezier(.22,1,.36,1) both}
-.entry-band-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(7,11,24,0) 0%,rgba(10,18,38,.72) 22%,rgba(12,24,48,.82) 50%,rgba(10,18,38,.72) 78%,rgba(7,11,24,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
-.entry-lines,.entry-cta-lines{position:absolute;inset:0;pointer-events:none}
+/* Kirish oynasi o'rtasidagi katta logo: ekran bo'yi va eniga qarab, tugmaga joy qoldirib kattalashadi */
+.entry-emblem{position:relative;z-index:2;isolation:isolate;animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+.entry-emblem img{display:block;width:min(86vw,62vh,640px);height:auto;filter:drop-shadow(0 0 46px rgba(56,189,248,.38))}
+.entry-cta-lines{position:absolute;inset:0;pointer-events:none}
 .taper{position:absolute;left:0;right:0;width:100%;height:16px;display:block;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,255,255,.55))}
 .taper.top{top:-8px}
 .taper.bot{bottom:-8px}
@@ -52,15 +53,15 @@ dialog{color:inherit;border:0;padding:0}html:has(dialog[open]){overflow:hidden}
 @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes dockPop{0%{transform:scale(.86)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes spinPop{from{transform:rotate(-75deg) scale(.8);opacity:.4}to{transform:none;opacity:1}}
-#entry h1{margin:0;font-size:clamp(32px,5.6vw,76px);font-weight:850;line-height:1.08;letter-spacing:-.04em;text-shadow:0 0 40px rgba(99,102,241,.4)}
-#entry h1 span{display:block;background:linear-gradient(110deg,#7ff8d8 0%,#38bdf8 52%,#a5b4fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:5px;line-height:1.12}
-#entry .entry-band p{margin:8px 0 0;font-size:clamp(18px,2vw,25px);color:#cbd5e1;font-weight:450;letter-spacing:.02em}
+/* Nom logoning o'zida yozilgan, matn ekran o'quvchilar uchun qoladi */
+#entry h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .primary{display:inline-flex;justify-content:center;min-height:48px;border-radius:15px;background:#7ff8d8;color:#052727;font-weight:700;padding:12px 21px;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;position:relative;overflow:hidden}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
 @media(hover:hover){.primary:hover::after{transform:translateX(120%)}}
 #shell{position:relative;z-index:1;max-width:1600px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr)}
 aside{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:32px 16px;border-right:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-aside .college{padding-left:6px;font-size:.98rem;line-height:1.22;letter-spacing:-.02em;gap:10px}aside small{margin:auto 12px 0}
+aside .college{font-size:1.14rem;line-height:1.24;letter-spacing:-.02em;gap:11px}aside .college strong{min-width:0}
+:root:lang(ru) aside .college{font-size:.95rem}aside small{margin:auto 12px 0}
 nav{display:grid;gap:7px;margin-top:42px}nav button{padding:14px;border-radius:14px;color:var(--muted);font-weight:600;transition:background .2s,color .2s,transform .16s ease}
 nav button[aria-current],.selected,.icon{color:var(--accent);background:var(--tint)}
 main{width:100%;max-width:1240px;margin:0 auto;padding:12px clamp(20px,3.6vw,56px) 80px;align-self:start}
@@ -232,13 +233,8 @@ main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:700px),(max-aspect-ratio:4/5){
 #entry form{padding:calc(70px + env(safe-area-inset-top)) 10px calc(44px + env(safe-area-inset-bottom))}
 #entry .college{left:18px;top:calc(18px + env(safe-area-inset-top));font-size:13.5px;gap:9px}
-#entry .logo{width:48px;height:48px}
 #entry .edition{display:none}
 .entry-horizon svg{height:210px}
-.entry-band{width:100%;padding:28px 12px 26px}
-#entry h1{font-size:clamp(30px,8.6vw,44px);line-height:1.1;letter-spacing:-.03em}
-#entry h1 span{padding-bottom:4px;line-height:1.16}
-#entry .entry-band p{font-size:18px;margin-top:6px}
 .entry-cta-wrap{width:94%;margin-top:24px}
 .entry-cta{padding:16px 20px;font-size:18px;gap:10px}
 .taper{height:12px}.taper.top{top:-6px}.taper.bot{bottom:-6px}
@@ -247,6 +243,8 @@ main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
 .cards-grid{gap:0.65rem}.taskello-card{min-height:84px;padding:0.85rem 0.95rem;gap:0.75rem;border-radius:18px}.folder-big-number{font-size:1.85rem;min-width:2.2ch}
 .hero{min-height:195px;padding:21px;border-radius:22px}.hero .chip{right:-5%;width:39%}.hero h3{font-size:1.29rem}.hero .primary{font-size:.92rem;padding:10px 15px;min-height:44px}.tile{min-height:80px;padding:14px}.grid{gap:10px}.section{margin-top:23px}.panel{padding:16px}.stats .panel{padding:14px 8px;text-align:center}.stat{font-size:1.35rem}.stats small{font-size:.75rem}.question{font-size:1.12rem}.actions{gap:8px}.actions>*{flex:auto;text-align:center}.switch{gap:9px}.switch select{font-size:1rem}
 }
+/* Yotiq telefon: logo va tugma bitta ekranga sig'adi */
+@media(max-height:480px){#entry form{padding:16px 5%}.entry-emblem img{width:58vh}.entry-cta-wrap{margin-top:14px}.entry-cta{padding:12px 20px}#entry .college{top:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 body.reduce::before{animation:none!important}

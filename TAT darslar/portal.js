@@ -49,7 +49,7 @@ function taperLine(uid,pos,wide=920,thick=2.8){
  <path d="M0 ${cy} Q${wide/2} ${cy-thick} ${wide} ${cy} Q${wide/2} ${cy+thick} 0 ${cy} Z" fill="url(#tl_${uid}_${pos})"/></svg>`;
 }
 function buildEntryArt(){
- const sky=$('.entry-sky'),hor=$('.entry-horizon'),bl=$('.entry-lines'),cl=$('.entry-cta-lines');
+ const sky=$('.entry-sky'),hor=$('.entry-horizon'),cl=$('.entry-cta-lines');
  if(sky){
   const pal=['#38bdf8','#c084fc','#34d399','#fb923c','#f472b6','#7ff8d8','#facc15','#60a5fa'];
   const w=1280,h=800,pts=[];
@@ -70,7 +70,6 @@ function buildEntryArt(){
   const wave='M0 150 H280 l32-32 30 68 36-136 38 188 36-92 28 4 H860 l28-28 26 58 28-112 32 154 30-74 24 2 H1440';
   hor.innerHTML=`<svg viewBox="0 0 1440 300" fill="none" preserveAspectRatio="xMidYMid slice"><path d="${wave}" stroke="#38bdf8" stroke-opacity=".28" stroke-width="3"/><path class="ecg-glow" d="${wave}" stroke="#7ff8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  }
- if(bl)bl.innerHTML=taperLine('band','top',920,2.8)+taperLine('band','bot',920,2.8);
  if(cl)cl.innerHTML=taperLine('cta','top',440,2.2)+taperLine('cta','bot',440,2.2);
 }
 buildEntryArt();
@@ -343,8 +342,7 @@ function render(){
   heroEl.classList.add('anim');
   prevPage=page;
  }
- $('#title').innerHTML=t('Axborot <span>Texnologiyalari</span>','Информационные <span>технологии</span>','Information <span>Technology</span>');
- const ep=$('.entry-band p');if(ep)ep.textContent=t('darsligi','Учебник','Textbook');
+ $('#title').textContent=t('Axborot Texnologiyalari darsligi','Информационные технологии. Учебник','Information Technology textbook');
  const ec=$('.entry-cta-txt');if(ec)ec.textContent=t('Darsni boshlash','Начать урок','Start learning');
  ({home,tests,settings,results,quiz:question})[page]();
  stagger('.taskello-card-wrapper, .tile, .set-card, .set-action, .line, .stats .panel');

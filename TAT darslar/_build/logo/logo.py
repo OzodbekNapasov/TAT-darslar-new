@@ -2,7 +2,7 @@
 """Platforma logosini barcha o'lchamlarda yasaydi.
 
 Manba: _build/logo/logo-manba.png (shaffof fonli, 2048x2048).
-Natija: TAT darslar/logo.png, apple-touch-icon.png, favicon.ico va repo ildizidagi favicon.ico
+Natija: TAT darslar/logo.png, logo-katta.webp (kirish oynasi), apple-touch-icon.png, favicon.ico va repo ildizidagi favicon.ico
 (ildizdagisi o'z ikonkasi yo'q sahifalar uchun: brauzer uni saytdan o'zi oladi).
 
 Ishga tushirish: python "TAT darslar/_build/logo/logo.py"
@@ -35,7 +35,8 @@ def resize(img, n):
 def main():
     src = Image.open(HERE / "logo-manba.png")
     full, inner = circle(src, R), circle(src, R_IN)
-    # Sahifada 40-60 px da turadi, 192 px zich ekranlarga ham yetadi
+    resize(full, 1120).save(TAT / "logo-katta.webp", quality=88, method=6)
+    # Yon panelda 50 px da turadi, 192 px zich ekranlarga ham yetadi
     resize(full, 192).save(TAT / "logo.png", optimize=True)
     # iOS shaffof joyni qora qiladi, shuning uchun fon portal rangida
     bg = Image.new("RGBA", (180, 180), "#070b18")
