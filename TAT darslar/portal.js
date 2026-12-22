@@ -111,6 +111,12 @@ function paint(){
  root.classList.toggle('reduce',cfg.reduced);
  root.style.fontSize=cfg.large?'115%':'100%';
  root.lang=cfg.lang;
+ root.classList.toggle('rail-mini',!!cfg.railMini);
+ const rt=$('#rail-toggle');
+ rt.innerHTML=icon('right');
+ rt.title=cfg.railMini?t('Panelni ochish','Развернуть панель','Expand sidebar'):t('Panelni yig‘ish','Свернуть панель','Collapse sidebar');
+ rt.setAttribute('aria-label',rt.title);
+ rt.setAttribute('aria-expanded',String(!cfg.railMini));
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
  $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
@@ -123,6 +129,30 @@ function savePrefs(){
  save('prefs',cfg)
 }
 mq.addEventListener('change',paint);
+/* ---------- yon panel (kompyuter) ----------
+   Panel shakli SVG yo'li: tanlangan bo'lim o'rni o'ng chetgacha kesib olinadi, u yerdan orqadagi yulduzli fon ko'rinadi. */
+const rail=$('aside'),railPath=$('.rail-bg path'),railWide=matchMedia('(min-width:901px)');
+let railY=null,railRaf=0;
+function railDraw(){
+ const b=rail.querySelector('[aria-current]');
+ if(!railWide.matches||!b||railY===null)return;
+ const o=.75,w=rail.offsetWidth-o,h=rail.offsetHeight-o,R=28,f=16,x=b.offsetLeft,y=railY,r=b.offsetHeight/2,q=y+2*r;
+ railPath.setAttribute('d',`M${R} ${o}H${w-R}A${R-o} ${R-o} 0 0 1 ${w} ${R}V${y-f}A${f} ${f} 0 0 1 ${w-f} ${y}H${x+r}A${r} ${r} 0 0 0 ${x+r} ${q}H${w-f}A${f} ${f} 0 0 1 ${w} ${q+f}V${h-R}A${R-o} ${R-o} 0 0 1 ${w-R} ${h}H${R}A${R-o} ${R-o} 0 0 1 ${o} ${h-R}V${R}A${R-o} ${R-o} 0 0 1 ${R} ${o}Z`)
+}
+function railTo(){
+ const b=rail.querySelector('[aria-current]');
+ cancelAnimationFrame(railRaf);
+ if(!railWide.matches||!b)return;
+ const from=railY,to=b.offsetTop,t0=performance.now();
+ if(from===null||from===to||cfg.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){railY=to;return railDraw()}
+ railRaf=requestAnimationFrame(function step(now){
+  const k=Math.min(1,Math.max(0,(now-t0)/340));
+  railY=from+(to-from)*(1-Math.pow(1-k,3));railDraw();
+  if(k<1)railRaf=requestAnimationFrame(step)
+ })
+}
+new ResizeObserver(()=>{const b=rail.querySelector('[aria-current]');if(b){cancelAnimationFrame(railRaf);railY=b.offsetTop;railDraw()}}).observe(rail);
+$('#rail-toggle').onclick=()=>{root.classList.add('rail-anim');cfg.railMini=!cfg.railMini;savePrefs();paint();document.querySelectorAll('nav button').forEach((b,i)=>cfg.railMini?b.title=labels()[i]:b.removeAttribute('title'))};
 $('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';savePrefs();paint();if(page==='settings')render()};
 let page='home',attempt=read('attempt',null),historyRows=read('scores',[]),last=read('last',0);
 function lessonName(i){
@@ -330,7 +360,8 @@ function render(){
  if(brand)brand.textContent=t('Axborot Texnologiyalari','Информационные технологии','Information Technology');
  const eye=$('#tb-eyebrow');
  if(eye)eye.textContent=t('SHAHRISABZ · AXBOROT TEXNOLOGIYALARI','ШАХРИСАБЗ · ИНФ. ТЕХНОЛОГИИ','SHAHRISABZ · INFORMATION TECHNOLOGY');
- $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}>${icon(k)}<span class="tab-full">${labels()[i]}</span><span class="tab-short">${shortLabels()[i]}</span></button>`).join('');
+ $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}${cfg.railMini?` title="${labels()[i]}"`:''}><i class="nav-ic">${icon(k)}</i><span class="tab-full">${labels()[i]}</span><span class="tab-short">${shortLabels()[i]}</span></button>`).join('');
+ railTo();
  $('#page-title').textContent=titleText;
  $('#tb-compact').textContent=titleText;
  $('#page-sub').textContent=page==='quiz'?(attempt?amount(attempt.ids.length):''):pageSubtitle(active);
