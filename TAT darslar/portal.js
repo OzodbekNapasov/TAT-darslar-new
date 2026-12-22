@@ -36,15 +36,6 @@ function chip(id){
  <path d="M279 232h42v47h47v42h-47v47h-42v-47h-47v-42h47Z" fill="url(#${id})" opacity=".95"/>
  <path d="M211 300h55l14-22 21 49 15-40 11 13h62" stroke="#fff" stroke-width="5"/></svg>`
 }
-function logoSvg(uid){
- const g=`lg_${uid}`;
- return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
- <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f46e5"/><stop offset=".52" stop-color="#0ea5e9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
- <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#${g})"/>
- <path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff" fill-opacity=".24"/>
- <path d="M10 24h8l3-7 4.5 14L29 20l2.5 4H38" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M35 9l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/></svg>`;
-}
 function taperLine(uid,pos,wide=920,thick=2.8){
  const cy=8;
  return `<svg class="taper ${pos}" viewBox="0 0 ${wide} 16" preserveAspectRatio="none" aria-hidden="true">
@@ -82,7 +73,6 @@ function buildEntryArt(){
  if(bl)bl.innerHTML=taperLine('band','top',920,2.8)+taperLine('band','bot',920,2.8);
  if(cl)cl.innerHTML=taperLine('cta','top',440,2.2)+taperLine('cta','bot',440,2.2);
 }
-document.querySelectorAll('.logo').forEach((el,i)=>el.innerHTML=logoSvg(i));
 buildEntryArt();
 let storageOK=true;
 function read(k,d){try{return JSON.parse(localStorage.getItem('tat:'+k))??d}catch{return d}}

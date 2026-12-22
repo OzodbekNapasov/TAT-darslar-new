@@ -24,8 +24,7 @@ dialog{color:inherit;border:0;padding:0}html:has(dialog[open]){overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#befff956 1px,transparent 1.4px) 0 0/47px 47px,radial-gradient(#90fff659 1px,transparent 1.5px) 16px 18px/83px 83px;opacity:.55;pointer-events:none}
 .college,.primary,.row,.flex,.actions,header,nav button,.hero,.switch,.tile,.option,.line{display:flex;align-items:center;gap:12px}
 .college{font-weight:600}
-.logo{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;background:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.32))}
-.logo svg{width:40px;height:40px;display:block}
+.logo{display:block;width:56px;height:56px;flex:none;filter:drop-shadow(0 6px 16px rgba(56,189,248,.32))}
 #entry .college{position:absolute;top:max(22px,5%);left:6%;z-index:4;font-size:clamp(13.5px,1.3vw,18px);font-weight:650}
 #entry .edition{position:absolute;top:max(22px,5%);right:6%;z-index:4;font:700 13px/1 Consolas,monospace;letter-spacing:.12em;color:#a5f3fc;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(127,248,216,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .entry-band{position:relative;z-index:2;width:min(96%,980px);padding:clamp(28px,4.5vh,46px) clamp(16px,5vw,56px);display:flex;flex-direction:column;align-items:center;isolation:isolate;animation:rise .65s cubic-bezier(.22,1,.36,1) both}
@@ -233,7 +232,7 @@ main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:700px),(max-aspect-ratio:4/5){
 #entry form{padding:calc(70px + env(safe-area-inset-top)) 10px calc(44px + env(safe-area-inset-bottom))}
 #entry .college{left:18px;top:calc(18px + env(safe-area-inset-top));font-size:13.5px;gap:9px}
-#entry .logo,#entry .logo svg{width:34px;height:34px}
+#entry .logo{width:48px;height:48px}
 #entry .edition{display:none}
 .entry-horizon svg{height:210px}
 .entry-band{width:100%;padding:28px 12px 26px}
