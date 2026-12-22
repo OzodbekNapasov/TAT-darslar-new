@@ -217,7 +217,7 @@ progress{display:block;width:100%;height:9px;border:0;accent-color:#0baa89;margi
 #shell{display:block}
 #rail-toggle,#rail-hide,#rail-show{display:none}
 /* Telefon va planshet: ekran pastidagi menyu. Tanlangan belgi doirada ko'tariladi, uning tagidagi chuqurcha railDraw() da chiziladi */
-aside{position:fixed;inset:auto 0 0;z-index:10;width:auto;height:calc(66px + env(safe-area-inset-bottom));padding:0 14px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;touch-action:none}
+aside{position:fixed;inset:auto 0 0;z-index:10;width:auto;height:calc(58px + env(safe-area-inset-bottom));padding:0 14px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;touch-action:none}
 .rail-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 -8px 18px rgba(0,0,0,.34))}
 .rf1{stop-color:#0c7670}.rf2{stop-color:#0a4656}.rf3{stop-color:#07162a}
 .re1{stop-color:rgba(190,255,240,.55)}.re2{stop-color:rgba(148,163,184,.2)}
@@ -232,13 +232,13 @@ nav button:active{transform:none}
 .nav-ic svg{width:23px;height:23px}
 nav button[aria-current] .nav-ic{transform:translateY(-27px);color:#06202a;background:#fff;box-shadow:0 0 22px rgba(127,248,216,.42)}
 :root.light nav button[aria-current] .nav-ic{color:#fff;background:#0f766e;box-shadow:0 8px 18px rgba(15,118,110,.34)}
-#dock-grip{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);z-index:11;display:grid;place-items:center;width:92px;height:18px;min-height:0;padding:0;border:0;background:none;box-shadow:none;transform:translateX(-50%);cursor:pointer;touch-action:none}
-#dock-grip::after{content:"";width:42px;height:4px;border-radius:9px;background:var(--text);opacity:.45;transition:width .3s,height .3s,opacity .3s,background .3s}
 .rail-anim aside{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s}
 .rail-off aside{transform:translateY(calc(100% + 40px));visibility:hidden}
 .rail-off.rail-anim aside{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility 0s .36s}
-.rail-off #dock-grip{width:120px;height:30px}.rail-off #dock-grip::after{width:72px;height:6px;opacity:1;background:var(--accent);box-shadow:0 0 0 5px var(--card-solid),0 0 0 6px var(--line)}
-main{padding:12px 5% calc(116px + env(safe-area-inset-bottom))}.rail-off main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+/* menyu yashirilganda uni qaytaradigan chiziqcha; menyu ochiq paytda ko'rinmaydi */
+.rail-off #dock-grip{position:fixed;left:50%;bottom:env(safe-area-inset-bottom);z-index:11;display:grid;place-items:center;width:120px;height:30px;min-height:0;padding:0;border:0;background:none;box-shadow:none;transform:translateX(-50%);cursor:pointer;touch-action:none}
+#dock-grip::after{content:"";width:72px;height:6px;border-radius:9px;background:var(--accent);box-shadow:0 0 0 5px var(--card-solid),0 0 0 6px var(--line)}
+main{padding:12px 5% calc(108px + env(safe-area-inset-bottom))}.rail-off main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 #topbar{top:calc(8px + env(safe-area-inset-top));margin:0;padding:6px 2px}
 #topbar.scrolled{padding:6px 8px 6px 18px}
 .oneui-hero{padding:20px 0 22px;text-align:center}

@@ -120,8 +120,7 @@ function paint(){
  [['#rail-hide','railHide',t('Panelni butunlay yashirish','Скрыть панель','Hide sidebar')],['#rail-show','railShow',t('Panelni ko‘rsatish','Показать панель','Show sidebar')]].forEach(([s,ic,l])=>{
   const b=$(s);b.innerHTML=icon(ic);b.title=l;b.setAttribute('aria-label',l)
  });
- $('#dock-grip').setAttribute('aria-label',cfg.railOff?t('Menyuni ko‘rsatish','Показать меню','Show menu'):t('Menyuni yashirish','Скрыть меню','Hide menu'));
- $('#dock-grip').setAttribute('aria-expanded',String(!cfg.railOff));
+ $('#dock-grip').setAttribute('aria-label',t('Menyuni ko‘rsatish','Показать меню','Show menu'));
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
  $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
@@ -167,7 +166,7 @@ new ResizeObserver(()=>{const b=rail.querySelector('[aria-current]');if(b){cance
 const railOff=v=>{root.classList.add('rail-anim');cfg.railOff=v;savePrefs();paint();$(v?'#rail-show':'#rail-hide').focus({preventScroll:true})};
 $('#rail-hide').onclick=()=>railOff(true);
 $('#rail-show').onclick=()=>railOff(false);
-$('#dock-grip').onclick=()=>{if(!dockSwiped)railOff(!cfg.railOff)};
+$('#dock-grip').onclick=()=>{if(!dockSwiped)railOff(false)};
 /* telefonda menyuni pastga surib yashirish, chiziqchani tepaga surib qaytarish */
 let dockY=null,dockSwiped=false;
 [rail,$('#dock-grip')].forEach(el=>el.addEventListener('pointerdown',e=>{dockSwiped=false;dockY=railWide.matches?null:e.clientY}));
