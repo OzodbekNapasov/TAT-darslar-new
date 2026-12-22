@@ -86,6 +86,10 @@ h3{font-size:1.19rem;letter-spacing:-.02em;line-height:1.35}small,.muted{color:v
 /* ONE UI 9 BIRLASHGAN SARLAVHA VA YULDUZLI MUNDARIJA                     */
 /* ====================================================================== */
 .oneui-hero{padding:10px 0 22px;text-align:left}
+/* Logo faqat darslar ro'yxatida. Keng ekranda yuqori panel o'rtasidagi bo'sh joyga ko'tariladi */
+.hero-logo{display:none;width:208px;height:auto;margin:-8px auto 14px;filter:drop-shadow(0 0 30px rgba(56,189,248,.36))}
+@media(min-width:1180px){.hero-logo{margin-top:-58px}}
+.oneui-hero.home{text-align:center}.oneui-hero.home .hero-logo{display:block}
 .oneui-hero.anim{animation:heroIn .38s cubic-bezier(.22,1,.36,1) both}
 #page-title{margin:0;font-size:clamp(2rem,5.2vw,3rem);font-weight:850;letter-spacing:-0.035em;line-height:1.1;text-shadow:0 0 36px rgba(129,140,248,.35)}
 :root.light #page-title{text-shadow:0 4px 22px rgba(79,70,229,.14)}
@@ -227,6 +231,7 @@ main{padding:12px 5% calc(96px + env(safe-area-inset-bottom))}
 #topbar{top:calc(8px + env(safe-area-inset-top));margin:0;padding:6px 2px}
 #topbar.scrolled{padding:6px 8px 6px 18px}
 .oneui-hero{padding:20px 0 22px;text-align:center}
+.hero-logo{width:168px}
 }
 @media(max-width:560px){.field-grid{grid-template-columns:1fr}.set-card{padding:6px 16px;border-radius:22px}.dd-btn{min-width:118px;padding:0 10px 0 12px}}
 @media(max-width:500px){.tab-full{display:none}.tab-short{display:inline}}

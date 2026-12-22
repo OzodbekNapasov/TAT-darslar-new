@@ -336,6 +336,7 @@ function render(){
  $('#page-sub').textContent=page==='quiz'?(attempt?amount(attempt.ids.length):''):pageSubtitle(active);
  const heroEl=$('#page-hero');
  heroEl.hidden=page==='quiz';
+ heroEl.classList.toggle('home',page==='home');
  if(page!==prevPage){
   heroEl.classList.remove('anim');
   void heroEl.offsetWidth;
