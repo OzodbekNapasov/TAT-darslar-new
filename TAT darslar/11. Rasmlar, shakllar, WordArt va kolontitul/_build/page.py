@@ -214,14 +214,14 @@ def sec_kol():
     c += op_card('green', I_KOL, '2. Avtomatik sahifa raqami', [
         ('Yo‘l', 'mouse', crumb('Qo‘shish', 'Sahifa raqami (Page Number)') + ' → joyni tanlang: <b>Sahifaning yuqori / pastki qismi</b> → uslub (masalan, Oddiy raqam 3 — o‘ngda).'),
         ('Maydon', 'keys', 'Raqamni bosing: <b>kulrang fon</b> paydo bo‘lsa — bu maydon (avtomatik). Bet qo‘shsangiz, raqamlar o‘zi o‘zgaradi.'),
-        ('X dan Y', 'mouse', '«Sahifa 2 dan 6» — <b>Qo‘shish › Tezkor bloklar › Maydon</b>: <b>Page</b> (joriy bet) va <b>NumPages</b> (jami betlar).'),
+        ('X dan Y', 'mouse', '“Sahifa 2 dan 6” — <b>Qo‘shish › Tezkor bloklar › Maydon</b>: <b>Page</b> (joriy bet) va <b>NumPages</b> (jami betlar).'),
         ('Format', 'keys', crumb('Sahifa raqami', 'Sahifa raqami formati') + ': rim raqamlari (I, II, III) va <b>Boshlash</b> (Start at) — qaysi raqamdan boshlash.'),
     ])
     c += op_card('rose', I_KOL, '3. Maxsus kolontitul', [
         ('Yo‘l', 'mouse', 'Kolontitul ichida <b>Kolontitul asboblari › Konstruktor</b> (Header &amp; Footer Design) yorlig‘i.'),
         ('1-bet', 'keys', '<b>Birinchi sahifa uchun alohida kolontitul</b> (Different First Page): titul varag‘ida kolontitul va raqam ko‘rinmaydi.'),
         ('Toq/juft', 'mouse', '<b>Toq va juft sahifalar uchun har xil</b> (Different Odd &amp; Even): ikki tomonlama bosma uchun — raqam doim tashqi chetda.'),
-        ('Eslatma', 'keys', 'Hujjatda sana kerak bo‘lsa: <b>Konstruktor › Sana va vaqt</b> → «<b>Avtomatik yangilash</b>» belgisi.'),
+        ('Eslatma', 'keys', 'Hujjatda sana kerak bo‘lsa: <b>Konstruktor › Sana va vaqt</b> → “<b>Avtomatik yangilash</b>” belgisi.'),
     ])
     c += op_card('purple', I_KOL, '4. Bo‘limlar va raqamlashni qayta boshlash', [
         ('Bo‘lim', 'mouse', crumb('Maket', 'Uzilishlar', 'Keyingi sahifa (Next Page)') + ' — hujjat bo‘limlarga bo‘linadi.'),
@@ -242,7 +242,7 @@ def sec_kol():
   <div class="kl-pages" id="kl-pages"></div>
   <div class="wl-info" id="kl-info" style="margin-top:0.8rem"></div>
 </div>''' % ico(I_KOL, 20)
-    tip = '''<div class="callout warn">%s<span><strong>Kolontitul — sahifa chekkasida, asosiy matnda emas.</strong> Pastki chekkaga «2» deb qo‘lda yozib qo‘ysangiz, u oddiy matn bo‘ladi: bet qo‘shilganda yoki matn siljiganda raqam boshqa betga o‘tib ketadi. Shuning uchun raqamni faqat <b>Qo‘shish › Sahifa raqami</b> orqali qo‘ying.</span></div>''' % ico('<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', 18, 2.4)
+    tip = '''<div class="callout warn">%s<span><strong>Kolontitul — sahifa chekkasida, asosiy matnda emas.</strong> Pastki chekkaga “2” deb qo‘lda yozib qo‘ysangiz, u oddiy matn bo‘ladi: bet qo‘shilganda yoki matn siljiganda raqam boshqa betga o‘tib ketadi. Shuning uchun raqamni faqat <b>Qo‘shish › Sahifa raqami</b> orqali qo‘ying.</span></div>''' % ico('<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', 18, 2.4)
     return section('sec-kol', '4-Qism', 'Kolontitul va avtomatik sahifa raqami',
                    'Ko‘p betli hujjat (referat, hisobot, kurs ishi) uchun <strong>kolontitul</strong> va <strong>avtomatik sahifa raqami</strong> zarur. Uzun matnni qo‘lda raqamlash ham xato, ham ko‘p vaqt oladi — Word buni o‘zi bajaradi.', intro + c + lab + tip)
 
@@ -362,7 +362,7 @@ def sec_practice():
                   '<div class="var-actions"><a href="./tarqatma/11-dars - 35 variantli yakuniy ish (talabaga).pdf" class="nav-btn nav-btn-primary" download>35 variant — bitta PDF</a>'
                   '<a href="./tarqatma/rasmlar.zip" class="nav-btn" download>rasmlar.zip</a></div></article>'
                   '<article class="var-card" style="--vc:#7a3fb5"><div class="var-top"><span class="var-num">35 variant</span><span class="var-int">Anatomiya + Farmakologiya</span></div><h3>Rasm va ma’lumot topish</h3>'
-                  '<p>26 ta anatomiya va 9 ta farmakologiya mavzusi: rasm qidirish so‘zlari, tayyor 5 bandli ma’lumot, WordArt sarlavha, «Bilasizmi?» yozuvi. Birinchi bet — WordArt’li <b>namuna</b>.</p>'
+                  '<p>26 ta anatomiya va 9 ta farmakologiya mavzusi: rasm qidirish so‘zlari, tayyor 5 bandli ma’lumot, WordArt sarlavha, “Bilasizmi?” yozuvi. Birinchi bet — WordArt’li <b>namuna</b>.</p>'
                   '<div class="var-actions"><a href="./tarqatma/tayyor/anatomiya-farmakologiya-35-variant.pdf" class="nav-btn nav-btn-primary" download>Hammasi — bitta PDF (36 bet)</a>'
                   '<a href="./tarqatma/tayyor/anatomiya-farmakologiya/namuna-wordart.pdf" class="nav-btn" download>Namuna (WordArt)</a></div>'
                   '<p class="var-note" style="margin-top:0.5rem;">Alohida varoqlar: <code>tarqatma/tayyor/anatomiya-farmakologiya/variant-01.pdf … variant-35.pdf</code></p></article>'
@@ -376,7 +376,7 @@ def sec_practice():
                   '<p class="var-note" style="margin-top:0.5rem;">Alohida: <code>tarqatma/tayyor/kolontitul/variant-1.pdf … 6</code></p></article>'
                   '</div>' % ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', 20, 2.2))
     crit = '''<h3 class="sub-title">%s Ish qanday baholanadi?</h3>
-<p class="section-desc" style="margin-bottom:1rem;">10 ta mezon, har biri <strong>0,5 ball</strong>, jami <strong>5 ball</strong>. <strong>4,5–5</strong> ball — «5», <strong>3,5–4</strong> — «4», <strong>2,5–3</strong> — «3», undan kam — qayta topshiriladi.</p>
+<p class="section-desc" style="margin-bottom:1rem;">10 ta mezon, har biri <strong>0,5 ball</strong>, jami <strong>5 ball</strong>. <strong>4,5–5</strong> ball — “5”, <strong>3,5–4</strong> — “4”, <strong>2,5–3</strong> — “3”, undan kam — qayta topshiriladi.</p>
 <div class="table-container"><table class="ext-table crit-table"><thead><tr><th>№</th><th>Mezon</th><th>Nimaga qaraladi</th><th>Ball</th></tr></thead><tbody id="crit-body"></tbody></table></div>''' % ico('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>', 20, 2.2)
     tips = '''<div class="grid-2" style="margin-top:1.15rem;">
 <div class="concept-card"><h3>Ko‘p uchraydigan xatolar</h3><ul class="check-list cross">
@@ -491,13 +491,13 @@ QA = [
     ['Sahifa raqamini nima uchun qo‘lda yozib bo‘lmaydi va uni qanday qo‘yish kerak?',
      '<p>Qo‘lda yozilgan raqam oddiy matn: bet qo‘shilsa yoki matn siljisa, tartib buziladi. To‘g‘ri yo‘l: <b>Qo‘shish › Sahifa raqami</b> — bu avtomatik maydon (bosganda kulrang fon), raqamlar o‘zi yangilanadi.</p>'],
     ['Titul varag‘ida raqam ko‘rinmasligi uchun nima qilinadi?',
-     '<p><b>Kolontitul asboblari › Konstruktor › Birinchi sahifa uchun alohida kolontitul</b> (Different First Page) belgilanadi. Raqamlash baribir titul bilan hisoblanadi: keyingi bet «2» bo‘ladi.</p>'],
-    ['«Sahifa X dan Y» ko‘rinishi qanday hosil qilinadi?',
-     '<p><b>Qo‘shish › Tezkor bloklar › Maydon</b>: <b>Page</b> (joriy bet raqami) va <b>NumPages</b> (jami betlar soni) maydonlari kiritiladi, ular orasiga «dan» so‘zi yoziladi.</p>'],
+     '<p><b>Kolontitul asboblari › Konstruktor › Birinchi sahifa uchun alohida kolontitul</b> (Different First Page) belgilanadi. Raqamlash baribir titul bilan hisoblanadi: keyingi bet “2” bo‘ladi.</p>'],
+    ['“Sahifa X dan Y” ko‘rinishi qanday hosil qilinadi?',
+     '<p><b>Qo‘shish › Tezkor bloklar › Maydon</b>: <b>Page</b> (joriy bet raqami) va <b>NumPages</b> (jami betlar soni) maydonlari kiritiladi, ular orasiga “dan” so‘zi yoziladi.</p>'],
     ['Toq va juft betlar uchun har xil kolontitul nima uchun kerak?',
      '<p>Ikki tomonlama bosmada (kitob, hisobot) raqam va nom doim <b>tashqi chetda</b> turishi uchun: toq betda o‘ngda, juft betda chapda. <b>Konstruktor › Toq va juft sahifalar uchun har xil</b>.</p>'],
     ['Hujjatning ikkinchi qismida kolontitul va raqamni boshqacha qilish uchun nima qilinadi?',
-     '<p>Hujjat <b>bo‘limlarga</b> bo‘linadi (<b>Maket › Uzilishlar › Keyingi sahifa</b>), yangi bo‘limda <b>«Oldingi bilan bog‘lash»</b> o‘chiriladi. Raqamni 1 dan boshlash: <b>Sahifa raqami formati › Boshlash</b>.</p>'],
+     '<p>Hujjat <b>bo‘limlarga</b> bo‘linadi (<b>Maket › Uzilishlar › Keyingi sahifa</b>), yangi bo‘limda <b>“Oldingi bilan bog‘lash”</b> o‘chiriladi. Raqamni 1 dan boshlash: <b>Sahifa raqami formati › Boshlash</b>.</p>'],
     ['WordArt nima va oddiy matn effektidan qanday farq qiladi?',
      '<p>WordArt — alohida <b>ramkadagi</b> bezakli matn: uni sudrash, aylantirish, egrilash mumkin. <b>Bosh sahifa › Matn effektlari</b> esa oddiy matn qatorida qoladi.</p>'],
     ['Rasmiy hujjatda WordArt ishlatsa bo‘ladimi?',

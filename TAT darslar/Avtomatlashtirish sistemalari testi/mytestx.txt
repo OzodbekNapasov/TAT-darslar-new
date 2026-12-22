@@ -16,7 +16,7 @@
 -MIRROR
 -OFFSET
 
-4. Avtomatlashtirish sohasida «ESKD» qisqartmasi nimani bildiradi?
+4. Avtomatlashtirish sohasida “ESKD” qisqartmasi nimani bildiradi?
 -Energetika standartlari va konstruksiyalari doirasi
 -Ekspluatatsion hujjatlarning sanoat katalogi
 +Konstruktorlik hujjatlarining yagona tizimi
@@ -46,13 +46,13 @@
 -Ctrl + O
 -Ctrl + N
 
-9. Prinsipial elektr chizmalarda «HL» harfiy belgisi nimani bildiradi?
+9. Prinsipial elektr chizmalarda “HL” harfiy belgisi nimani bildiradi?
 -Tovushli signal asbobi
 +Yorug'lik signal asbobi
 -Tugmali boshqaruv kaliti
 -Vaqt relesi
 
-10. Prinsipial elektr chizmalarda «SA» harfiy belgisi nimani bildiradi?
+10. Prinsipial elektr chizmalarda “SA” harfiy belgisi nimani bildiradi?
 -Eruvchan saqlagich (predoxranitel)
 -Tugmali kalit (knopka)
 +Kalit, almashlab ulagich
@@ -100,7 +100,7 @@
 -Idishdagi gaz bosimini o'zgartirib
 -Suyuqlikning zichligini o'zgartirib
 
-18. Funksional chizmada «A» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
+18. Funksional chizmada “A” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
 -Ko'rsatish
 -Qayd etish
 -Rostlash
@@ -118,7 +118,7 @@
 -Tizimni beqaror qilishi
 -Qo'lda sozlanishi shartligi
 
-21. Funksional chizmada «F» harfi ikkinchi o'rinda nimani bildiradi?
+21. Funksional chizmada “F” harfi ikkinchi o'rinda nimani bildiradi?
 -Sarf (oqim)
 -Farq (ayirma)
 +Nisbat (ulush)
@@ -166,7 +166,7 @@
 -Eskiz loyiha
 -Loyiha oldi taklifi
 
-29. Sxema shifridagi «1» raqami qaysi sxema tipini bildiradi?
+29. Sxema shifridagi “1” raqami qaysi sxema tipini bildiradi?
 +Tarkib (strukturaviy)
 -Funksional
 -Ulanishlar (montaj)
@@ -280,7 +280,7 @@
 +Eng past muhit haroratidan 10 °C past
 -Eng past muhit haroratidan 10 °C yuqori
 
-48. Funksional chizmada «Q» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+48. Funksional chizmada “Q” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 -Miqdor (sanoq, son)
 +Sifat (tarkib, konsentratsiya)
 -Sarf (hajmiy yoki massaviy)
@@ -292,19 +292,19 @@
 -APV
 -AVVG
 
-50. Prinsipial elektr chizmalarda «KM» harfiy belgisi nimani bildiradi?
+50. Prinsipial elektr chizmalarda “KM” harfiy belgisi nimani bildiradi?
 -Issiqlik relesi
 -Oraliq rele
 -Vaqt relesi
 +Kontaktor
 
-51. Funksional chizmada «I» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
+51. Funksional chizmada “I” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
 -Rostlash
 -Signallash
 -Qayd etish
 +Ko'rsatish
 
-52. Funksional chizmada «D» harfi ikkinchi o'rinda nimani bildiradi?
+52. Funksional chizmada “D” harfi ikkinchi o'rinda nimani bildiradi?
 -Nisbat
 -Zichlik
 -Integrallash
@@ -352,15 +352,15 @@
 -Trubali o'tkazishlarning uzunligi va diametri
 +Kabel tomirlarining qaysi qisqichlarga ulanishi
 
-60. Funksional chizmada «M» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+60. Funksional chizmada “M” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 -Massa
 -Harakat
 -Moment
 +Namlik
 
-61. Dvigatelni ishga tushirish chizmasida «Pusk» tugmasiga parallel ulangan kontaktor blok-kontakti qanday vazifani bajaradi?
+61. Dvigatelni ishga tushirish chizmasida “Pusk” tugmasiga parallel ulangan kontaktor blok-kontakti qanday vazifani bajaradi?
 -Dvigatelni qisqa tutashuvdan himoya qiladi
--«Stop» bosilganda zanjirni tezroq uzadi
+-“Stop” bosilganda zanjirni tezroq uzadi
 -Dvigatelning aylanish yo'nalishini o'zgartiradi
 +O'zini o'zi ushlab turishni ta'minlaydi
 
@@ -406,7 +406,7 @@
 +Xalaqitlarga sezgir emasligi
 -Ulanishi va ta'mirlanishi osonligi
 
-69. «E3» shifri qanday chizmani bildiradi?
+69. “E3” shifri qanday chizmani bildiradi?
 +Prinsipial elektr chizmasini
 -Funksional elektr chizmasini
 -Prinsipial pnevmatik chizmasini
@@ -460,7 +460,7 @@
 -Elektr kabellarining yo'lini
 +Signal uzatilish yo'nalishini
 
-78. Prinsipial elektr chizmalarda «FU» harfiy belgisi nimani bildiradi?
+78. Prinsipial elektr chizmalarda “FU” harfiy belgisi nimani bildiradi?
 -Avtomatik o'chirgich
 +Eruvchan saqlagich
 -Razryadnik
@@ -478,19 +478,19 @@
 -Lampaning butunlay o'chishi bilan
 -Lampaning doimiy yonib turishi bilan
 
-81. Prinsipial elektr chizmalarda «KK» harfiy belgisi nimani bildiradi?
+81. Prinsipial elektr chizmalarda “KK” harfiy belgisi nimani bildiradi?
 -Kontaktor
 +Issiqlik relesi
 -Kuchlanish relesi
 -Vaqt relesi
 
-82. Funksional chizmada «P» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+82. Funksional chizmada “P” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 -Harorat
 -Sath
 -Sarf
 +Bosim
 
-83. Funksional chizmada «F» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+83. Funksional chizmada “F” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 -Bosim
 -Sath
 +Sarf
@@ -514,7 +514,7 @@
 -Pult texnologik jihoz yonida, ochiq joyda turadi
 -Pult faqat pnevmatik asboblar uchun mo'ljallangan
 
-87. Prinsipial elektr chizmalarda «QF» harfiy belgisi nimani bildiradi?
+87. Prinsipial elektr chizmalarda “QF” harfiy belgisi nimani bildiradi?
 -Kontaktor
 +Avtomatik o'chirgich
 -Eruvchan saqlagich
@@ -544,7 +544,7 @@
 -0,2–1,0 MPa
 +0,02–0,1 MPa
 
-92. Funksional chizmada «T» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
+92. Funksional chizmada “T” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
 -Harorat
 -Integrallash
 +Masofaga uzatish
@@ -610,7 +610,7 @@
 -Kabel kesimini bir pog'ona katta olish bilan
 -Har bir iste'molchiga alohida saqlagich qo'yish bilan
 
-103. «SPDS» qisqartmasi nimani bildiradi?
+103. “SPDS” qisqartmasi nimani bildiradi?
 -Sxemalarni loyihalash dasturiy tizimi
 -Sanoat priborlari davlat standarti
 -Signallash va boshqarish dispetcherlik tizimi
@@ -622,7 +622,7 @@
 -50 Om
 -10 Om
 
-105. Funksional chizmadagi «PDI» harfiy belgisi nimani bildiradi?
+105. Funksional chizmadagi “PDI” harfiy belgisi nimani bildiradi?
 -Bosimni rostlovchi va ko'rsatuvchi asbob
 -Zichlikni ko'rsatuvchi asbob
 -Bosimni qayd etuvchi asbob
@@ -634,7 +634,7 @@
 -Tizimni har doim tebranishsiz qiladi
 +Statik xatolikni bartaraf etadi
 
-107. Funksional chizmada «V» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+107. Funksional chizmada “V” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 +Qovushqoqlik
 -Hajm
 -Kuchlanish
@@ -652,13 +652,13 @@
 -Qizil
 -Ko'k
 
-110. Sxema shifridagi «3» raqami qaysi sxema tipini bildiradi?
+110. Sxema shifridagi “3” raqami qaysi sxema tipini bildiradi?
 -Funksional
 -Tarkib (strukturaviy)
 +Prinsipial (to'liq)
 -Joylashish
 
-111. Funksional chizmada «E» harfi birinchi o'rinda nimani bildiradi?
+111. Funksional chizmada “E” harfi birinchi o'rinda nimani bildiradi?
 -Ekologik ko'rsatkich
 -Energiya sarfi
 +Elektr kattalik
@@ -670,7 +670,7 @@
 -SPLINE
 +PLINE
 
-113. Funksional chizmada «H» harfi birinchi o'rinda nimani bildiradi?
+113. Funksional chizmada “H” harfi birinchi o'rinda nimani bildiradi?
 -Yuqori chegara
 -Balandlik
 +Qo'lda ta'sir
@@ -760,7 +760,7 @@
 +Pozitsion belgi
 -Harfiy belgi
 
-128. Signallash tizimlarida «kvitirlash» deganda nima tushuniladi?
+128. Signallash tizimlarida “kvitirlash” deganda nima tushuniladi?
 -Signallash zanjirini vaqtincha o'chirib qo'yish
 +Signal qabul qilinganini tasdiqlash
 -Avariya signalini dispetcherga uzatish
@@ -820,7 +820,7 @@
 -Og'ishning joriy qiymatiga
 -Topshiriq qiymatining o'ziga
 
-138. Funksional chizmada «L» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+138. Funksional chizmada “L” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 -Uzunlik
 -Yuklama
 +Sath
@@ -898,13 +898,13 @@
 +Chang, moy va namlikdan
 -Ortiqcha issiqlik va shovqindan
 
-151. Prinsipial elektr chizmalarda «KT» harfiy belgisi nimani bildiradi?
+151. Prinsipial elektr chizmalarda “KT” harfiy belgisi nimani bildiradi?
 +Vaqt relesi
 -Tok relesi
 -Issiqlik relesi
 -Kontaktor
 
-152. Prinsipial elektr chizmalarda «SB» harfiy belgisi nimani bildiradi?
+152. Prinsipial elektr chizmalarda “SB” harfiy belgisi nimani bildiradi?
 -Yo'l o'chirgichi
 -Avtomatik o'chirgich
 -Almashlab ulagich
@@ -916,7 +916,7 @@
 +F8
 -F10
 
-154. Funksional chizmadagi «TE» harfiy belgisi qanday asbobni bildiradi?
+154. Funksional chizmadagi “TE” harfiy belgisi qanday asbobni bildiradi?
 +Harorat sezgir elementi
 -Haroratni ko'rsatuvchi asbob
 -Haroratni qayd etuvchi asbob
@@ -946,7 +946,7 @@
 -Kontaktlari qo'lda almashtiriladi
 -Boshqaruv g'altagi bo'lmaydi
 
-159. Funksional chizmada «C» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
+159. Funksional chizmada “C” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
 +Avtomatik rostlash
 -Signallash
 -Hisoblash
@@ -978,7 +978,7 @@
 
 164. AutoCAD dasturida qaysi qatlamni o'chirib bo'lmaydi?
 -Bo'sh qatlamni
-+«0» qatlamini
++“0” qatlamini
 -Qulflangan qatlamni
 -O'chirilgan (Off) qatlamni
 
@@ -994,7 +994,7 @@
 -Kabellarning tez sovishi va havo almashinuvi
 +Mexanik himoya va ta'mirlash qulayligi
 
-167. Prinsipial elektr chizmalarda «HA» harfiy belgisi nimani bildiradi?
+167. Prinsipial elektr chizmalarda “HA” harfiy belgisi nimani bildiradi?
 -Avtomatik o'chirgich
 +Tovushli signal asbobi
 -Yorug'lik signal asbobi
@@ -1012,7 +1012,7 @@
 -Kabellarning yotqizilish yo'li va uzunligini
 -Apparatlarning shchitdagi joylashuvi va o'lchamlarini
 
-170. Funksional chizmada «T» harfi birinchi o'rinda qaysi kattalikni bildiradi?
+170. Funksional chizmada “T” harfi birinchi o'rinda qaysi kattalikni bildiradi?
 +Harorat
 -Tezlik
 -Vaqt
@@ -1024,13 +1024,13 @@
 -N, PE, PEN
 -U, V, W
 
-172. Sxema shifridagi «2» raqami qaysi sxema tipini bildiradi?
+172. Sxema shifridagi “2” raqami qaysi sxema tipini bildiradi?
 +Funksional
 -Tarkib (strukturaviy)
 -Ulanishlar (montaj)
 -Prinsipial (to'liq)
 
-173. Funksional chizmadagi «PI» harfiy belgisi qanday asbobni bildiradi?
+173. Funksional chizmadagi “PI” harfiy belgisi qanday asbobni bildiradi?
 -Bosim sezgir elementi
 -Bosimni rostlovchi asbob
 +Bosimni ko'rsatuvchi asbob
@@ -1066,7 +1066,7 @@
 -BLOCK
 -WBLOCK
 
-179. Funksional chizmada «R» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
+179. Funksional chizmada “R” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?
 -Rostlash
 -Nisbat
 +Qayd etish
@@ -1104,7 +1104,7 @@
 
 185. Himoya chizmalari qanday holatda ishga tushadi?
 -Parametr nominal qiymatga yetganda
--Operator «Pusk» tugmasini bosganda
+-Operator “Pusk” tugmasini bosganda
 +Parametr avariya qiymatiga yetganda
 -Har smenaning boshida va oxirida
 
@@ -1186,7 +1186,7 @@
 -Loyihani soddalashtirish va arzonlashtirish
 -Elektr sarfini kamaytirish
 
-199. Funksional chizmadagi «FQ» harfiy belgisi qanday asbobni bildiradi?
+199. Funksional chizmadagi “FQ” harfiy belgisi qanday asbobni bildiradi?
 -Sarfni ko'rsatuvchi asbob
 -Sifat analizatori
 +Sarf hisoblagichi

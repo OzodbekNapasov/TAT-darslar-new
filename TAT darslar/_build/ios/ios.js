@@ -701,7 +701,7 @@
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });

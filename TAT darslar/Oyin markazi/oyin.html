@@ -831,7 +831,7 @@
       { q: 'Faylni yoki papkani ochish uchun sichqoncha bilan nima qilinadi?', o: ['Chap tugma 2 marta bosiladi', 'O‘ng tugma 1 marta bosiladi', 'G‘ildirak aylantiriladi', 'Chap tugma bosib turiladi'] },
       { q: 'Kontekst menyu qanday ochiladi?', o: ['Sichqonchaning o‘ng tugmasi bosiladi', 'Chap tugma 2 marta bosiladi', 'Enter bosiladi', 'Sichqoncha silkitiladi'] },
       { q: 'Sichqoncha g‘ildiragi asosan nima uchun kerak?', o: ['Sahifani yuqoriga-pastga aylantirish (scroll)', 'Faylni o‘chirish', 'Matnni nusxalash', 'Kompyuterni o‘chirish'] },
-      { q: '«Drag and drop» nima?', o: ['Obyektni bosib turib sudrash va boshqa joyga tashlash', 'Ikki marta tez bosish', 'Fayl nomini o‘zgartirish', 'Klaviaturada tez yozish'] },
+      { q: '“Drag and drop” nima?', o: ['Obyektni bosib turib sudrash va boshqa joyga tashlash', 'Ikki marta tez bosish', 'Fayl nomini o‘zgartirish', 'Klaviaturada tez yozish'] },
       { q: 'Bosh harf yozish uchun qaysi tugma bosib turiladi?', o: ['Shift', 'Ctrl', 'Alt', 'Tab'] },
       { q: 'Caps Lock tugmasi nima qiladi?', o: ['Doimiy bosh harf rejimini yoqadi yoki o‘chiradi', 'Hujjatni saqlaydi', 'Kursorni qator boshiga olib boradi', 'Oynani yopadi'] },
       { q: 'Backspace tugmasi nimani o‘chiradi?', o: ['Kursordan chapdagi belgini', 'Kursordan o‘ngdagi belgini', 'Butun qatorni', 'Butun hujjatni'] },
@@ -853,7 +853,7 @@
         skill: 'Sichqonchani aniq va tez boshqarish: nishonga olish va bosish',
         intro: '45 soniya, 3 to‘lqin. Pritselni nishonga olib boring va chap tugmani bosing!',
         how: [
-          'Sichqonchani nishonga olib boring va <b>chap tugmani</b> bosing: bu «o‘q uzish».',
+          'Sichqonchani nishonga olib boring va <b>chap tugmani</b> bosing: bu “o‘q uzish”.',
           '<b>1-to‘lqin, Flick:</b> devordagi mishenlar kichrayib yo‘qoladi, tez bo‘ling.',
           '<b>2-to‘lqin, Botlar:</b> qutilar ortidan chiqadi. Boshiga tegsa <b>HEADSHOT</b> (×2 ball).',
           '<b>3-to‘lqin, Strafe:</b> chapga-o‘ngga yuguruvchi botlar.',
@@ -928,7 +928,7 @@
         skill: 'Ctrl + … birikmalari va bilim savollari',
         intro: '12 ta savol: 6 tasi amaliy (tugmalarni bosasiz), 6 tasi test.',
         how: [
-          '<b>Amaliy topshiriq:</b> «Hujjatni saqlang» desa, haqiqatan <kbd>Ctrl</kbd> + <kbd>S</kbd> bosing.',
+          '<b>Amaliy topshiriq:</b> “Hujjatni saqlang” desa, haqiqatan <kbd>Ctrl</kbd> + <kbd>S</kbd> bosing.',
           '<b>Test savoli:</b> javobni sichqoncha bilan tanlang yoki <kbd>1</kbd>–<kbd>4</kbd> raqamlarini bosing.',
           'Har savolga 15 soniya. Qancha tez javob bersangiz, bonus shuncha katta.'
         ],
@@ -1372,7 +1372,7 @@
         <div class="cert-mark">${tile('trophy', 'var(--lime)', 'lg')}</div>
         <div class="cert-k">Shahrisabz Tibbiyot Texnikumi · Tibbiyotda axborot texnologiyalari</div>
         <h1>SERTIFIKAT</h1>
-        <div class="cert-sub">«Kompyuter ustasi» o‘yin-mashg‘uloti</div>
+        <div class="cert-sub">“Kompyuter ustasi” o‘yin-mashg‘uloti</div>
         <div class="cert-name">${esc(p.fam)} ${esc(p.ism)}</div>
         <div class="cert-grp">${esc(p.guruh)} guruhi</div>
         <div class="cert-rank">${ic(r[2])} ${r[1]}</div>
@@ -2163,7 +2163,7 @@
         } else {
           wrong++; score = Math.max(0, score - 10); ctx.combo.miss(); SFX.bad(); flash(z, 'bad');
           const right = ZONES.find(x => x.k === el.dataset.k);
-          ctx.popup(zp.x, zp.y, `−10 · bu «${right.t}»ga`, 'bad');
+          ctx.popup(zp.x, zp.y, `−10 · bu “${right.t}”ga`, 'bad');
           goHome(el);
         }
         stats();

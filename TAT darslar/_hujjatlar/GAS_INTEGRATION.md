@@ -34,8 +34,8 @@ Ushbu tizim Shahrisabz Tibbiyot Texnikumi "Tibbiyotda axborot texnologiyalari" (
 
 - **Google Sheets jadvali:** [https://docs.google.com/spreadsheets/d/1_2j9f1Gf4xrTK8W6QUT0c66KL_7bl2fP0aNOoCeIIQU/edit](https://docs.google.com/spreadsheets/d/1_2j9f1Gf4xrTK8W6QUT0c66KL_7bl2fP0aNOoCeIIQU/edit)
 - **Telegram Bot nomi:** `Mavzu testlari` (@test_results111111111111_bot)
-- **Telegram Bot Token:** `8964237407:AAGE0yIVRZMfJVorRm_zLN8lZvQEglp9fvM`
-- **Tasdiqlangan Shaxsiy Telegram Chat ID:** `8135594558`
+- **Telegram Bot Token:** `<BOT_TOKEN>`
+- **Tasdiqlangan Shaxsiy Telegram Chat ID:** `<CHAT_ID>`
 
 ---
 
@@ -51,8 +51,8 @@ Ushbu tizim Shahrisabz Tibbiyot Texnikumi "Tibbiyotda axborot texnologiyalari" (
 // Shahrisabz Tibbiyot Texnikumi
 // ======================================================================
 
-const TELEGRAM_BOT_TOKEN = "8964237407:AAGE0yIVRZMfJVorRm_zLN8lZvQEglp9fvM";
-const TEACHER_CHAT_ID = "8135594558";
+const TELEGRAM_BOT_TOKEN = "<BOT_TOKEN>";
+const TEACHER_CHAT_ID = "<CHAT_ID>";
 
 // Jadvaldagi ustunlar soni (11-ustun — Kompyuter raqami)
 const TOTAL_COLUMNS = 11;

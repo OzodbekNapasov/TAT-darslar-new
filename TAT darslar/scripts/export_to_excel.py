@@ -5,12 +5,16 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-template_path = r"c:\Users\user\Desktop\TAT darslar\namun test importga.xlsx"
-json_path = r"c:\Users\user\Desktop\TAT darslar\TAT darslar\testlar_banki_200.json"
+# scripts/ -> TAT darslar/ -> repo ildizi
+TAT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(TAT_DIR)
+
+template_path = os.path.join(ROOT_DIR, "namun test importga.xlsx")
+json_path = os.path.join(TAT_DIR, "testlar_banki_200.json")
 
 output_paths = [
-    r"c:\Users\user\Desktop\TAT darslar\testlar_import_200.xlsx",
-    r"c:\Users\user\Desktop\TAT darslar\TAT darslar\testlar_import_200.xlsx"
+    os.path.join(ROOT_DIR, "testlar_import_200.xlsx"),
+    os.path.join(TAT_DIR, "testlar_import_200.xlsx")
 ]
 
 with open(json_path, "r", encoding="utf-8") as f:

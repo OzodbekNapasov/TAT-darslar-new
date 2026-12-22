@@ -103,12 +103,12 @@
         for (var j = 0; j < bn.length; j++) bn[j].classList.toggle('on', bn[j].getAttribute('data-n') === num);
         var t = {
           same: '<b>Hamma betda bir xil.</b> Bir marta yoziladi — Word uni barcha betlarga qo‘yadi. Referat va oddiy hujjatlar uchun.',
-          first: '<b>Birinchi bet alohida.</b> Titul varag‘ida kolontitul va raqam ko‘rinmaydi (<b>Konstruktor › Birinchi sahifa uchun alohida kolontitul</b>). 2-betda raqam «2» bo‘ladi.',
+          first: '<b>Birinchi bet alohida.</b> Titul varag‘ida kolontitul va raqam ko‘rinmaydi (<b>Konstruktor › Birinchi sahifa uchun alohida kolontitul</b>). 2-betda raqam “2” bo‘ladi.',
           oddeven: '<b>Toq va juft betlar har xil.</b> Toq betda matn va raqam o‘ngda, juft betda chapda — raqam doim <b>tashqi chetda</b> (<b>Konstruktor › Toq va juft sahifalar uchun har xil</b>).'
         }[mode];
         var n = num === 'auto'
-          ? '<p><span class="wl-tag good">Avtomatik raqam</span> Yangi bet qo‘shilsa, raqamlar <b>o‘zi</b> tartibga tushadi.' + (added ? ' Rasmda: 1, 2, <b>3</b> (yangi), 4, 5 — hammasi to‘g‘ri.' : ' «Yangi bet qo‘shish» tugmasini bosib ko‘ring.') + '</p>'
-          : '<p><span class="wl-tag bad">Qo‘lda yozilgan raqam</span> ' + (added ? 'Yangi betda raqam yo‘q (<b>?</b>), keyingi betlarda esa eski raqamlar qolib, tartib <b>buzildi</b> (qizil). Bu xato aynan qo‘lda yozilgani uchun.' : 'Hozircha to‘g‘ri ko‘rinadi, lekin «Yangi bet qo‘shish»ni bosing — tartib buziladi.') + '</p>';
+          ? '<p><span class="wl-tag good">Avtomatik raqam</span> Yangi bet qo‘shilsa, raqamlar <b>o‘zi</b> tartibga tushadi.' + (added ? ' Rasmda: 1, 2, <b>3</b> (yangi), 4, 5 — hammasi to‘g‘ri.' : ' “Yangi bet qo‘shish” tugmasini bosib ko‘ring.') + '</p>'
+          : '<p><span class="wl-tag bad">Qo‘lda yozilgan raqam</span> ' + (added ? 'Yangi betda raqam yo‘q (<b>?</b>), keyingi betlarda esa eski raqamlar qolib, tartib <b>buzildi</b> (qizil). Bu xato aynan qo‘lda yozilgani uchun.' : 'Hozircha to‘g‘ri ko‘rinadi, lekin “Yangi bet qo‘shish”ni bosing — tartib buziladi.') + '</p>';
         info.innerHTML = '<p>' + t + '</p>' + n;
       }
       document.getElementById('kl-modes').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (b) { mode = b.getAttribute('data-m'); draw(); } });

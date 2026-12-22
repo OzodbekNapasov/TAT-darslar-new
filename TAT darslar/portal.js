@@ -125,12 +125,16 @@ function paint(){
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-label',themeName()[dark?1:2]);
  $('meta[name=theme-color]').content=dark?'#070b18':'#eef4ff';
- try{localStorage.setItem('tat-ios-theme',cfg.theme)}catch{storageOK=false}
- save('prefs',cfg);
  if(window.TAT_STAR_SYNC)window.TAT_STAR_SYNC()
 }
+/* Saqlash paint() dan alohida: boshqa varaqdan kelgan o'zgarishni ko'rsatganda (syncState) xotiraga qayta yozilmaydi,
+   aks holda ikki ochiq varaq bir-birining sozlamasini cheksiz almashtiradi. */
+function savePrefs(){
+ try{localStorage.setItem('tat-ios-theme',cfg.theme)}catch{storageOK=false}
+ save('prefs',cfg)
+}
 mq.addEventListener('change',paint);
-$('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';paint();if(page==='settings')render()};
+$('#theme').onclick=()=>{cfg.theme=root.classList.contains('dark')?'light':'dark';savePrefs();paint();if(page==='settings')render()};
 let page='home',attempt=read('attempt',null),historyRows=read('scores',[]),last=read('last',0);
 function lessonName(i){
  if(cfg.lang==='uz')return catalog.links[i][1];
@@ -256,7 +260,7 @@ document.addEventListener('input',e=>{const pk=e.target.dataset.profile;if(pk)up
 document.addEventListener('change',e=>{
  const pk=e.target.dataset.profile;if(pk){updateProfile(pk,e.target.value);return}
  const key=e.target.dataset.pref;if(!key)return;
- cfg[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;paint();render()
+ cfg[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;savePrefs();paint();render()
 });
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 function testName(a){
@@ -334,9 +338,9 @@ function render(){
  const active=page==='quiz'?'tests':page;
  const titleText=page==='quiz'&&attempt?testName(attempt):titles()[screens.indexOf(active)];
  const brand=$('#brand-name');
- if(brand)brand.textContent=t('Axborot Texnalogiyalari','Информационные технологии','Information Technology');
+ if(brand)brand.textContent=t('Axborot Texnologiyalari','Информационные технологии','Information Technology');
  const eye=$('#tb-eyebrow');
- if(eye)eye.textContent=t('SHAHRISABZ · AXBOROT TEXNALOGIYALARI','ШАХРИСАБЗ · ИНФ. ТЕХНОЛОГИИ','SHAHRISABZ · INFORMATION TECHNOLOGY');
+ if(eye)eye.textContent=t('SHAHRISABZ · AXBOROT TEXNOLOGIYALARI','ШАХРИСАБЗ · ИНФ. ТЕХНОЛОГИИ','SHAHRISABZ · INFORMATION TECHNOLOGY');
  $('nav').innerHTML=screens.map((k,i)=>`<button data-page="${k}" ${k===active?'aria-current="page"':''}>${icon(k)}<span class="tab-full">${labels()[i]}</span><span class="tab-short">${shortLabels()[i]}</span></button>`).join('');
  $('#page-title').textContent=titleText;
  $('#tb-compact').textContent=titleText;
@@ -349,7 +353,7 @@ function render(){
   heroEl.classList.add('anim');
   prevPage=page;
  }
- $('#title').innerHTML=t('Axborot <span>Texnalogiyalari</span>','Информационные <span>технологии</span>','Information <span>Technology</span>');
+ $('#title').innerHTML=t('Axborot <span>Texnologiyalari</span>','Информационные <span>технологии</span>','Information <span>Technology</span>');
  const ep=$('.entry-band p');if(ep)ep.textContent=t('darsligi','Учебник','Textbook');
  const ec=$('.entry-cta-txt');if(ec)ec.textContent=t('Darsni boshlash','Начать урок','Start learning');
  ({home,tests,settings,results,quiz:question})[page]();
@@ -385,7 +389,7 @@ document.addEventListener('click',e=>{
  if(d.prefKey){
   cfg[d.prefKey]=d.prefVal;
   closeDropdowns();
-  paint();render();
+  savePrefs();paint();render();
   return;
  }
  if(d.page)return navigate(d.page);
@@ -504,11 +508,12 @@ document.addEventListener('click',e=>{
  draw();
 })();
 
-paint();route();
+savePrefs();paint();route();
 let returning=false;
 try{returning=sessionStorage.getItem('tat-return')==='yes';sessionStorage.removeItem('tat-return')}catch{}
 if(!returning&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')entry.showModal();
 function syncState(){
+ Object.assign(cfg,read('prefs',{}));
  try{cfg.theme=localStorage.getItem('tat-ios-theme')||cfg.theme}catch{}
  historyRows=read('scores',historyRows);attempt=read('attempt',null);paint();render()
 }

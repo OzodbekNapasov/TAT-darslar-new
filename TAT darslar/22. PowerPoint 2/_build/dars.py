@@ -100,7 +100,7 @@ S.append(section(
         "Videoni sinab ko'rish: shu yerdagi <b>Воспроизвести</b> tugmasi. Slayd-shouda esa " + kc("F5") + " bilan ishga tushiriladi."
     ) +
     shot("pp-4-multimedia.jpg", "<b>12-rasm.</b> \"Мультимедиа\" bo'limi: Видео, Звук va Запись экрана.") +
-    callout("warn", "Video va ovoz fayllari taqdimotga <b>ulanadi</b>, ba'zan ichiga kirmaydi. Taqdimotni boshqa kompyuterga ko'chirsangiz, video faylni ham <b>bir papkada</b> olib boring.")
+    callout("warn", "Kompyuterdan qo'yilgan video va ovoz odatda taqdimot <b>ichida</b> saqlanadi. Havola qilib qo'yilgani (<b>Связать с файлом</b>) esa alohida fayl bo'lib qoladi: bunday taqdimotni ko'chirsangiz, video faylni ham <b>bir papkada</b> olib boring.")
 ))
 
 S.append(section(
@@ -183,8 +183,8 @@ QUIZ = [
      "e": "Slayd ustasidagi o'zgarish barcha slaydlarga ta'sir qiladi."},
     {"q": "Video eng yaxshi qaysi formatda qo'yiladi?", "o": ["MP4", "TXT", "XLSX", "ZIP"], "a": 0,
      "e": "MP4 ko'pchilik kompyuterlarda ishlaydi."},
-    {"q": "Taqdimotni boshqa kompyuterga ko'chirishda video bilan nima qilish kerak?", "o": ["Hech narsa", "Video faylni ham taqdimot bilan olib borish", "Videoni o'chirish", "Nomini o'zgartirish"], "a": 1,
-     "e": "Video ko'pincha taqdimot ichiga kirmaydi, alohida fayl bo'lib qoladi."},
+    {"q": "Taqdimotga havola qilib qo'yilgan video boshqa kompyuterda ham ochilishi uchun nima qilish kerak?", "o": ["Hech narsa", "Video faylni ham taqdimot bilan olib borish", "Videoni o'chirish", "Nomini o'zgartirish"], "a": 1,
+     "e": "Kompyuterdan qo'yilgan video odatda taqdimot ichida saqlanadi, havola qilib qo'yilgani esa alohida fayl bo'lib qoladi."},
     {"q": "Diagrammadagi tibbiy raqamlar haqida to'g'ri qoida qaysi?", "o": ["Chiroyli chiqishi uchun o'ylab topish mumkin", "Raqamlar haqiqiy bo'lishi va manbasi ko'rsatilishi kerak", "Raqamning farqi yo'q", "Faqat rangi muhim"], "a": 1,
      "e": "Tibbiyotda noto'g'ri raqam jiddiy xato."},
 ]

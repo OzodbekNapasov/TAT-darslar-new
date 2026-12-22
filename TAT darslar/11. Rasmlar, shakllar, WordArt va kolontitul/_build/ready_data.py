@@ -121,7 +121,7 @@ ANATOMIYA_XIRURGIYA = [
       'Pastki jag‘ — bosh suyagining yagona harakatlanuvchi suyagi.',
       'Suyaklar o‘zaro qo‘zg‘almas choklar bilan birikkan.',
       'Ensadagi katta teshik orqali bosh miya orqa miya bilan tutashadi.'],
-     'Yangi tug‘ilgan chaqaloqda bosh suyaklari orasida yumshoq «liqildoq»lar bo‘ladi.', 'Bosh suyagi'),
+     'Yangi tug‘ilgan chaqaloqda bosh suyaklari orasida yumshoq “liqildoq”lar bo‘ladi.', 'Bosh suyagi'),
     (A, 'Umurtqa pog‘onasi', ['umurtqa pog‘onasi anatomiyasi', 'vertebral column labeled', 'columna vertebralis'],
      'Umurtqa pog‘onasi tananing asosiy tayanchi va orqa miyaning himoyachisi.',
      ['33–34 ta umurtqadan iborat.',

@@ -190,8 +190,8 @@ QUIZ = [
      "e": "B: ekran qorayadi, yana B bosilsa qaytadi."},
     {"q": "PDF formatga saqlangan taqdimotda nima yo'qoladi?", "o": ["Matn", "Animatsiya va video", "Rasm", "Slayd soni"], "a": 1,
      "e": "PDF faqat harakatsiz slaydlar."},
-    {"q": "Taqdimotni boshqa kompyuterga ko'chirishda video yo'qolmasligi uchun nima qilinadi?", "o": ["Hech narsa", "\"Упаковать\" yoki video faylni taqdimot bilan bir papkada olib borish", "Faylning nomini o'zgartirish", "Fonni almashtirish"], "a": 1,
-     "e": "Video ko'pincha alohida fayl bo'lib qoladi, shuning uchun u ham ko'chiriladi."},
+    {"q": "Taqdimotga havola qilib qo'yilgan video boshqa kompyuterda ham ochilishi uchun nima qilinadi?", "o": ["Hech narsa", "\"Упаковать\" yoki video faylni taqdimot bilan bir papkada olib borish", "Faylning nomini o'zgartirish", "Fonni almashtirish"], "a": 1,
+     "e": "Havola qilib qo'yilgan video taqdimotdan tashqarida, alohida fayl bo'lib qoladi, shuning uchun u ham ko'chiriladi."},
 ]
 for q in QUIZ:
     assert 0 <= q["a"] < len(q["o"]), q["q"]

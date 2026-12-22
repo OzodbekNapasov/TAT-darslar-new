@@ -4099,7 +4099,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
@@ -4364,13 +4364,13 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
 <h2 class="section-title">Jami: yig‘indini hisoblash</h2>
 <p class="section-desc">Jadval oxiriga yig‘indini ham formula bilan qo‘yamiz.</p>
 </div>
-<figure class="xshot"><img src="./images/14-jami.png" alt="D12 katakda =D4+D5+D6+D7+D8+D9+D10+D11 formulasi, natija 2 277 800. Narx va jami ustunlariga «Числовой» format berilgan (ming ajratilgan)." loading="lazy" width="1180" height="700"><figcaption>D12 katakda <b>=D4+D5+D6+D7+D8+D9+D10+D11</b> formulasi, natija <b>2 277 800</b>. Narx va jami ustunlariga «Числовой» format berilgan (ming ajratilgan).</figcaption></figure><div class="callout xc"><b>Savol:</b> 8 ta katakni <code>+</code> bilan qo‘shish uzun. Keyingi darsda bitta funksiya — <b>СУММ</b> — shuni bir yo‘la bajaradi.</div>
+<figure class="xshot"><img src="./images/14-jami.png" alt="D12 katakda =D4+D5+D6+D7+D8+D9+D10+D11 formulasi, natija 2 277 800. Narx va jami ustunlariga “Числовой” format berilgan (ming ajratilgan)." loading="lazy" width="1180" height="700"><figcaption>D12 katakda <b>=D4+D5+D6+D7+D8+D9+D10+D11</b> formulasi, natija <b>2 277 800</b>. Narx va jami ustunlariga “Числовой” format berilgan (ming ajratilgan).</figcaption></figure><div class="callout xc"><b>Savol:</b> 8 ta katakni <code>+</code> bilan qo‘shish uzun. Keyingi darsda bitta funksiya — <b>СУММ</b> — shuni bir yo‘la bajaradi.</div>
 </section>
 <section id="sec-show" class="section-block">
 <div class="section-head">
 <span class="section-num">5-Qism</span>
 <h2 class="section-title">Formulalarni ko‘rish: Ctrl+`</h2>
-<p class="section-desc">Hamma formulani bir vaqtda ko‘rmoqchi bo‘lsangiz — <b>«Показать формулы»</b>.</p>
+<p class="section-desc">Hamma formulani bir vaqtda ko‘rmoqchi bo‘lsangiz — <b>“Показать формулы”</b>.</p>
 </div>
 <figure class="xshot"><img src="./images/14-formuly.png" alt="Формулы › Показать формулы (yoki Ctrl+` — Ё tugmasi) yoqilgan: katakchalarda natija o‘rniga formulalar ko‘rinadi." loading="lazy" width="1180" height="700"><figcaption><b>Формулы › Показать формулы</b> (yoki Ctrl+` — Ё tugmasi) yoqilgan: katakchalarda natija o‘rniga formulalar ko‘rinadi.</figcaption></figure><div class="grid-2"><div class="op-card"><div class="op-head"><div class="card-icon green">🔍</div><h4>Qanday yoqiladi</h4></div><div class="op-row"><span class="op-label mouse">Lenta</span><span><b>Формулы › Зависимости формул › Показать формулы</b></span></div><div class="op-row"><span class="op-label keys">Tugma</span><span><span class="key-cap">Ctrl</span> + <span class="key-cap">`</span> (klaviaturadagi <b>Ё</b> tugmasi, raqam 1 ning chapida)</span></div></div></div>
 </section>
@@ -4403,7 +4403,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
   <div class="xq-top"><span class="xq-step">1 / 10</span><span class="xq-bar"><i class="xq-fill"></i></span><span class="xq-ball">0 ball</span></div>
   <div class="xq-q"></div><div class="xq-opts"></div><div class="xq-exp"></div>
   <div class="xq-nav"><button type="button" class="nav-btn nav-btn-primary xq-next" disabled>Keyingi savol →</button></div>
-  <script type="application/json" class="xq-data">[["Formula qaysi belgi bilan boshlanadi?", ["+", "=", "#", "$"], 1, "Excel faqat <b>=<\/b> bilan boshlangan yozuvni formula deb biladi."], ["D4 da <b>=B4*C4<\/b> bor. Formula qatorida nima ko‘rinadi?", ["Natija (son)", "Formulaning o‘zi", "Hech narsa", "Xato"], 1, "Katakda natija, formula qatorida formulaning o‘zi turadi."], ["Formulada katak manzilini ishlatishning foydasi nima?", ["Chiroyli ko‘rinadi", "Son o‘zgarsa natija o‘zi yangilanadi", "Fayl kichrayadi", "Hech qanday"], 1, "Manzil bilan yozilgan formula jonli."], ["Ko‘paytirish belgisi qaysi?", ["x", "×", "*", "%"], 2, "Shift+8, yulduzcha."], ["Markerni pastga tortganda D4 dagi =B4*C4 qanday bo‘ladi (D5 da)?", ["=B4*C4", "=B5*C5", "=B6*C6", "=D5*C5"], 1, "Nisbiy manzil: qator raqami siljiydi."], ["Formulani tahrirlash rejimiga qaysi tugma o‘tkazadi?", ["F1", "F2", "F5", "F12"], 1, "F2 — tahrirlash va rangli manzillar."], ["Ctrl+` (Ё tugmasi) nima qiladi?", ["Formulalarni ko‘rsatadi/yashiradi", "Faylni saqlaydi", "Chop etadi", "Katakni o‘chiradi"], 0, "«Показать формулы»."], ["B4 dagi son o‘zgartirilsa, D4 va Jami…", ["o‘zgarmaydi", "o‘zi qayta hisoblanadi", "o‘chadi", "xato beradi"], 1, "Excel avtomatik qayta hisoblaydi."], ["Formula natijasi <b>#####<\/b> ko‘rinsa, sabab…", ["Formula xato", "Ustun tor", "Son manfiy", "Fayl buzilgan"], 1, "Ustun kengligi yetmaydi."], ["<code>=8500*26<\/code> yozuvi nima uchun yomon?", ["Noto‘g‘ri hisoblaydi", "Sonlar qotib qolgan, narx o‘zgarsa natija o‘zgarmaydi", "Excel qabul qilmaydi", "Uzun"], 1, "Manzil yozing: =B4*C4."]]</script>
+  <script type="application/json" class="xq-data">[["Formula qaysi belgi bilan boshlanadi?", ["+", "=", "#", "$"], 1, "Excel faqat <b>=<\/b> bilan boshlangan yozuvni formula deb biladi."], ["D4 da <b>=B4*C4<\/b> bor. Formula qatorida nima ko‘rinadi?", ["Natija (son)", "Formulaning o‘zi", "Hech narsa", "Xato"], 1, "Katakda natija, formula qatorida formulaning o‘zi turadi."], ["Formulada katak manzilini ishlatishning foydasi nima?", ["Chiroyli ko‘rinadi", "Son o‘zgarsa natija o‘zi yangilanadi", "Fayl kichrayadi", "Hech qanday"], 1, "Manzil bilan yozilgan formula jonli."], ["Ko‘paytirish belgisi qaysi?", ["x", "×", "*", "%"], 2, "Shift+8, yulduzcha."], ["Markerni pastga tortganda D4 dagi =B4*C4 qanday bo‘ladi (D5 da)?", ["=B4*C4", "=B5*C5", "=B6*C6", "=D5*C5"], 1, "Nisbiy manzil: qator raqami siljiydi."], ["Formulani tahrirlash rejimiga qaysi tugma o‘tkazadi?", ["F1", "F2", "F5", "F12"], 1, "F2 — tahrirlash va rangli manzillar."], ["Ctrl+` (Ё tugmasi) nima qiladi?", ["Formulalarni ko‘rsatadi/yashiradi", "Faylni saqlaydi", "Chop etadi", "Katakni o‘chiradi"], 0, "“Показать формулы”."], ["B4 dagi son o‘zgartirilsa, D4 va Jami…", ["o‘zgarmaydi", "o‘zi qayta hisoblanadi", "o‘chadi", "xato beradi"], 1, "Excel avtomatik qayta hisoblaydi."], ["Formula natijasi <b>#####<\/b> ko‘rinsa, sabab…", ["Formula xato", "Ustun tor", "Son manfiy", "Fayl buzilgan"], 1, "Ustun kengligi yetmaydi."], ["<code>=8500*26<\/code> yozuvi nima uchun yomon?", ["Noto‘g‘ri hisoblaydi", "Sonlar qotib qolgan, narx o‘zgarsa natija o‘zgarmaydi", "Excel qabul qilmaydi", "Uzun"], 1, "Manzil yozing: =B4*C4."]]</script>
 </div>
 </section>
 <section id="sec-practice" class="section-block">
@@ -4420,8 +4420,8 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
   <label><input type="checkbox"> <span>Jadvalni <b>A3:C11</b> ga kiriting (variantdagidek), sarlavha qatori qalin bo‘lsin.</span></label>
   <label><input type="checkbox"> <span><b>D4</b> ga formulani yozing (masalan <code>=B4*C4</code>) va <span class="key-cap">Enter</span> bosing.</span></label>
   <label><input type="checkbox"> <span>D4 ni belgilab, <b>markerni D11 gacha</b> torting — formula hamma qatorga ko‘chsin.</span></label>
-  <label><input type="checkbox"> <span><b>C12</b> ga «Jami:» deb yozing, <b>D12</b> ga yig‘indi formulasini yozing.</span></label>
-  <label><input type="checkbox"> <span><b>B</b> va <b>D</b> ustunlariga «<b>Числовой</b>» format bering (ming ajratilgan, kasrsiz).</span></label>
+  <label><input type="checkbox"> <span><b>C12</b> ga “Jami:” deb yozing, <b>D12</b> ga yig‘indi formulasini yozing.</span></label>
+  <label><input type="checkbox"> <span><b>B</b> va <b>D</b> ustunlariga “<b>Числовой</b>” format bering (ming ajratilgan, kasrsiz).</span></label>
   <label><input type="checkbox"> <span>Bitta narxni o‘zgartiring — D ustuni va Jami <b>o‘zi yangilanishini</b> tekshiring.</span></label>
   <label><input type="checkbox"> <span>Faylni <b>Familiya_14-dars.xlsx</b> nomi bilan saqlang.</span></label>
   </div>
@@ -4474,7 +4474,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
 
   <script>
     window.LESSON = { id: "14", key: "tat-14-qadamlar" };
-    var QA = [["Nega formula = bilan boshlanadi?", "Shunda Excel yozuvni matn emas, hisoblash deb biladi."], ["Marker qaysi joyda turadi?", "Belgilangan katakning o‘ng pastki burchagida kichik kvadrat. Kursor + ga aylanadi."], ["Formula nusxalanganda manzil nega o‘zgaradi?", "Bu nisbiy manzil: formula «ikki chap tomondagi katak» deb eslab qoladi. Qotirish ($) keyingi darslarda."], ["Ctrl+` bosganimda hech narsa bo‘lmadi?", "Ё tugmasi rus/ingliz klaviaturada ishlashi mumkin. Bo‘lmasa <b>Формулы › Показать формулы<\/b> tugmasidan foydalaning."], ["Formulada yulduzcha qayerda?", "Shift+8 yoki raqam klaviaturasidagi * tugmasi."], ["Natija <b>#ДЕЛ/0!<\/b> chiqdi — nega?", "Nolga bo‘lyapsiz. Bo‘luvchi katak bo‘sh yoki 0."], ["Jami uchun uzoq formula yozish shartmi?", "Yo‘q: СУММ funksiyasi bor (15-dars)."], ["Formulani o‘chirib faqat sonni qoldirsa bo‘ladimi?", "Ha: nusxalab, Maxsus qo‘yish › Qiymatlar. Keyin son qotadi."]];
+    var QA = [["Nega formula = bilan boshlanadi?", "Shunda Excel yozuvni matn emas, hisoblash deb biladi."], ["Marker qaysi joyda turadi?", "Belgilangan katakning o‘ng pastki burchagida kichik kvadrat. Kursor + ga aylanadi."], ["Formula nusxalanganda manzil nega o‘zgaradi?", "Bu nisbiy manzil: formula “ikki chap tomondagi katak” deb eslab qoladi. Qotirish ($) keyingi darslarda."], ["Ctrl+` bosganimda hech narsa bo‘lmadi?", "Ё tugmasi rus/ingliz klaviaturada ishlashi mumkin. Bo‘lmasa <b>Формулы › Показать формулы<\/b> tugmasidan foydalaning."], ["Formulada yulduzcha qayerda?", "Shift+8 yoki raqam klaviaturasidagi * tugmasi."], ["Natija <b>#ДЕЛ/0!<\/b> chiqdi — nega?", "Nolga bo‘lyapsiz. Bo‘luvchi katak bo‘sh yoki 0."], ["Jami uchun uzoq formula yozish shartmi?", "Yo‘q: СУММ funksiyasi bor (15-dars)."], ["Formulani o‘chirib faqat sonni qoldirsa bo‘ladimi?", "Ha: nusxalab, Maxsus qo‘yish › Qiymatlar. Keyin son qotadi."]];
     // ======================================================================
     // Umumiy kod: 13–18-darslar (Excel)
     // Har dars oldindan e'lon qiladi:  window.LESSON = {id, key};  var QA = [...];

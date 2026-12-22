@@ -2150,7 +2150,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
@@ -3256,7 +3256,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       try {
-        await fetch(endpointUrl, {
+        const response = await fetch(endpointUrl, {
           method: "POST",
           headers: {
             "Content-Type": "text/plain;charset=utf-8"
@@ -3265,6 +3265,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
           signal: controller.signal
         });
         clearTimeout(timeoutId);
+        if (!response.ok) throw new Error("Server javobi: " + response.status);
 
         box.className = "submit-status-box success";
         title.textContent = "Natija muvaffaqiyatli yetkazildi!";
@@ -3275,8 +3276,8 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
         console.warn("Yuborishda uzilish:", err);
 
         box.className = "submit-status-box error";
-        title.textContent = "Internet aloqasi sekin yoki uzilgan";
-        msg.innerHTML = 'Natijangiz qurilma xotirasida saqlandi. Internetni tekshirib, quyidagi tugmani bosing: <br><button type="button" onclick="retrySendResult()" style="margin-top:0.5rem; padding:0.45rem 1rem; background:var(--primary); color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">Qayta yuborish</button>';
+        title.textContent = "Natija yuborilmadi";
+        msg.innerHTML = 'Natijangiz qurilma xotirasida saqlandi. Internet aloqasini tekshirib, quyidagi tugmani bosing: <br><button type="button" onclick="retrySendResult()" style="margin-top:0.5rem; padding:0.45rem 1rem; background:var(--primary); color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">Qayta yuborish</button>';
       }
     }
 

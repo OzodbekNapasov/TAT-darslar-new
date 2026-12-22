@@ -186,7 +186,7 @@ const catalog = {
     ""
    ],
    [
-    "Tibbiyotda bemor kardiogrammasi (EKG) tasmisidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
+    "Tibbiyotda bemor kardiogrammasi (EKG) tasmasidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
     [
      "Grafik axborot",
      "Tovushli axborot",
@@ -2193,7 +2193,7 @@ const catalog = {
    [
     "Microsoft Word dasturi qanday dastur hisoblanadi?",
     [
-     "Komppyuterni virusdan tozalash dasturi",
+     "Kompyuterni virusdan tozalash dasturi",
      "Matnli hujjatlar yaratish va tahrirlash uchun matn muharriri",
      "Internet brauzeri",
      "Jadvallar bilan hisob-kitob qilish dasturi"
@@ -3162,10 +3162,10 @@ const catalog = {
      "Ctrl+B"
     ],
     1,
-    "Jadvalni belgilab Ctrl+T bosiladi, «Создать таблицу» oynasi ochiladi."
+    "Jadvalni belgilab Ctrl+T bosiladi, “Создать таблицу” oynasi ochiladi."
    ],
    [
-    "«Объединить и поместить в центре» tugmasi nima qiladi?",
+    "“Объединить и поместить в центре” tugmasi nima qiladi?",
     [
      "Matnni qalin qiladi",
      "Belgilangan kataklarni bittaga birlashtirib, matnni o‘rtaga qo‘yadi",
@@ -3187,7 +3187,7 @@ const catalog = {
     "Formula qatorida asl son turadi."
    ],
    [
-    "19600 ni «19 600 so'm» ko‘rinishida ko‘rsatadigan to‘g‘ri format kodi qaysi?",
+    "19600 ni “19 600 so'm” ko‘rinishida ko‘rsatadigan to‘g‘ri format kodi qaysi?",
     [
      "# ##0 \"so'm\"",
      "# ##0\" so'm\"",
@@ -3195,7 +3195,7 @@ const catalog = {
      "0%"
     ],
     1,
-    "Probel qo‘shtirnoq ichida bo‘lsin. Aks holda raqamdan keyingi probel mingga bo‘ladi va «20so'm» chiqadi."
+    "Probel qo‘shtirnoq ichida bo‘lsin. Aks holda raqamdan keyingi probel mingga bo‘ladi va “20so'm” chiqadi."
    ],
    [
     "Smart jadval ichidagi katakni bossak, lentada qaysi yorliq paydo bo‘ladi?",
@@ -3253,7 +3253,7 @@ const catalog = {
     "Faqat jadval ustidagi sarlavha uchun ishlating."
    ],
    [
-    "«Все границы» nima qiladi?",
+    "“Все границы” nima qiladi?",
     [
      "Hamma kataklarga chiziq chizadi",
      "Hamma kataklarni o‘chiradi",
@@ -3340,7 +3340,7 @@ const catalog = {
      "Katakni o‘chiradi"
     ],
     0,
-    "«Показать формулы»."
+    "“Показать формулы”."
    ],
    [
     "B4 dagi son o‘zgartirilsa, D4 va Jami…",
@@ -3419,7 +3419,7 @@ const catalog = {
      "Xato"
     ],
     1,
-    "Ikki nuqta — «dan ... gacha»."
+    "Ikki nuqta — “dan ... gacha”."
    ],
    [
     "Matn kiritilgan kataklarni ham sanash uchun qaysi funksiya?",
@@ -3597,7 +3597,7 @@ const catalog = {
      "Qatorlarni o‘chirish"
     ],
     0,
-    "«Очистить» tugmasi."
+    "“Очистить” tugmasi."
    ]
   ],
   "17": [
@@ -3690,7 +3690,7 @@ const catalog = {
     "Конструктор yorlig‘i."
    ],
    [
-    "O‘q nomi (masalan «Harorat, °C») nima uchun kerak?",
+    "O‘q nomi (masalan “Harorat, °C”) nima uchun kerak?",
     [
      "Chiroyli",
      "Son nimani bildirishi ko‘rinadi",
@@ -3769,7 +3769,7 @@ const catalog = {
     "МИН."
    ],
    [
-    "Jadvalni «Jami» bo‘yicha kamayish tartibida saralash qayerda?",
+    "Jadvalni “Jami” bo‘yicha kamayish tartibida saralash qayerda?",
     [
      "Данные › Сортировка",
      "Вид › Масштаб",
@@ -4250,7 +4250,7 @@ const catalog = {
     "MP4 ko'pchilik kompyuterlarda ishlaydi."
    ],
    [
-    "Taqdimotni boshqa kompyuterga ko'chirishda video bilan nima qilish kerak?",
+    "Taqdimotga havola qilib qo'yilgan video boshqa kompyuterda ham ochilishi uchun nima qilish kerak?",
     [
      "Hech narsa",
      "Video faylni ham taqdimot bilan olib borish",
@@ -4258,7 +4258,7 @@ const catalog = {
      "Nomini o'zgartirish"
     ],
     1,
-    "Video ko'pincha taqdimot ichiga kirmaydi, alohida fayl bo'lib qoladi."
+    "Kompyuterdan qo'yilgan video odatda taqdimot ichida saqlanadi, havola qilib qo'yilgani esa alohida fayl bo'lib qoladi."
    ],
    [
     "Diagrammadagi tibbiy raqamlar haqida to'g'ri qoida qaysi?",
@@ -4373,7 +4373,7 @@ const catalog = {
     "PDF faqat harakatsiz slaydlar."
    ],
    [
-    "Taqdimotni boshqa kompyuterga ko'chirishda video yo'qolmasligi uchun nima qilinadi?",
+    "Taqdimotga havola qilib qo'yilgan video boshqa kompyuterda ham ochilishi uchun nima qilinadi?",
     [
      "Hech narsa",
      "\"Упаковать\" yoki video faylni taqdimot bilan bir papkada olib borish",
@@ -4381,7 +4381,7 @@ const catalog = {
      "Fonni almashtirish"
     ],
     1,
-    "Video ko'pincha alohida fayl bo'lib qoladi, shuning uchun u ham ko'chiriladi."
+    "Havola qilib qo'yilgan video taqdimotdan tashqarida, alohida fayl bo'lib qoladi, shuning uchun u ham ko'chiriladi."
    ]
   ],
   "24": [
@@ -4600,7 +4600,7 @@ const catalog = {
     "\"Aliyev Jasur, 1985-yil\" ma'lumotini AI'ga yozish o'rniga nima yozish mumkin?",
     [
      "Hech narsa o'zgarmaydi",
-     "\"45 yoshli erkak bemor\"",
+     "\"41 yoshli erkak bemor\"",
      "Telefon raqami",
      "Manzil"
     ],

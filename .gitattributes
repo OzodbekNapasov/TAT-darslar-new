@@ -1,0 +1,2 @@
+# .bat fayllar har doim CRLF bo'lsin: LF bilan cmd.exe goto belgilarini topa olmay qolishi mumkin
+*.bat text eol=crlf

@@ -39,16 +39,7 @@ const lessons = [
   },
   {
     files: [
-      path.join(tatRoot, '4. Klaviatura va sichqoncha', 'offline', '4-dars.html'),
-      path.join(tatRoot, '4. Klaviatura va sichqoncha', 'offline', 'index.html'),
-    ],
-    bgDestDir: path.join(tatRoot, '4. Klaviatura va sichqoncha', 'offline'),
-    titleHtml: 'Klaviatura va sichqoncha qurilmalari<br>bilan ishlash asoslari',
-  },
-  {
-    files: [
       path.join(tatRoot, '5. Kompyuter va uning qurilmalari', 'dars.html'),
-      path.join(tatRoot, '5. Kompyuter va uning qurilmalari', '5-dars.html'),
     ],
     bgDestDir: path.join(tatRoot, '5. Kompyuter va uning qurilmalari'),
     titleHtml: 'Kompyuter va uning qurilmalari',

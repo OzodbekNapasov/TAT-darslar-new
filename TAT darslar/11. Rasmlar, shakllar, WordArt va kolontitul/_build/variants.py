@@ -102,7 +102,7 @@ VARIANTS = [
 
 CRITERIA = [
     ('Hujjat va fayl', 'A4, kitob, maydonlar 2 sm; bitta betda; fayl Familiya_V№.docx nomi bilan saqlangan'),
-    ('Matn', 'ikki abzats to‘liq terilgan va «Bosqichlar» raqamlangan ro‘yxati bor; Times New Roman 14 pt, ikki tomonga, imlo xatosiz'),
+    ('Matn', 'ikki abzats to‘liq terilgan va “Bosqichlar” raqamlangan ro‘yxati bor; Times New Roman 14 pt, ikki tomonga, imlo xatosiz'),
     ('WordArt', 'sarlavha haqiqiy WordArt (bosilganda “Shakl formati” chiqadi), matni to‘g‘ri'),
     ('WordArt effekti', 'matn effekti “Transformatsiya” qo‘llangan, rang va kontur o‘zgartirilgan'),
     ('Rasm', 'ko‘rsatilgan rasm, eni 5,5 sm, nisbati buzilmagan (cho‘zilmagan)'),
@@ -113,28 +113,28 @@ CRITERIA = [
     ('Kolontitul', 'yuqori kolontitulda berilgan matn; pastki kolontitulda sahifa raqami <b>avtomatik maydon</b> (bosganda kulrang fon); shrift 10 pt'),
 ]
 
-GRADES = [('4,5–5 ball', '«5» (a’lo)'), ('3,5–4 ball', '«4» (yaxshi)'), ('2,5–3 ball', '«3» (qoniqarli)'), ('2 ball va kam', '«2» (qayta topshiradi)')]
+GRADES = [('4,5–5 ball', '“5” (a’lo)'), ('3,5–4 ball', '“4” (yaxshi)'), ('2,5–3 ball', '“3” (qoniqarli)'), ('2 ball va kam', '“2” (qayta topshiradi)')]
 
 
 # Kolontitul sozlamalari (har variantda boshqacha). {p} — sahifa raqami maydoni, {n} — sahifalar soni maydoni.
 HF = {
     1: dict(h=dict(l='Shahrisabz Tibbiyot Texnikumi', r='Qo‘l yuvish'), f=dict(c='Sahifa {p} dan {n}'), line=True, it=False,
-            how_h='chapda «Shahrisabz Tibbiyot Texnikumi», o‘ngda «Qo‘l yuvish» ([[Tab]] ni ikki marta bosing)',
-            how_f='markazda «Sahifa X dan Y» ko‘rinishida (Qo‘shish → Sahifa raqami → Sahifaning pastki qismi → «Sahifa X / Y» turi)'),
+            how_h='chapda “Shahrisabz Tibbiyot Texnikumi”, o‘ngda “Qo‘l yuvish” ([[Tab]] ni ikki marta bosing)',
+            how_f='markazda “Sahifa X dan Y” ko‘rinishida (Qo‘shish → Sahifa raqami → Sahifaning pastki qismi → “Sahifa X / Y” turi)'),
     2: dict(h=dict(c='Infeksiya zanjiri'), f=dict(r='{p} / {n}'), line=False, it=True,
-            how_h='markazda «Infeksiya zanjiri», <b>kursiv</b> ([[Ctrl]]+[[E]], [[Ctrl]]+[[I]])',
-            how_f='o‘ngda «X / Y» ko‘rinishida: raqam, «/» belgisi va sahifalar soni (Qo‘shish → Tezkor bloklar → Maydon → Page va NumPages)'),
+            how_h='markazda “Infeksiya zanjiri”, <b>kursiv</b> ([[Ctrl]]+[[E]], [[Ctrl]]+[[I]])',
+            how_f='o‘ngda “X / Y” ko‘rinishida: raqam, “/” belgisi va sahifalar soni (Qo‘shish → Tezkor bloklar → Maydon → Page va NumPages)'),
     3: dict(h=dict(l='Terapiya bo‘limi', r='Sana (avtomatik)'), f=dict(c='— {p} —'), line=True, it=False,
-            how_h='chapda «Terapiya bo‘limi», o‘ngda <b>bugungi sana</b> (Konstruktor → Sana va vaqt → «Avtomatik yangilash» belgisi)',
-            how_f='markazda «— X —»: Sahifaning pastki qismi → Oddiy raqam 2, raqam atrofiga «—» yozing'),
+            how_h='chapda “Terapiya bo‘limi”, o‘ngda <b>bugungi sana</b> (Konstruktor → Sana va vaqt → “Avtomatik yangilash” belgisi)',
+            how_f='markazda “— X —”: Sahifaning pastki qismi → Oddiy raqam 2, raqam atrofiga “—” yozing'),
     4: dict(h=dict(r='Sog‘lom ovqatlanish'), f=dict(l='Sahifa {p}'), line=False, it=False,
-            how_h='o‘ngda «Sog‘lom ovqatlanish» ([[Ctrl]]+[[R]])',
-            how_f='chapda «Sahifa X»: Sahifaning pastki qismi → Oddiy raqam 1; raqam oldidan «Sahifa » so‘zini yozing'),
+            how_h='o‘ngda “Sog‘lom ovqatlanish” ([[Ctrl]]+[[R]])',
+            how_f='chapda “Sahifa X”: Sahifaning pastki qismi → Oddiy raqam 1; raqam oldidan “Sahifa ” so‘zini yozing'),
     5: dict(h=dict(c='Salomatlik omillari'), f=dict(c='Sahifa {p} dan {n}'), line=True, it=True,
-            how_h='markazda «Salomatlik omillari», <b>kursiv</b>, pastida chiziq (Bosh sahifa → Chegaralar → Pastki chegara)',
-            how_f='markazda «Sahifa X dan Y» (Sahifa raqami → Sahifaning pastki qismi → «Sahifa X / Y» turi)'),
+            how_h='markazda “Salomatlik omillari”, <b>kursiv</b>, pastida chiziq (Bosh sahifa → Chegaralar → Pastki chegara)',
+            how_f='markazda “Sahifa X dan Y” (Sahifa raqami → Sahifaning pastki qismi → “Sahifa X / Y” turi)'),
     6: dict(h=dict(l='Dori yuborish yo‘llari', r='Hamshiralik ishi'), f=dict(r='{p}'), line=True, it=False,
-            how_h='chapda «Dori yuborish yo‘llari», o‘ngda «Hamshiralik ishi»',
+            how_h='chapda “Dori yuborish yo‘llari”, o‘ngda “Hamshiralik ishi”',
             how_f='o‘ngda faqat raqam: Sahifa raqami → Sahifaning pastki qismi → Oddiy raqam 3'),
 }
 

@@ -32,17 +32,20 @@ yuborsangiz bo'ladi:
 
 | Qisqa havola | Nimani ochadi |
 | --- | --- |
-| `/` | Mundarija (rol tanlash ekrani) |
+| `/` | Mundarija |
 | `/mundarija` | Mundarija |
 | `/1-dars` | Axborot haqida tushuncha |
 | `/2-dars` | Sanoq sistemalari |
 | `/3-dars` | Avtomatlashtirilgan ishchi o'rinlar |
 | `/4-dars` | Klaviatura va sichqoncha |
 | `/5-dars` | Kompyuter va uning qurilmalari |
+| `/6-dars` ... `/25-dars` | Qolgan darslar |
+| `/1-test` ... `/25-test` | Dars testi (9-darsda alohida test yo'q) |
+| `/word`, `/oyin` | Word amaliyoti, O'yin markazi |
 
-> 5-dars testi (`test-5.html`) endi ochiq ro'yxatda yo'q — u talabalarga
-> Telegram/Google Sheets orqali natija yuboradigan nazorat vositasi, shuning
-> uchun faqat o'qituvchi rolida ("Nazorat testlari" bo'limida) ko'rinadi.
+> 5-dars testi (`test-5.html`, qisqa havolasi `/5-test`) mundarijada hammaga
+> ochiq. U natijani Telegram/Google Sheets'ga yuboradi, shuning uchun
+> yuborishda internet kerak.
 
 Masalan: `https://<loyiha-nomi>.vercel.app/3-dars`
 
@@ -55,7 +58,6 @@ shart. Uzun manzillar ham avvalgidek ishlayveradi.
 
 | Nima | Qayerda |
 | --- | --- |
-| O'qituvchi PIN kodi | `TAT darslar/index.html` → `var TEACHER_PIN = '...'` |
 | Qisqa havolalar | `vercel.json` → `redirects` |
 
 Faylni tahrirlab, GitHub'ga push qilsangiz Vercel o'zi yangilaydi.

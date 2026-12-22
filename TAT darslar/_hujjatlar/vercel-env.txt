@@ -5,10 +5,10 @@
 # ==============================================================================
 
 # 1. O'qituvchi kirish PIN-kodi (Xohlagan maxfiy kodingizga o'zgartirishingiz mumkin)
-TEACHER_PIN=12072005
+TEACHER_PIN=<PIN_KODINGIZ>
 
 # 2. Server sessiya tokenini shifrlash kaliti (HMAC-SHA256 Secret Key)
-TEACHER_SECRET_KEY=tat_shahrisabz_secret_2026_x9k2m8p4q7w1z5
+TEACHER_SECRET_KEY=<UZUN_TASODIFIY_KALIT>
 
 # 3. Brute-Force (kodni taxmin qilib buzishga qarshi) xavfsizlik cheklovlari
 TEACHER_MAX_ATTEMPTS=5

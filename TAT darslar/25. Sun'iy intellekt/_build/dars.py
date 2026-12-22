@@ -113,7 +113,7 @@ S.append(section(
         ["<b>3. O'zingiz o'ylang</b>", "AI javobini tushunib, o'z so'zingiz bilan yozing. Nusxalab topshirish o'rganishga yordam bermaydi"],
     ]) +
     callout("danger", "AI bemorning ahvoli yoki davolash haqida <b>qaror qabul qilmaydi</b>. Bunday savolda shifokor yoki rasmiy tibbiy ko'rsatmaga murojaat qilinadi. AI maslahatini davo sifatida qo'llamang.") +
-    callout("warn", "Zarurat bo'lsa, ma'lumotni <b>anonimlashtiring</b>: \"Aliyev Jasur, 1985\" o'rniga \"45 yoshli erkak bemor\" deb yozing.") +
+    callout("warn", "Zarurat bo'lsa, ma'lumotni <b>anonimlashtiring</b>: \"Aliyev Jasur, 1985\" o'rniga \"41 yoshli erkak bemor\" deb yozing.") +
     '<h3 style="margin:1.4rem 0 0.4rem">Javobni qanday tekshiramiz</h3>' +
     steps(
         "AI'dan <b>manbani</b> so'rang va uni o'zingiz oching: haqiqatan mavjudmi?",
@@ -192,7 +192,7 @@ QUIZ = [
      "e": "Doza va raqamlar xato bo'lishi mumkin, shuning uchun tekshiriladi."},
     {"q": "Quyidagilardan qaysi biri yaxshi so'rovga ko'proq o'xshaydi?", "o": ["\"Test tuz\"", "\"Qon bosimi mavzusida 5 ta, 4 variantli test tuz, to'g'ri javobini alohida yoz\"", "\"Yoz\"", "\"Qo'l yuvish\""], "a": 1,
      "e": "Mavzu, soni, format va talab aniq yozilgan."},
-    {"q": "\"Aliyev Jasur, 1985-yil\" ma'lumotini AI'ga yozish o'rniga nima yozish mumkin?", "o": ["Hech narsa o'zgarmaydi", "\"45 yoshli erkak bemor\"", "Telefon raqami", "Manzil"], "a": 1,
+    {"q": "\"Aliyev Jasur, 1985-yil\" ma'lumotini AI'ga yozish o'rniga nima yozish mumkin?", "o": ["Hech narsa o'zgarmaydi", "\"41 yoshli erkak bemor\"", "Telefon raqami", "Manzil"], "a": 1,
      "e": "Anonimlashtirish: shaxsni aniqlab bo'lmaydigan umumiy ko'rinish."},
 ]
 for q in QUIZ:

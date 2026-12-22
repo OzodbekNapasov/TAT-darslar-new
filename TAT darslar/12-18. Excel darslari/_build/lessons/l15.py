@@ -13,7 +13,7 @@ HERO = ("Funksiya — Excel’ning <strong>tayyor formulasi</strong>. Uzun <code
 SECTIONS = []
 
 SECTIONS.append(("sec-what", "Funksiya nima", "Funksiya nima?",
- "Funksiya nomi, qavs ichida <b>diapazon</b> (kataklar guruhi): <code>=СУММ(B4:F4)</code>. <b>B4:F4</b> — «B4 dan F4 gacha».",
+ "Funksiya nomi, qavs ichida <b>diapazon</b> (kataklar guruhi): <code>=СУММ(B4:F4)</code>. <b>B4:F4</b> — “B4 dan F4 gacha”.",
  table(["Funksiya", "Inglizcha", "Nima qiladi", "Misol"],
        [["<b>СУММ</b>", "SUM", "Yig‘indi", "<code>=СУММ(B4:F4)</code>"],
         ["<b>СРЗНАЧ</b>", "AVERAGE", "O‘rtacha qiymat", "<code>=СРЗНАЧ(B4:F4)</code>"],
@@ -25,7 +25,7 @@ SECTIONS.append(("sec-what", "Funksiya nima", "Funksiya nima?",
 
 SECTIONS.append(("sec-master", "fx va Автосумма", "Funksiyani qanday kiritish: fx va Σ",
  "Funksiyani qo‘lda yozish shart emas — Excel yordam beradi.",
- figs(("15-master.png", "<b>fx</b> tugmasi (formula qatorining chap tomonida) → <b>«Вставка функции»</b> (Мастер функций). Kategoriyani tanlab, ro‘yxatdan funksiyani toping; pastda <b>qisqa izoh</b> chiqadi."),
+ figs(("15-master.png", "<b>fx</b> tugmasi (formula qatorining chap tomonida) → <b>“Вставка функции”</b> (Мастер функций). Kategoriyani tanlab, ro‘yxatdan funksiyani toping; pastda <b>qisqa izoh</b> chiqadi."),
       ("15-avtosumma.png", "<b>Главная › Σ (Автосумма)</b> ro‘yxati: Сумма, Среднее, Счётчик, Максимум, Минимум — eng ko‘p kerak bo‘ladiganlar bir joyda."))
  + grid2(opcard("✍", "green", "3 ta usul", [("keys", "1. Qo‘lda", "Katakka <code>=СУММ(</code> yozing, kataklarni sichqoncha bilan belgilang, <span class=\"key-cap\">Enter</span>"),
                                           ("mouse", "2. fx", "fx tugmasi → funksiyani tanlash → diapazonni ko‘rsatish"),
@@ -37,7 +37,7 @@ SECTIONS.append(("sec-func", "Funksiyalar jadvalda", "Hammasi birga: jadvalda fu
    {"img": "15-hammasi.png", "rect": [598, 344, 95, 194], "t": "G: Jami — СУММ", "en": "SUM / СУММ",
     "h": "<b>G4:</b> <code>=СУММ(B4:F4)</code>. Dushanbadan jumagacha qabul qilingan bemorlar yig‘indisi. Formula pastga ko‘chirilgan."},
    {"img": "15-hammasi.png", "rect": [694, 344, 115, 194], "t": "H: O‘rtacha — СРЗНАЧ", "en": "AVERAGE / СРЗНАЧ",
-    "h": "<b>H4:</b> <code>=СРЗНАЧ(B4:F4)</code>. Kasr bir xona bilan (20,2). Formatni «Увеличить/Уменьшить разрядность» tugmalari boshqaradi."},
+    "h": "<b>H4:</b> <code>=СРЗНАЧ(B4:F4)</code>. Kasr bir xona bilan (20,2). Formatni “Увеличить/Уменьшить разрядность” tugmalari boshqaradi."},
    {"img": "15-hammasi.png", "rect": [809, 344, 115, 194], "t": "I: Eng ko‘p — МАКС", "en": "MAX / МАКС",
     "h": "<b>I4:</b> <code>=МАКС(B4:F4)</code>. Qaysi kuni eng ko‘p bemor kelgan."},
    {"img": "15-hammasi.png", "rect": [925, 344, 106, 194], "t": "J: Eng kam — МИН", "en": "MIN / МИН",
@@ -47,12 +47,12 @@ SECTIONS.append(("sec-func", "Funksiyalar jadvalda", "Hammasi birga: jadvalda fu
   ], label="Funksiyalar jadvalda")))
 
 SECTIONS.append(("sec-count", "СЧЁТ va СЧЁТЗ", "СЧЁТ va СЧЁТЗ: nimasi bilan farq qiladi",
- "Ikkalasi ham «sanaydi», lekin <b>nimani</b> — shunisi muhim.",
+ "Ikkalasi ham “sanaydi”, lekin <b>nimani</b> — shunisi muhim.",
  fig("15-schet.png", "G13 — <code>=СЧЁТЗ(A4:A11)</code> = <b>8</b> (to‘lgan kataklar, shifokorlar ismi matn). G14 — <code>=СЧЁТ(B4:F11)</code> = <b>40</b> (faqat sonlar). G15 — <code>=СУММ(G4:G11)</code> = <b>791</b>.")
  + table(["Funksiya", "Nimani sanaydi", "A4:A11 (ismlar)", "B4:F11 (sonlar)"],
          [["<b>СЧЁТ</b>", "faqat <b>sonlar</b>ni", "0 (matn son emas)", "40"],
           ["<b>СЧЁТЗ</b>", "<b>bo‘sh bo‘lmagan</b> kataklarni (matn ham, son ham)", "8", "40"]])
- + callout(("Qoida:", "<b>Matn</b>ni sanash kerak bo‘lsa — <b>СЧЁТЗ</b>, <b>son</b>larni — <b>СЧЁТ</b>. «Ro‘yxatda nechta shifokor bor?» — СЧЁТЗ."))))
+ + callout(("Qoida:", "<b>Matn</b>ni sanash kerak bo‘lsa — <b>СЧЁТЗ</b>, <b>son</b>larni — <b>СЧЁТ</b>. “Ro‘yxatda nechta shifokor bor?” — СЧЁТЗ."))))
 
 SECTIONS.append(("sec-status", "Holat satri", "Tez natija: holat satri",
  "Formula yozmasdan ham natijani ko‘rish mumkin: kataklarni belgilang — <b>pastdagi holat satrida</b> Среднее, Количество, Сумма chiqadi.",
@@ -71,7 +71,7 @@ QUIZ = [
  ["Yig‘indini qaysi funksiya hisoblaydi?", ["СРЗНАЧ", "СУММ", "МАКС", "СЧЁТ"], 1, "СУММ (inglizcha SUM)."],
  ["<code>=СРЗНАЧ(B4:F4)</code> nimani beradi?", ["Yig‘indi", "O‘rtacha", "Eng katta", "Sonlar soni"], 1, "СРЗНАЧ — o‘rtacha qiymat."],
  ["Eng katta sonni topadigan funksiya?", ["МИН", "МАКС", "СУММ", "СЧЁТ"], 1, "МАКС (MAX)."],
- ["<b>B4:F4</b> yozuvi nimani bildiradi?", ["Faqat B4 va F4", "B4 dan F4 gacha bo‘lgan kataklar", "Ikki ustun", "Xato"], 1, "Ikki nuqta — «dan ... gacha»."],
+ ["<b>B4:F4</b> yozuvi nimani bildiradi?", ["Faqat B4 va F4", "B4 dan F4 gacha bo‘lgan kataklar", "Ikki ustun", "Xato"], 1, "Ikki nuqta — “dan ... gacha”."],
  ["Matn kiritilgan kataklarni ham sanash uchun qaysi funksiya?", ["СЧЁТ", "СЧЁТЗ", "СУММ", "МИН"], 1, "СЧЁТЗ bo‘sh bo‘lmagan hamma kataklarni sanaydi."],
  ["СЧЁТ funksiyasi nimani sanaydi?", ["Hamma kataklarni", "Faqat sonlarni", "Faqat matnni", "Bo‘sh kataklarni"], 1, "СЧЁТ faqat son qiymatlarini sanaydi."],
  ["Автосумма tezkor tugmasi?", ["Ctrl+S", "Alt+=", "Ctrl+T", "F2"], 1, "Alt va = tugmalari."],
@@ -89,7 +89,7 @@ PRACTICE = dict(
          "<b>G4</b>: <code>=СУММ(B4:F4)</code>, <b>H4</b>: <code>=СРЗНАЧ(B4:F4)</code>, <b>I4</b>: <code>=МАКС(B4:F4)</code>, <b>J4</b>: <code>=МИН(B4:F4)</code>.",
          "<b>G4:J4</b> ni belgilab 11-qatorgacha torting.",
          "<b>H</b> ustunida <b>1 ta kasr xona</b> qoldiring.",
-         "<b>A13:F13</b> ni birlashtirib «Ro‘yxatdagilar soni:» yozing; <b>G13</b>: <code>=СЧЁТЗ(A4:A11)</code>.",
+         "<b>A13:F13</b> ni birlashtirib “Ro‘yxatdagilar soni:” yozing; <b>G13</b>: <code>=СЧЁТЗ(A4:A11)</code>.",
          "<b>G14</b>: <code>=СЧЁТ(B4:F11)</code>; <b>G15</b>: <code>=СУММ(G4:G11)</code>.",
          "<b>fx</b> tugmasidan (Мастер функций) kamida bitta funksiyani kiriting.",
          "Faylni <b>Familiya_15-dars.xlsx</b> nomi bilan saqlang."],
@@ -125,7 +125,7 @@ QA = [
  ["B4:F4 va B4;F4 farqi nima?", "Ikki nuqta — oraliq (B4, C4, D4, E4, F4). Nuqta-vergul — faqat B4 va F4."],
  ["Автосумма nima uchun noto‘g‘ri qatorni oladi?", "Excel yuqoridagi/chapdagi sonlarni oladi. Diapazonni sichqoncha bilan tuzatib <span class=\"key-cap\">Enter</span> bosing."],
  ["СРЗНАЧ bo‘sh kataklarni hisobga oladimi?", "Yo‘q, faqat sonlarni. 0 yozilgan katak esa hisoblanadi."],
- ["СЧЁТ bilan СЧЁТЗ ni qanday eslab qolish mumkin?", "«З» — «заполненные» (to‘ldirilgan). СЧЁТЗ = to‘lgan kataklar."],
+ ["СЧЁТ bilan СЧЁТЗ ni qanday eslab qolish mumkin?", "“З” — “заполненные” (to‘ldirilgan). СЧЁТЗ = to‘lgan kataklar."],
  ["Funksiyani nusxalasam diapazon o‘zgaradimi?", "Ha, nisbiy manzil bo‘lsa pastga siljiydi (14-dars)."],
  ["O‘rtacha 20,2 emas 20 ko‘rinsa?", "Katak formati kasrsiz. Разрядность tugmasi bilan kasr xonani qo‘shing."],
  ["fx dan foydalanishning foydasi?", "Funksiyani bilmasangiz ham ro‘yxatdan topasiz, izoh ko‘rasiz, argumentlarni oyna orqali kiritasiz."],

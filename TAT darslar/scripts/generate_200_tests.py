@@ -37,7 +37,7 @@ questions = [
     {
         "id": 5,
         "topic": "Axborot turlari",
-        "q": "Tibbiyotda bemor kardiogrammasi (EKG) tasmisidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
+        "q": "Tibbiyotda bemor kardiogrammasi (EKG) tasmasidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
         "opts": ["Matnli axborot", "Grafik axborot", "Tovushli axborot", "Raqamli kodli axborot"],
         "ans": 1
     },
@@ -1551,7 +1551,7 @@ questions = [
         "opts": [
             "Matnli hujjatlar yaratish va tahrirlash uchun matn muharriri",
             "Jadvallar bilan hisob-kitob qilish dasturi",
-            "Komppyuterni virusdan tozalash dasturi",
+            "Kompyuterni virusdan tozalash dasturi",
             "Internet brauzeri"
         ],
         "ans": 0
@@ -1669,7 +1669,7 @@ topic_counts = Counter(q["topic"] for q in questions)
 for topic, count in topic_counts.items():
     print(f" - {topic}: {count} ta")
 
-base_dir = r"c:\Users\user\Desktop\TAT darslar\TAT darslar"
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import random
 rnd = random.Random(42)

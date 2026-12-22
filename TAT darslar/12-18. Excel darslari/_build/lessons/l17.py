@@ -44,7 +44,7 @@ SECTIONS.append(("sec-line", "Grafik", "Grafik diagramma (1 bemor harorati)",
 
 SECTIONS.append(("sec-pie", "Doiraviy", "Doiraviy diagramma va foizlar",
  "Bo‘limlar bo‘yicha bemorlar ulushi. Eng ko‘p bemor — <b>Nevrologiya (40%)</b>.",
- fig("17-krug.png", "<b>A11:B16</b> belgilab <b>Вставка › Круговая</b>. Foizlar uchun <b>Подписи данных</b> yoqilgan va «Показывать значение» o‘rniga «<b>доли</b>» (foiz) tanlangan.")
+ fig("17-krug.png", "<b>A11:B16</b> belgilab <b>Вставка › Круговая</b>. Foizlar uchun <b>Подписи данных</b> yoqilgan va “Показывать значение” o‘rniga “<b>доли</b>” (foiz) tanlangan.")
  + grid2(opcard("🥧", "blue", "Foiz yorliqlari", [("mouse", "1", "Diagrammani tanlang"),
                                                    ("mouse", "2", "<b>+</b> tugmasi → <b>Подписи данных</b> belgisi"),
                                                    ("mouse", "3", "Yorliqni o‘ng tugma bilan bosing → <b>Формат подписей данных</b> → <b>Доли</b> (foiz) ni belgilang")]))
@@ -60,7 +60,7 @@ SECTIONS.append(("sec-spark", "Sparklayn", "Sparklayn: katak ichidagi grafik",
  fig("17-sparklayn.png", "<b>G4:G9</b> da sparklaynlar: <b>Вставка › Спарклайны › График</b>, diapazon <code>B4:F9</code>. <b>Eng yuqori nuqta</b> qizil rangda belgilangan (Конструктор › Максимальная точка).")
  + grid2(opcard("✨", "green", "Qadamlar", [("mouse", "1", "<b>G4:G9</b> ni belgilang"),
                                            ("mouse", "2", "<b>Вставка › Спарклайны › График</b>"),
-                                           ("mouse", "3", "«Диапазон данных» ga <code>B4:F9</code> yozing → <b>OK</b>"),
+                                           ("mouse", "3", "“Диапазон данных” ga <code>B4:F9</code> yozing → <b>OK</b>"),
                                            ("mouse", "4", "<b>Конструктор › Максимальная точка</b> — eng yuqori nuqta belgilanadi")]))
  + callout(("Farqi:", "oddiy diagramma — alohida <b>obyekt</b> (varaq ustida suzadi). Sparklayn — <b>katak ichida</b>, jadval bilan birga ko‘chadi va kattalashadi."))))
 
@@ -73,7 +73,7 @@ QUIZ = [
  ["Doiraviy diagrammada foizlarni ko‘rsatish?", ["Подписи данных › доли", "Фильтр", "Закрепить", "Сортировка"], 0, "<b>Подписи данных</b> va foiz (<b>доли</b>)."],
  ["Sparklayn qayerda joylashadi?", ["Alohida varaqda", "Katak ichida", "Diagramma ustida", "Fayl nomida"], 1, "Katak ichida, jadval bilan birga."],
  ["Sparklaynda eng yuqori nuqtani belgilash?", ["Конструктор › Максимальная точка", "Данные › Фильтр", "Главная › Шрифт", "Вид › Масштаб"], 0, "Конструктор yorlig‘i."],
- ["O‘q nomi (masalan «Harorat, °C») nima uchun kerak?", ["Chiroyli", "Son nimani bildirishi ko‘rinadi", "Majburiy emas, foydasi yo‘q", "Rang berish"], 1, "O‘q nomisiz son nimaligi noma’lum."],
+ ["O‘q nomi (masalan “Harorat, °C”) nima uchun kerak?", ["Chiroyli", "Son nimani bildirishi ko‘rinadi", "Majburiy emas, foydasi yo‘q", "Rang berish"], 1, "O‘q nomisiz son nimaligi noma’lum."],
  ["Diagramma ma’lumotni qaysi kataklardan oladi?", ["Hamma varaqdan", "Belgilangan kataklardan", "Faqat birinchi qatordan", "Tasodifiy"], 1, "Avval kataklarni belgilang, so‘ng diagramma tanlang."],
 ]
 

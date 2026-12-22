@@ -14,21 +14,21 @@ SECTIONS = []
 
 SECTIONS.append(("sec-sort", "Saralash", "Saralash: tartibga solish",
  "Jadvalni biror ustun bo‘yicha <b>o‘sish</b> yoki <b>kamayish</b> tartibida joylashtirish. Hamma qator o‘zi bilan birga ko‘chadi.",
- fig("16-sort-dialog.png", "<b>Данные › Сортировка</b>: «Сортировать по» da ustunni, «Порядок» da tartibni tanlang. «<b>Мои данные содержат заголовки</b>» belgisi turishi kerak.")
- + fig("16-saralandi.png", "«Yoshi» ustuni bo‘yicha <b>kamayish</b> tartibida saralangan: eng keksa bemor (84) birinchi.")
+ fig("16-sort-dialog.png", "<b>Данные › Сортировка</b>: “Сортировать по” da ustunni, “Порядок” da tartibni tanlang. “<b>Мои данные содержат заголовки</b>” belgisi turishi kerak.")
+ + fig("16-saralandi.png", "“Yoshi” ustuni bo‘yicha <b>kamayish</b> tartibida saralangan: eng keksa bemor (84) birinchi.")
  + grid2(
    opcard("↕", "green", "Tezkor usul", [("mouse", "Belgilang", "Saralanadigan ustundagi bitta katakni bosing (masalan C4)"),
                                         ("mouse", "Tugma", "<b>Данные</b> → <b>А→Я</b> (o‘sish) yoki <b>Я→А</b> (kamayish)")]),
    opcard("⚙", "blue", "Oyna orqali", [("mouse", "1", "Jadval ichida katakni bosing → <b>Данные › Сортировка</b>"),
-                                       ("mouse", "2", "<b>Сортировать по</b> → «Yoshi», <b>Порядок</b> → «От большего к меньшему»"),
+                                       ("mouse", "2", "<b>Сортировать по</b> → “Yoshi”, <b>Порядок</b> → “От большего к меньшему”"),
                                        ("keys", "3", "<b>OK</b>")]))
  + callout(("Muhim:", "saralashda <b>butun jadvalni</b> belgilang (yoki bitta katak). Faqat bitta ustunni belgilab saralasangiz, boshqa ustunlar joyida qoladi va ma’lumot <b>aralashib ketadi</b>."), warn=True)))
 
 SECTIONS.append(("sec-filter", "Filtr", "Filtr: faqat kerakli qatorlar",
  "Filtr ortiqcha qatorlarni <b>vaqtincha yashiradi</b>. O‘chirmaydi.",
  figs(("16-filtr.png", "<b>Ctrl+Shift+L</b> bosildi: har ustun sarlavhasida <b>▼</b> tugmasi paydo bo‘ldi."),
-      ("16-filtr-menyu.png", "«Bo‘lim» ▼ tugmasi ochildi: faqat kerakli bo‘limni belgilab <b>OK</b> bosish mumkin."))
- + fig("16-filtr-natija.png", "Ikkita shart: <b>Bo‘lim = Xirurgiya</b> va <b>Yoshi &gt; 60</b>. Natija: 30 tadan <b>1</b> ta qator (holat satrida «<b>Найдено записей: 1 из 30</b>»). Filtr qo‘yilgan ustun sarlavhasida <b>voronka</b> belgisi.")
+      ("16-filtr-menyu.png", "“Bo‘lim” ▼ tugmasi ochildi: faqat kerakli bo‘limni belgilab <b>OK</b> bosish mumkin."))
+ + fig("16-filtr-natija.png", "Ikkita shart: <b>Bo‘lim = Xirurgiya</b> va <b>Yoshi &gt; 60</b>. Natija: 30 tadan <b>1</b> ta qator (holat satrida “<b>Найдено записей: 1 из 30</b>”). Filtr qo‘yilgan ustun sarlavhasida <b>voronka</b> belgisi.")
  + grid2(opcard("🔍", "green", "Filtrni qo‘yish va olib tashlash", [("keys", "Yoqish", K("Ctrl+Shift+L") + " (yoki <b>Данные › Фильтр</b>)"),
                                                                      ("mouse", "Sonli shart", "▼ → <b>Числовые фильтры</b> → <b>Больше…</b> → 60"),
                                                                      ("mouse", "Tozalash", "<b>Данные › Очистить</b> — filtr olib tashlanadi, hamma qator qaytadi")]))
@@ -43,7 +43,7 @@ SECTIONS.append(("sec-cf", "Shartli formatlash", "Shartli formatlash: rangli ogo
 
 SECTIONS.append(("sec-list", "Ro‘yxat", "Ro‘yxat: kiritishni tekshirish",
  "Bo‘lim nomini har safar yozish o‘rniga <b>ro‘yxatdan tanlash</b>: xatolar kamayadi.",
- figs(("16-validatsiya.png", "<b>Данные › Проверка данных</b>: «Тип данных» — <b>Список</b>, «Источник» da qiymatlar <b>nuqta-vergul (;)</b> bilan ajratilgan."),
+ figs(("16-validatsiya.png", "<b>Данные › Проверка данных</b>: “Тип данных” — <b>Список</b>, “Источник” da qiymatlar <b>nuqta-vergul (;)</b> bilan ajratilgan."),
       ("16-spisok.png", "Natija: D6 katakda <b>▼</b>; ro‘yxatdan bo‘limni tanlash mumkin. Ro‘yxatda yo‘q so‘zni yozib bo‘lmaydi."))
  + callout(("Muhim:", "ro‘yxat elementlarini <b>;</b> (nuqta-vergul) bilan yozing — rus tilidagi Excel’da ajratuvchi shu. Ingliz Excel’da vergul."), warn=True)))
 
@@ -70,17 +70,17 @@ QUIZ = [
  ["Ro‘yxat elementlari rus Excel’da nima bilan ajratiladi?", ["Vergul", "Nuqta-vergul (;)", "Nuqta", "Probel"], 1, "Rus interfeysida — ;"],
  ["Sarlavhani qotirish uchun qaysi katak tanlanadi?", ["Sarlavha katagi", "Sarlavhadan keyingi qatordagi katak", "Oxirgi katak", "Istalgan"], 1, "Tanlangan katakdan <b>yuqori</b> qatorlar qotadi."],
  ["Filtr natijasida holat satrida nima ko‘rinadi?", ["Найдено записей: 1 из 30", "Готово", "Режим ввода", "Нет"], 0, "Nechta qator topilgani yoziladi."],
- ["Filtrni tozalab hamma qatorni qaytarish?", ["Данные › Очистить", "Ctrl+Z ko‘p marta", "Faylni yopish", "Qatorlarni o‘chirish"], 0, "«Очистить» tugmasi."],
+ ["Filtrni tozalab hamma qatorni qaytarish?", ["Данные › Очистить", "Ctrl+Z ko‘p marta", "Faylni yopish", "Qatorlarni o‘chirish"], 0, "“Очистить” tugmasi."],
 ]
 
 PRACTICE = dict(
   start=True,
-  vars=[("Statsionar bemorlari", "№ · F.I.Sh. · Yoshi · Bo‘lim · Harorat · Puls", "30 qator, «1-variant» varag‘i"),
-        ("Dorixona ombori", "№ · Dori · Narxi · Qoldiq · Bo‘lim", "30 qator, «2-variant» varag‘i"),
-        ("Qon tahlili", "№ · Bemor · Gemoglobin · Leykotsit · Natija", "30 qator, «3-variant» varag‘i"),
-        ("Shifoxona xodimlari", "№ · F.I.Sh. · Lavozim · Staj · Oylik", "30 qator, «4-variant» varag‘i")],
+  vars=[("Statsionar bemorlari", "№ · F.I.Sh. · Yoshi · Bo‘lim · Harorat · Puls", "30 qator, “1-variant” varag‘i"),
+        ("Dorixona ombori", "№ · Dori · Narxi · Qoldiq · Bo‘lim", "30 qator, “2-variant” varag‘i"),
+        ("Qon tahlili", "№ · Bemor · Gemoglobin · Leykotsit · Natija", "30 qator, “3-variant” varag‘i"),
+        ("Shifoxona xodimlari", "№ · F.I.Sh. · Lavozim · Staj · Oylik", "30 qator, “4-variant” varag‘i")],
   steps=["<b>Boshlang‘ich fayl</b>ni oching, o‘z variantingiz varag‘ini tanlang (jadval tayyor).",
-         "Jadvalni <b>kamayish</b> tartibida saralang (<b>Данные › Сортировка</b>), masalan «Yoshi» bo‘yicha.",
+         "Jadvalni <b>kamayish</b> tartibida saralang (<b>Данные › Сортировка</b>), masalan “Yoshi” bo‘yicha.",
          K("Ctrl+Shift+L") + " bilan filtr qo‘ying; variantdagi 2 ta shart bo‘yicha qatorlarni toping va <b>javobni yozing</b>. Keyin filtrni tozalang.",
          "<b>Harorat</b> (yoki o‘z ustuningiz) bo‘yicha <b>shartli formatlash</b> bering (variantdagi shart, qizil rang).",
          "Matnli ustunga <b>ro‘yxat</b> qo‘ying: <b>Данные › Проверка данных › Список</b> (qiymatlar <b>;</b> bilan).",
@@ -115,7 +115,7 @@ TEACHER = dict(
 
 QA = [
  ["Saralash va filtrning farqi nima?", "Saralash qatorlar tartibini o‘zgartiradi. Filtr kerak bo‘lmagan qatorlarni yashiradi."],
- ["Filtr qo‘yganimda ba’zi qatorlar yo‘qoldi, o‘chdimi?", "Yo‘q, yashirilgan. «Очистить» ni bosing."],
+ ["Filtr qo‘yganimda ba’zi qatorlar yo‘qoldi, o‘chdimi?", "Yo‘q, yashirilgan. “Очистить” ni bosing."],
  ["Saralagandan keyin № tartibi buzildi?", "Normal. Tartibni qaytarish uchun № bo‘yicha o‘sish tartibida saralang."],
  ["Shartli formatlashni qanday olib tashlash mumkin?", "<b>Условное форматирование › Удалить правила › Удалить правила из выделенных ячеек</b>."],
  ["Ro‘yxatda ▼ ko‘rinmayapti?", "Katakni bosing — ▼ faqat belgilangan katakda ko‘rinadi."],

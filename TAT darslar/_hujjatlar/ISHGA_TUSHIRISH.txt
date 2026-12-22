@@ -17,14 +17,27 @@ QULAYLIKLARI:
 - Qidiruv tizimi: Kalit so'z yoki mavzu bo'yicha tezkor topish.
 - O'zlashtirish nazorati: O'qilgan darslarni belgilab borish va progress.
 - To'g'ridan-to'g'ri o'tish: Kirish, Nazariya, Amaliyot yoki Test bo'limlariga bitta klik bilan kirish.
-- Tibbiy IT lug'ati va Texnika xavfsizligi eslatmasi.
+- Texnika xavfsizligi eslatmasi.
 - Tungi va kunduzgi rejim (Dark/Light mode).
 - Mundarijani qog'ozga chop etish yoki PDF qilish imkoniyati.
 
 Darslar ro'yxati:
-- 1-Dars: Axborot haqida tushuncha. Axborot texnologiyalari haqida ma’lumot.
+- 1-Dars: Axborot haqida tushuncha. Axborot texnologiyalari haqida ma'lumot.
 - 2-Dars: Axborot turlari va sanoq sistemalari. Texnika xavfsizligi.
-- 3-Dars: Tibbiyotda ishchi o‘rinlarini avtomatlashtirishda axborot texnologiyalari.
+- 3-Dars: Tibbiyotda ishchi o'rinlarini avtomatlashtirish.
 - 4-Dars: Klaviatura va sichqoncha asoslari (TezType va amaliyot).
-- 5-Dars: Tibbiy axborot tizimlari (MIS/EMR) va telemeditsina (Tez kunda)
-- 6-Dars: Tibbiyotda xavfsiz Internet texnologiyalari (Tez kunda)
+- 5-Dars: Kompyuter va uning qurilmalari.
+- 6-Dars: Windows operatsion tizimi va unda ishlash asoslari.
+- 7-Dars: Fayllar, papkalar bilan ishlash va arxivlash (ZIP, RAR).
+- 8-Dars: Microsoft Office paketi va Word bilan tanishuv.
+- 9-Dars: Word'da matn kiritish va rasmiy tibbiy hujjat talablari.
+- 10-Dars: Word tezkor tugmalari va sichqoncha amallari.
+- 11-Dars: Word'da rasmlar, shakllar, WordArt va kolontitul.
+- 12-18-Darslar: Microsoft Excel (tanishuv, formatlash, formulalar, funksiyalar,
+  filtr va saralash, diagrammalar, yakuniy ish).
+- 19-Dars: Hujjatlarni chop etish.
+- 20-Dars: Skanerlash va PDF.
+- 21-23-Darslar: Microsoft PowerPoint.
+- 24-Dars: Google Chrome, Opera GX va Telegram Desktop.
+- 25-Dars: Sun'iy intellekt.
+- Qo'shimcha: O'yin markazi va Word bo'yicha 6 ta amaliy mashg'ulot.

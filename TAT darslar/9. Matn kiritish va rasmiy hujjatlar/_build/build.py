@@ -88,7 +88,7 @@ def steps(V):
         'So‘zlar orasida bitta probel, tinish belgisidan <u>keyin</u> probel. o‘, g‘ dagi belgi: [[Alt]]+[[0145]].',
     ]
     if 'right' in kinds:
-        s.append('«Kimga» qismini (yuqoridagi %d qator) sichqonchani <b>bosib turib tortish</b> bilan belgilang → '
+        s.append('“Kimga” qismini (yuqoridagi %d qator) sichqonchani <b>bosib turib tortish</b> bilan belgilang → '
                  '[[Ctrl]]+[[R]] (o‘ngga).' % n_right)
     t = 'Sarlavhani belgilang: qatorning <b>chap chetida bir marta bosing</b> → [[Ctrl]]+[[B]], [[Ctrl]]+[[E]].'
     if 'sub' in kinds:
@@ -161,16 +161,16 @@ def teacher_sheets():
         ('2', '[[Ctrl]]+[[A]] bosing: Shrift maydonida <b>Times New Roman</b> va <b>14</b> ko‘rinsa — to‘g‘ri. Maydon <b>bo‘sh</b> qolsa, hujjatda boshqa shrift yoki o‘lcham aralashgan.'),
         ('3, 4', '<b>Taqriz → Solishtirish → Solishtirish</b> (Review → Compare): asl hujjat — etalon <code>N-variant-etalon.docx</code>, o‘zgartirilgan — talaba fayli. Tushib qolgan, ortiqcha va xato yozilgan so‘zlar rangli bo‘lib chiqadi.'),
         ('5, 6, 7', '<b>¶</b> tugmasini yoqing ([[Ctrl]]+[[Shift]]+[[8]]): ortiqcha ¶ (qator o‘rtasida Enter, ketma-ket bo‘sh qatorlar), ikki va undan ko‘p nuqta (··), tinish belgisi oldidagi nuqta, qavs ichidagi nuqta.'),
-        ('8', 'Sarlavha qalin va markazda; «kimga» va imzo o‘ngda, sana chapda (namunadagidek).'),
-        ('9, 10', 'Asosiy abzats ichida bosing → <b>Abzats</b> oynasi: tekislash «Ikki tomonga», birinchi qator «Chekinish 1,25 sm», interval variantdagidek (toq variantlar 1,5; juft variantlar 1,0).'),
+        ('8', 'Sarlavha qalin va markazda; “kimga” va imzo o‘ngda, sana chapda (namunadagidek).'),
+        ('9, 10', 'Asosiy abzats ichida bosing → <b>Abzats</b> oynasi: tekislash “Ikki tomonga”, birinchi qator “Chekinish 1,25 sm”, interval variantdagidek (toq variantlar 1,5; juft variantlar 1,0).'),
     ]
     rules = [
         'Har bir mezon to‘liq bajarilsa 0,5 ball, bajarilmasa 0 ball. Yarim ball (0,25) qo‘yilmaydi — tekshirish tez va bir xil bo‘ladi.',
         '3-mezon: 1–2 ta so‘z tushib qolsa ham 0 ball. 4-mezon: 3 tadan ortiq imlo xatosi bo‘lsa 0 ball.',
-        'Probel bilan surilgan qator (masalan, «kimga» qismi probellar bilan o‘ngga surilgan) — 6- va 8-mezonlar 0 ball.',
+        'Probel bilan surilgan qator (masalan, “kimga” qismi probellar bilan o‘ngga surilgan) — 6- va 8-mezonlar 0 ball.',
         'Tire (—) o‘rniga defis (-) yoki chiziqcha (–) yozilsa, qo‘shtirnoq “ ” o‘rniga " " yozilsa — xato hisoblanmaydi.',
         'o‘, g‘ dagi belgi ‘ , ’ yoki \' bo‘lishi mumkin — xato emas. Belgisiz (“ogil”) yoki ` bilan (“o`g`il”) yozilsa — imlo xatosi.',
-        '«Kimga» qatorlari [[Enter]] yoki [[Shift]]+[[Enter]] bilan ajratilishi mumkin — ikkalasi ham to‘g‘ri.',
+        '“Kimga” qatorlari [[Enter]] yoki [[Shift]]+[[Enter]] bilan ajratilishi mumkin — ikkalasi ham to‘g‘ri.',
         'Ikki talabaning fayli bir xil bo‘lsa (variant raqami boshqa bo‘lsa ham) — ikkalasiga ham qayta topshiriq beriladi.',
     ]
     page1 = '''<div class="sheet info teacher">

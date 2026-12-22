@@ -96,7 +96,7 @@ def variant_sheet(i, t):
   <h1>%(mavzu)s</h1>
   <div class="box"><h2>1. Rasm toping</h2>
     <div class="kw">%(chips)s</div>
-    <p>Internetdan qidiring (Google • Yandex • Wikipedia). Kerakli rasm: <b>qismlari nomi yozilgan (belgilangan) sxema</b>, sifati yaxshi, kamida 800 piksel. Rasmni <b>rasmlar</b> papkasiga «%(n)02d-%(low)s» nomi bilan saqlang.</p></div>
+    <p>Internetdan qidiring (Google • Yandex • Wikipedia). Kerakli rasm: <b>qismlari nomi yozilgan (belgilangan) sxema</b>, sifati yaxshi, kamida 800 piksel. Rasmni <b>rasmlar</b> papkasiga “%(n)02d-%(low)s” nomi bilan saqlang.</p></div>
   <div class="box"><h2>2. Ma’lumot — shu matnni hujjatga yozing</h2>
     <p class="lead">%(intro)s</p>
     <ol>%(lis)s</ol></div>
@@ -108,7 +108,7 @@ def variant_sheet(i, t):
       <tr><td>Manba qatori</td><td>Manba: (rasm olingan saytning nomi)</td></tr>
     </table></div>
   <div class="box"><h2>Hujjat tarkibi (A4, bitta bet)</h2>
-    <p>WordArt sarlavha • rasm (matn bilan o‘ralgan) • ma’lumot matni • «Bilasizmi?» izoh shakli • rasm tagidagi yozuv • manba.</p></div>
+    <p>WordArt sarlavha • rasm (matn bilan o‘ralgan) • ma’lumot matni • “Bilasizmi?” izoh shakli • rasm tagidagi yozuv • manba.</p></div>
   <div class="sign"><span><b>Baho:</b> ______ / 5</span><span>O‘qituvchi imzosi: __________</span></div>
   <div class="info-foot"><span>%(tex)s</span><span>%(fan)s • Variant %(n)02d • %(mavzu)s</span></div>
 </div>''' % dict(tc=tc, head=head('', tc, '%s • %02d' % (fan, i)), fan=fan, n=i, mavzu=esc(mavzu), chips=chips, low=esc(mavzu.lower().replace(' ', '-')),
@@ -176,9 +176,9 @@ def sh_first_aid():
 SH_FIRST_AID_LEG = [
     ('Yumaloq burchakli to‘rtburchak', '1', '#2e9e5b', '10 × 6,5 sm; kontur to‘q yashil, 3 pt'),
     ('Xoch (Cross)', '1', '#ffffff', '3,8 × 3,8 sm; yumaloq to‘rtburchak ustida, chapda'),
-    ('Matn maydoni', '2', '—', '«BIRINCHI YORDAM» (qalin, 20 pt, oq), «punkti» (14 pt)'),
-    ('Oval', '1', '#d9534f', '2,8 × 2,8 sm; ichida «103» (oq, qalin, 22 pt)'),
-    ('O‘ng strelka (Right Arrow)', '1', '#2f6fd0', '7,5 × 2,4 sm; ichida «2-qavat, 12-xona» (oq, 14 pt)'),
+    ('Matn maydoni', '2', '—', '“BIRINCHI YORDAM” (qalin, 20 pt, oq), “punkti” (14 pt)'),
+    ('Oval', '1', '#d9534f', '2,8 × 2,8 sm; ichida “103” (oq, qalin, 22 pt)'),
+    ('O‘ng strelka (Right Arrow)', '1', '#2f6fd0', '7,5 × 2,4 sm; ichida “2-qavat, 12-xona” (oq, 14 pt)'),
 ]
 
 
@@ -239,7 +239,7 @@ SH_PALATA_LEG = [
     ('Yumaloq burchakli to‘rtburchak', '4 + 1', '#74c0fc • #d0ebff', '4 ta yostiq 0,9 × 1,7 sm; 1 ta qo‘l yuvish joyi 3,3 × 1,9 sm'),
     ('To‘rtburchak (deraza)', '1', '#a5d8ff', '5,5 × 0,5 sm, yuqori devorda'),
     ('Chorak aylana (Arc / Pie)', '1', '#ffe8cc', 'Eshik: 2 × 2 sm, pastki chap burchakda'),
-    ('Matn maydoni', '4', '—', '«Palata № 5» (qalin, 20 pt), «4 o‘rinli», «Deraza», «Eshik»'),
+    ('Matn maydoni', '4', '—', '“Palata № 5” (qalin, 20 pt), “4 o‘rinli”, “Deraza”, “Eshik”'),
 ]
 
 
@@ -263,10 +263,10 @@ def sh_qon():
     b += '<rect x="30" y="325" width="14" height="14" fill="#2f6fd0"/>' + t(52, 332, 'kislorodi kam qon', 14, '#333', 600, 'start')
     return svg(b, 600, 560)
 SH_QON_LEG = [
-    ('Yurak (Heart)', '1', '#d9253a', '4,5 × 4 sm, markazda; ichida «Yurak» (oq, qalin)'),
+    ('Yurak (Heart)', '1', '#d9253a', '4,5 × 4 sm, markazda; ichida “Yurak” (oq, qalin)'),
     ('Oval', '2', '#ffb4c1 • #ffd8a8', 'O‘pka 5,5 × 2,6 sm (tepada); A’zolar va to‘qimalar 7 × 2,4 sm (pastda)'),
     ('Strelka (Up / Down Arrow, aylantirilgan)', '4', '#2f6fd0 (2 ta) • #d9253a (2 ta)', 'Uzunligi ~3 sm; ko‘k — kislorodi kam qon, qizil — kislorodli qon'),
-    ('Matn maydoni', '4', '—', '«Kichik doira», «Katta doira» + ostida izoh (kichik harf); «kislorodli / kislorodi kam qon» yozuvlari'),
+    ('Matn maydoni', '4', '—', '“Kichik doira”, “Katta doira” + ostida izoh (kichik harf); “kislorodli / kislorodi kam qon” yozuvlari'),
     ('Kvadrat', '2', '#d9253a • #2f6fd0', '0,5 × 0,5 sm — belgilar (legenda) uchun'),
 ]
 
@@ -282,10 +282,10 @@ def sh_belgilar():
     b += t(450, 535, 'Kirish mumkin emas', 21)
     return svg(b, 600, 570)
 SH_BELGI_LEG = [
-    ('Teng yonli uchburchak (Isosceles Triangle)', '1', '#ffd43b', '5,5 × 5 sm; kontur qora, 4 pt; ichida «!» (qalin, 48 pt)'),
-    ('«Taqiq» belgisi (No Symbol)', '1', '#d9253a', '4,5 × 4,5 sm; ichida kichik to‘rtburchaklardan «sigareta»'),
-    ('Yumaloq burchakli to‘rtburchak', '1', '#2f6fd0', '4,8 × 4,8 sm; ichida «i» (oq, qalin, 66 pt)'),
-    ('Sakkizburchak (Octagon)', '1', '#d9253a', '5 × 5 sm; ichida «STOP» (oq, qalin, 28 pt)'),
+    ('Teng yonli uchburchak (Isosceles Triangle)', '1', '#ffd43b', '5,5 × 5 sm; kontur qora, 4 pt; ichida “!” (qalin, 48 pt)'),
+    ('“Taqiq” belgisi (No Symbol)', '1', '#d9253a', '4,5 × 4,5 sm; ichida kichik to‘rtburchaklardan “sigareta”'),
+    ('Yumaloq burchakli to‘rtburchak', '1', '#2f6fd0', '4,8 × 4,8 sm; ichida “i” (oq, qalin, 66 pt)'),
+    ('Sakkizburchak (Octagon)', '1', '#d9253a', '5 × 5 sm; ichida “STOP” (oq, qalin, 28 pt)'),
     ('Matn maydoni', '4', '—', 'Belgilar ostida: Diqqat! • Chekish taqiqlanadi • Axborot • Kirish mumkin emas (14 pt)'),
 ]
 
@@ -342,15 +342,15 @@ KOL = [
                 ],
          text=[('Yuqori kolontitul', 'Qo‘l gigiyenasi  (markazda, kursiv)'), ('Pastki kolontitul', 'sahifa raqami (o‘ngda)')],
          rows=[('Hujjat hajmi', '6 bet'), ('Birinchi sahifa', 'alohida: titulda kolontitul va raqam yo‘q'), ('Toq / juft betlar', 'bir xil'),
-               ('Raqam', 'o‘ngda; 2-betda «2» (titul hisobga olinadi)'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Sahifaning pastki qismi › Oddiy raqam 3')], rand='=rand(12,6)'),
-    dict(title='Bemor kuzatuv varaqasi: «Sahifa X dan Y»', about='4 betli hujjat. Hamma betda bir xil kolontitul, sana avtomatik yangilanadi.', tc='#2f6fd0',
+               ('Raqam', 'o‘ngda; 2-betda “2” (titul hisobga olinadi)'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Sahifaning pastki qismi › Oddiy raqam 3')], rand='=rand(12,6)'),
+    dict(title='Bemor kuzatuv varaqasi: “Sahifa X dan Y”', about='4 betli hujjat. Hamma betda bir xil kolontitul, sana avtomatik yangilanadi.', tc='#2f6fd0',
          pages=[dict(label='1-bet', h=dict(l='Tibbiyot texnikumi', r=DATE), f=dict(c='Sahifa 1 dan 4'), hline=True),
                 dict(label='2-bet', h=dict(l='Tibbiyot texnikumi', r=DATE), f=dict(c='Sahifa 2 dan 4'), hline=True),
                 dict(label='3-bet', h=dict(l='Tibbiyot texnikumi', r=DATE), f=dict(c='Sahifa 3 dan 4'), hline=True),
                 ],
-         text=[('Yuqori kolontitul', 'chapda «Tibbiyot texnikumi»; o‘ngda bugungi sana (avtomatik); ostida chiziq'), ('Pastki kolontitul', 'markazda «Sahifa X dan Y»')],
+         text=[('Yuqori kolontitul', 'chapda “Tibbiyot texnikumi”; o‘ngda bugungi sana (avtomatik); ostida chiziq'), ('Pastki kolontitul', 'markazda “Sahifa X dan Y”')],
          rows=[('Hujjat hajmi', '4 bet'), ('Birinchi sahifa', 'boshqalar bilan bir xil'), ('Toq / juft betlar', 'bir xil'),
-               ('Sana', 'Konstruktor › Sana va vaqt › «Avtomatik yangilash»'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Sahifa raqami › «Sahifa X / Y» turi')], rand='=rand(8,6)'),
+               ('Sana', 'Konstruktor › Sana va vaqt › “Avtomatik yangilash”'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Sahifa raqami › “Sahifa X / Y” turi')], rand='=rand(8,6)'),
     dict(title='Yillik hisobot: toq va juft betlar', about='8 betli hisobot. Toq va juft betlarda kolontitul va raqam turli tomonda.', tc='#e8890c',
          pages=[dict(label='1-bet (titul)', titul=True),
                 dict(label='2-bet (juft)', h=dict(l='Shahrisabz Tibbiyot Texnikumi'), f=dict(l='2')),
@@ -359,14 +359,14 @@ KOL = [
          text=[('Toq betlar: yuqori', 'Davolash bo‘limi hisoboti  (o‘ngda)'), ('Juft betlar: yuqori', 'Shahrisabz Tibbiyot Texnikumi  (chapda)'), ('Raqam', 'toq betda pastda o‘ngda, juft betda pastda chapda')],
          rows=[('Hujjat hajmi', '8 bet'), ('Birinchi sahifa', 'alohida (titul)'), ('Toq / juft betlar', '<b>har xil</b>: Konstruktor › Toq va juft sahifalar uchun har xil'),
                ('Raqam', 'tashqi chetda'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Oddiy raqam 1 (toq) va Oddiy raqam 3 (juft)')], rand='=rand(14,6)'),
-    dict(title='Yo‘riqnoma: birinchi bet alohida', about='5 betli yo‘riqnoma. Birinchi betda katta sarlavha kolontituli, keyingi betlarda oddiy kolontitul va «— X —» raqam.', tc='#7a5cc7',
+    dict(title='Yo‘riqnoma: birinchi bet alohida', about='5 betli yo‘riqnoma. Birinchi betda katta sarlavha kolontituli, keyingi betlarda oddiy kolontitul va “— X —” raqam.', tc='#7a5cc7',
          pages=[dict(label='1-bet', hbig='YO‘RIQNOMA № 3'),
                 dict(label='2-bet', h=dict(l='Yo‘riqnoma № 3'), f=dict(c='— 2 —'), hline=True),
                 dict(label='3-bet', h=dict(l='Yo‘riqnoma № 3'), f=dict(c='— 3 —'), hline=True),
                 ],
          text=[('1-bet yuqori kolontituli', 'YO‘RIQNOMA № 3  (markazda, qalin, 14 pt)'), ('Qolgan betlarda yuqori', 'Yo‘riqnoma № 3  (chapda, chiziq bilan)'), ('Qolgan betlarda pastki', '— X —  (markazda)')],
          rows=[('Hujjat hajmi', '5 bet'), ('Birinchi sahifa', '<b>alohida</b> kolontitul (pastki qismi bo‘sh)'), ('Toq / juft betlar', 'bir xil'),
-               ('Raqam', 'markazda: raqam atrofiga «—» yoziladi, raqam maydon bo‘lib qoladi'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Oddiy raqam 2')], rand='=rand(10,6)'),
+               ('Raqam', 'markazda: raqam atrofiga “—” yoziladi, raqam maydon bo‘lib qoladi'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Oddiy raqam 2')], rand='=rand(10,6)'),
     dict(title='Kurs ishi: ikki bo‘lim, rim va arab raqamlari', about='Titul va mundarija — 1-bo‘lim (rim raqamlari), asosiy qism — 2-bo‘lim (1 dan boshlanadi).', tc='#2e9e5b',
          pages=[dict(label='1-bet: titul', titul=True),
                 dict(label='2-bet: mundarija', h=dict(c='Mundarija'), f=dict(c='II')),
@@ -374,13 +374,13 @@ KOL = [
                 ],
          text=[('1-bo‘lim: yuqori', 'Mundarija  (markazda)'), ('1-bo‘lim: pastki', 'rim raqami (II, III…)'), ('2-bo‘lim: yuqori', 'Asosiy qism  (markazda)'), ('2-bo‘lim: pastki', 'arab raqami, <b>1 dan</b> boshlanadi')],
          rows=[('Hujjat hajmi', '6 bet'), ('Bo‘limlar', '2 ta: 3-bet boshida Maket › Uzilishlar › Keyingi sahifa'), ('Birinchi sahifa', 'alohida (titul)'),
-               ('2-bo‘lim kolontituli', '«Oldingi bilan bog‘lash» <b>o‘chirilgan</b>'), ('Raqam formati', '1-bo‘lim: I, II, III; 2-bo‘lim: 1, 2, 3 — Sahifa raqami › Sahifa raqami formati › Boshlash'), ('Shrift', 'Times New Roman, 10 pt')], rand='=rand(12,6)'),
-    dict(title='Kasallik tarixi: maxfiy hujjat kolontituli', about='5 betli hujjat. Yuqorida bemor va karta raqami, pastda «MAXFIY» va sahifa raqami.', tc='#c0392b',
+               ('2-bo‘lim kolontituli', '“Oldingi bilan bog‘lash” <b>o‘chirilgan</b>'), ('Raqam formati', '1-bo‘lim: I, II, III; 2-bo‘lim: 1, 2, 3 — Sahifa raqami › Sahifa raqami formati › Boshlash'), ('Shrift', 'Times New Roman, 10 pt')], rand='=rand(12,6)'),
+    dict(title='Kasallik tarixi: maxfiy hujjat kolontituli', about='5 betli hujjat. Yuqorida bemor va karta raqami, pastda “MAXFIY” va sahifa raqami.', tc='#c0392b',
          pages=[dict(label='1-bet', h=dict(l='Karimov A.A.', r='Karta № 1254'), f=dict(l='MAXFIY', r='1 / 5'), hline=True, fline=True),
                 dict(label='2-bet', h=dict(l='Karimov A.A.', r='Karta № 1254'), f=dict(l='MAXFIY', r='2 / 5'), hline=True, fline=True),
                 dict(label='3-bet', h=dict(l='Karimov A.A.', r='Karta № 1254'), f=dict(l='MAXFIY', r='3 / 5'), hline=True, fline=True),
                 ],
-         text=[('Yuqori kolontitul', 'chapda «Karimov A.A.»; o‘ngda «Karta № 1254»; ostida chiziq'), ('Pastki kolontitul', 'chapda «MAXFIY» (qizil, qalin); o‘ngda «X / Y» (ikkalasi maydon); ustida chiziq')],
+         text=[('Yuqori kolontitul', 'chapda “Karimov A.A.”; o‘ngda “Karta № 1254”; ostida chiziq'), ('Pastki kolontitul', 'chapda “MAXFIY” (qizil, qalin); o‘ngda “X / Y” (ikkalasi maydon); ustida chiziq')],
          rows=[('Hujjat hajmi', '5 bet'), ('Birinchi sahifa', 'boshqalar bilan bir xil'), ('Toq / juft betlar', 'bir xil'),
                ('Chiziqlar', 'yuqorida — pastki chegara, pastda — yuqori chegara (Bosh sahifa › Chegaralar)'), ('Shrift', 'Times New Roman, 10 pt'), ('Raqam turi', 'Qo‘shish › Tezkor bloklar › Maydon › Page va NumPages')], rand='=rand(10,6)'),
 ]

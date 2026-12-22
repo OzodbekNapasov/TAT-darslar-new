@@ -50,7 +50,7 @@
   {
     "id": 5,
     "topic": "Axborot turlari",
-    "q": "Tibbiyotda bemor kardiogrammasi (EKG) tasmisidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
+    "q": "Tibbiyotda bemor kardiogrammasi (EKG) tasmasidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?",
     "opts": [
       "Grafik axborot",
       "Tovushli axborot",
@@ -2224,7 +2224,7 @@
     "topic": "MS Word 1-dars",
     "q": "Microsoft Word dasturi qanday dastur hisoblanadi?",
     "opts": [
-      "Komppyuterni virusdan tozalash dasturi",
+      "Kompyuterni virusdan tozalash dasturi",
       "Matnli hujjatlar yaratish va tahrirlash uchun matn muharriri",
       "Internet brauzeri",
       "Jadvallar bilan hisob-kitob qilish dasturi"

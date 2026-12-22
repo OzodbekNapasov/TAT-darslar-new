@@ -116,13 +116,13 @@ def steps(V):
     return [
         'Word → <b>Yangi hujjat</b>. Darhol [[Ctrl]]+[[S]]: nom <b>Familiya_V%d</b>. <b>Maket → Maydonlar → Maxsus maydonlar</b>: to‘rt tomondan <b>2 sm</b>. '
         'Shrift: Times New Roman, 14 pt.' % V['n'],
-        'Namunadagi <b>ikki abzats</b>ni tering ([[Ctrl]]+[[J]], xatboshi 1,25 sm), so‘ng <b>«Bosqichlar»</b> ro‘yxatini <b>raqamlab</b> yozing (Bosh sahifa → Raqamlash). Yuqorida WordArt uchun bo‘sh qator qoldirmang.',
-        '<b>WordArt:</b> <b>Qo‘shish → WordArt</b> → istalgan uslub. «TEXT» ni o‘chirib yozing: <b>%s</b>. Sarlavhani varaq tepasiga, o‘rtaga qo‘ying.' % esc(wa['text']),
+        'Namunadagi <b>ikki abzats</b>ni tering ([[Ctrl]]+[[J]], xatboshi 1,25 sm), so‘ng <b>“Bosqichlar”</b> ro‘yxatini <b>raqamlab</b> yozing (Bosh sahifa → Raqamlash). Yuqorida WordArt uchun bo‘sh qator qoldirmang.',
+        '<b>WordArt:</b> <b>Qo‘shish → WordArt</b> → istalgan uslub. “TEXT” ni o‘chirib yozing: <b>%s</b>. Sarlavhani varaq tepasiga, o‘rtaga qo‘ying.' % esc(wa['text']),
         '<b>WordArt effekti:</b> <b>Shakl formati → Matn effektlari → Transformatsiya</b>: <b>%s</b>. Matn to‘ldirish va konturni <b>%s</b> ranglarda o‘zgartiring.' % (wa['tr'], wa['color']),
         '<b>Rasm:</b> <b>Qo‘shish → Rasmlar → Bu qurilma</b> → <b>rasmlar</b> papkasidan <b>%s</b>. Eni <b>5,5 sm</b>: faqat <u>burchakdagi</u> nuqtadan torting (yon nuqtadan tortsangiz, rasm cho‘ziladi).' % V['pic']['file'],
         '<b>Matn bilan o‘rash:</b> <b>Rasm formati → Matn bilan o‘rash → Kvadrat</b>. Rasmni birinchi abzats boshiga, chap tomonga sudrab qo‘ying: matn uni aylanib o‘tsin.',
         '<b>Rasm uslubi:</b> <b>Rasm formati → Rasm uslublari</b> → <b>%s</b>.' % st,
-        '<b>Shakllar:</b> <b>Qo‘shish → Shakllar → Izohlar</b> → «Yumaloq to‘rtburchak izoh», ichiga «<b>%s</b>». Ikkinchisi: <b>Yulduzlar va lentalar</b> → «5 uchli yulduz» ([[Shift]] ni bosib turib chizing), ichiga «<b>!</b>». '
+        '<b>Shakllar:</b> <b>Qo‘shish → Shakllar → Izohlar</b> → “Yumaloq to‘rtburchak izoh”, ichiga “<b>%s</b>”. Ikkinchisi: <b>Yulduzlar va lentalar</b> → “5 uchli yulduz” ([[Shift]] ni bosib turib chizing), ichiga “<b>!</b>”. '
         'Ranglar: <b>Shakl formati → Shakl to‘ldirish</b>.' % esc(V['callout']),
         '<b>Guruhlash:</b> [[Ctrl]] ni bosib turib ikkala shaklni tanlang → o‘ng tugma → <b>Guruhlash → Guruhlash</b>. Guruhni namunadagidek, matn tagiga joylang.',
         '<b>Yuqori kolontitul:</b> <b>Qo‘shish → Yuqori kolontitul → Bo‘sh</b> (yoki varaq yuqori chetiga ikki marta bosing). Yozing: %s. Shrift 10 pt%s.' % (hf['how_h'], ', <b>chiziq</b> bilan' if hf['line'] else ''),
@@ -203,8 +203,8 @@ def teacher_sheets():
   <table class="crit"><thead><tr><th>№</th><th>Variant</th><th>WordArt (effekt, rang)</th><th>Rasm fayli va uslubi</th><th>Kolontitul (yuqori / pastki)</th></tr></thead><tbody>%s</tbody></table>
   <h2>Hamma variantlarda bir xil</h2>
   <ul class="rules"><li>Varaq A4, kitob, maydonlar 2 sm; matn Times New Roman 14 pt, ikki tomonga, xatboshi 1,25 sm.</li>
-  <li>Rasm eni 5,5 sm, «Kvadrat» o‘rash, abzats boshida chapda.</li>
-  <li>Ikki shakl: izoh (ichida matn) va 5 uchli yulduz (ichida «!»), ikkalasi guruhlangan.</li>
+  <li>Rasm eni 5,5 sm, “Kvadrat” o‘rash, abzats boshida chapda.</li>
+  <li>Ikki shakl: izoh (ichida matn) va 5 uchli yulduz (ichida “!”), ikkalasi guruhlangan.</li>
   <li>Yuqori kolontitul va pastki kolontitul (avtomatik sahifa raqami), shrift 10 pt; hammasi bitta betda.</li></ul>
   <div class="info-foot"><span>%s</span><span>2-bet: variant parametrlari</span></div>
 </div>''' % (rows, TEXNIKUM)

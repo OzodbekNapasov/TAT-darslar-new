@@ -33,7 +33,7 @@
    D) Faqat ichki va tashqi
    >>> To'g'ri javob: C
 
-5. Tibbiyotda bemor kardiogrammasi (EKG) tasmisidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?
+5. Tibbiyotda bemor kardiogrammasi (EKG) tasmasidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?
    A) Grafik axborot
    B) Tovushli axborot
    C) Raqamli kodli axborot
@@ -1301,7 +1301,7 @@
    >>> To'g'ri javob: A
 
 186. Microsoft Word dasturi qanday dastur hisoblanadi?
-   A) Komppyuterni virusdan tozalash dasturi
+   A) Kompyuterni virusdan tozalash dasturi
    B) Matnli hujjatlar yaratish va tahrirlash uchun matn muharriri
    C) Internet brauzeri
    D) Jadvallar bilan hisob-kitob qilish dasturi

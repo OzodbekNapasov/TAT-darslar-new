@@ -1309,7 +1309,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
@@ -1576,7 +1576,7 @@ function runQuiz(list, opts){
 const views = {
   mashq(){
     app.innerHTML = `<div class="card"><h3 style="margin-top:0">Mashq rejimi</h3>
-      <p class="meta">Har bir javobdan keyin darhol to'g'ri javob va qisqa izoh ko'rsatiladi. Xato qilgan savollaringiz «Xatolarim» bo'limiga tushadi.</p>
+      <p class="meta">Har bir javobdan keyin darhol to'g'ri javob va qisqa izoh ko'rsatiladi. Xato qilgan savollaringiz “Xatolarim” bo'limiga tushadi.</p>
       <div class="row">${topicSelect("t", store.get("mavzu",""))}
       <select id="ord"><option value="tartib">Tartib bo'yicha (1→200)</option><option value="rand">Aralash</option></select>
       <label class="meta">Boshlash №: <input id="from" type="number" min="1" max="200" value="1" style="width:80px"></label>
@@ -1635,7 +1635,7 @@ const views = {
       <li>Клюев А.С., Глазов Б.В., Дубровский А.Х., Клюев А.А. <i>Проектирование систем автоматизации технологических процессов: справочное пособие.</i> — M.: Энергоатомиздат, 1990. <span class="meta">(Fan bo'yicha asosiy manba: funksional, prinsipial chizmalar, shchitlar, o'tkazishlar.)</span></li>
       <li>Клюев А.С. (red.) <i>Монтаж средств измерений и автоматизации: справочник.</i> — M.: Энергоатомиздат, 1988. <span class="meta">(Impuls trubalari, kabellar, montaj, sozlash.)</span></li>
       <li>Емельянов А.И., Капник О.В. <i>Проектирование систем автоматизации технологических процессов.</i> — M.: Энергоатомиздат, 1983.</li>
-      <li>«Avtomatlashtirish sistemalarini loyihalash, o'rnatish va sozlash» — o'quv qo'llanma (kirill yozuvida), BIMM elektron kutubxonasi: <a href="https://lib.bimm.uz/items/download/226" target="_blank" rel="noopener">lib.bimm.uz/items/download/226</a></li>
+      <li>“Avtomatlashtirish sistemalarini loyihalash, o'rnatish va sozlash” — o'quv qo'llanma (kirill yozuvida), BIMM elektron kutubxonasi: <a href="https://lib.bimm.uz/items/download/226" target="_blank" rel="noopener">lib.bimm.uz/items/download/226</a></li>
       <li>Avtomatlashtirish sistemalarining shchit va pultlarini, tarkib va prinsipial sxemalarini loyihalash — referat/slaydlar: <a href="https://arxiv.uz/uz/documents/referatlar/fizika/avtomatlashtirish-sistemalarining-shchit-va-pultlarini-loyi-alash" target="_blank" rel="noopener">arxiv.uz</a></li>
     </ol>
     <h4>Me'yoriy hujjatlar (standartlar)</h4><ol class="lit">
@@ -1645,7 +1645,7 @@ const views = {
       <li><b>GOST 2.710-81</b> — ESKD. Elektr sxemalaridagi harfiy-raqamli belgilar (HL, HA, SA, SB, KM, KK, KT, QF, FU).</li>
       <li><b>GOST 2.104</b>, <b>GOST 21.101</b> — asosiy yozuvlar (shtamp), loyiha hujjatlariga asosiy talablar.</li>
       <li><b>GOST 14202-69</b> — quvurlarning tanib olish ranglari (suv — yashil, bug' — qizil, havo — ko'k).</li>
-      <li><b>SNiP 3.05.07-85</b> «Avtomatlashtirish tizimlari» (montaj qoidalari) va O'zbekistondagi <b>ShNQ</b> me'yorlari.</li>
+      <li><b>SNiP 3.05.07-85</b> “Avtomatlashtirish tizimlari” (montaj qoidalari) va O'zbekistondagi <b>ShNQ</b> me'yorlari.</li>
       <li><b>PUE</b> — Elektr qurilmalarini o'rnatish qoidalari.</li>
       <li><a href="https://www.normacs.info/discussions/750" target="_blank" rel="noopener">GOST 21.208-2013 haqida (NormaCS)</a></li>
     </ol>

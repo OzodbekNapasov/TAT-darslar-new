@@ -41,7 +41,7 @@
  {
   "id": 4,
   "topic": "Loyihalash va hujjatlar",
-  "q": "Avtomatlashtirish sohasida «ESKD» qisqartmasi nimani bildiradi?",
+  "q": "Avtomatlashtirish sohasida “ESKD” qisqartmasi nimani bildiradi?",
   "opts": [
    "Energetika standartlari va konstruksiyalari doirasi",
    "Ekspluatatsion hujjatlarning sanoat katalogi",
@@ -106,7 +106,7 @@
  {
   "id": 9,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «HL» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “HL” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Tovushli signal asbobi",
    "Yorug'lik signal asbobi",
@@ -119,7 +119,7 @@
  {
   "id": 10,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «SA» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “SA” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Eruvchan saqlagich (predoxranitel)",
    "Tugmali kalit (knopka)",
@@ -140,7 +140,7 @@
    "Ichida aylana bo'lgan kvadrat"
   ],
   "ans": 1,
-  "izoh": "Rostlovchi organ (klapan) — yonbosh yotgan «qum soati» kabi ikki uchburchak; ustida ijrochi mexanizm belgisi."
+  "izoh": "Rostlovchi organ (klapan) — yonbosh yotgan “qum soati” kabi ikki uchburchak; ustida ijrochi mexanizm belgisi."
  },
  {
   "id": 12,
@@ -223,7 +223,7 @@
  {
   "id": 18,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «A» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
+  "q": "Funksional chizmada “A” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
   "opts": [
    "Ko'rsatish",
    "Qayd etish",
@@ -262,7 +262,7 @@
  {
   "id": 21,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «F» harfi ikkinchi o'rinda nimani bildiradi?",
+  "q": "Funksional chizmada “F” harfi ikkinchi o'rinda nimani bildiradi?",
   "opts": [
    "Sarf (oqim)",
    "Farq (ayirma)",
@@ -366,7 +366,7 @@
  {
   "id": 29,
   "topic": "Loyihalash va hujjatlar",
-  "q": "Sxema shifridagi «1» raqami qaysi sxema tipini bildiradi?",
+  "q": "Sxema shifridagi “1” raqami qaysi sxema tipini bildiradi?",
   "opts": [
    "Tarkib (strukturaviy)",
    "Funksional",
@@ -569,7 +569,7 @@
    "O'lchash aniqligi ikki baravar ortadi"
   ],
   "ans": 1,
-  "izoh": "«Tirik nol»: 0 mA uzilishni, 4 mA esa shkala boshini bildiradi; 2 simli datchik shu tok bilan ta'minlanadi."
+  "izoh": "“Tirik nol”: 0 mA uzilishni, 4 mA esa shkala boshini bildiradi; 2 simli datchik shu tok bilan ta'minlanadi."
  },
  {
   "id": 45,
@@ -613,7 +613,7 @@
  {
   "id": 48,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «Q» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “Q” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Miqdor (sanoq, son)",
    "Sifat (tarkib, konsentratsiya)",
@@ -639,7 +639,7 @@
  {
   "id": 50,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «KM» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “KM” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Issiqlik relesi",
    "Oraliq rele",
@@ -652,7 +652,7 @@
  {
   "id": 51,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «I» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
+  "q": "Funksional chizmada “I” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
   "opts": [
    "Rostlash",
    "Signallash",
@@ -665,7 +665,7 @@
  {
   "id": 52,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «D» harfi ikkinchi o'rinda nimani bildiradi?",
+  "q": "Funksional chizmada “D” harfi ikkinchi o'rinda nimani bildiradi?",
   "opts": [
    "Nisbat",
    "Zichlik",
@@ -769,7 +769,7 @@
  {
   "id": 60,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «M» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “M” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Massa",
    "Harakat",
@@ -782,15 +782,15 @@
  {
   "id": 61,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Dvigatelni ishga tushirish chizmasida «Pusk» tugmasiga parallel ulangan kontaktor blok-kontakti qanday vazifani bajaradi?",
+  "q": "Dvigatelni ishga tushirish chizmasida “Pusk” tugmasiga parallel ulangan kontaktor blok-kontakti qanday vazifani bajaradi?",
   "opts": [
    "Dvigatelni qisqa tutashuvdan himoya qiladi",
-   "«Stop» bosilganda zanjirni tezroq uzadi",
+   "“Stop” bosilganda zanjirni tezroq uzadi",
    "Dvigatelning aylanish yo'nalishini o'zgartiradi",
    "O'zini o'zi ushlab turishni ta'minlaydi"
   ],
   "ans": 3,
-  "izoh": "Normal ochiq KM blok-kontakti «Pusk» (SB) ni shuntlaydi — tugma qo'yib yuborilgandan keyin ham kontaktor ulanib turadi."
+  "izoh": "Normal ochiq KM blok-kontakti “Pusk” (SB) ni shuntlaydi — tugma qo'yib yuborilgandan keyin ham kontaktor ulanib turadi."
  },
  {
   "id": 62,
@@ -803,7 +803,7 @@
    "Quvurlarning tanib olish ranglari va belgilariga"
   ],
   "ans": 1,
-  "izoh": "SPDS. «Avtomatizatsiya texnologicheskix protsessov. Oboznacheniya uslovnie priborov i sredstv avtomatizatsii v sxemax»."
+  "izoh": "SPDS. “Avtomatizatsiya texnologicheskix protsessov. Oboznacheniya uslovnie priborov i sredstv avtomatizatsii v sxemax”."
  },
  {
   "id": 63,
@@ -886,7 +886,7 @@
  {
   "id": 69,
   "topic": "Loyihalash va hujjatlar",
-  "q": "«E3» shifri qanday chizmani bildiradi?",
+  "q": "“E3” shifri qanday chizmani bildiradi?",
   "opts": [
    "Prinsipial elektr chizmasini",
    "Funksional elektr chizmasini",
@@ -1003,7 +1003,7 @@
  {
   "id": 78,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «FU» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “FU” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Avtomatik o'chirgich",
    "Eruvchan saqlagich",
@@ -1042,7 +1042,7 @@
  {
   "id": 81,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «KK» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “KK” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Kontaktor",
    "Issiqlik relesi",
@@ -1055,7 +1055,7 @@
  {
   "id": 82,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «P» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “P” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Harorat",
    "Sath",
@@ -1068,7 +1068,7 @@
  {
   "id": 83,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «F» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “F” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Bosim",
    "Sath",
@@ -1120,7 +1120,7 @@
  {
   "id": 87,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «QF» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “QF” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Kontaktor",
    "Avtomatik o'chirgich",
@@ -1185,7 +1185,7 @@
  {
   "id": 92,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «T» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
+  "q": "Funksional chizmada “T” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
   "opts": [
    "Harorat",
    "Integrallash",
@@ -1328,7 +1328,7 @@
  {
   "id": 103,
   "topic": "Loyihalash va hujjatlar",
-  "q": "«SPDS» qisqartmasi nimani bildiradi?",
+  "q": "“SPDS” qisqartmasi nimani bildiradi?",
   "opts": [
    "Sxemalarni loyihalash dasturiy tizimi",
    "Sanoat priborlari davlat standarti",
@@ -1354,7 +1354,7 @@
  {
   "id": 105,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmadagi «PDI» harfiy belgisi nimani bildiradi?",
+  "q": "Funksional chizmadagi “PDI” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Bosimni rostlovchi va ko'rsatuvchi asbob",
    "Zichlikni ko'rsatuvchi asbob",
@@ -1380,7 +1380,7 @@
  {
   "id": 107,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «V» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “V” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Qovushqoqlik",
    "Hajm",
@@ -1419,7 +1419,7 @@
  {
   "id": 110,
   "topic": "Loyihalash va hujjatlar",
-  "q": "Sxema shifridagi «3» raqami qaysi sxema tipini bildiradi?",
+  "q": "Sxema shifridagi “3” raqami qaysi sxema tipini bildiradi?",
   "opts": [
    "Funksional",
    "Tarkib (strukturaviy)",
@@ -1432,7 +1432,7 @@
  {
   "id": 111,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «E» harfi birinchi o'rinda nimani bildiradi?",
+  "q": "Funksional chizmada “E” harfi birinchi o'rinda nimani bildiradi?",
   "opts": [
    "Ekologik ko'rsatkich",
    "Energiya sarfi",
@@ -1458,7 +1458,7 @@
  {
   "id": 113,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «H» harfi birinchi o'rinda nimani bildiradi?",
+  "q": "Funksional chizmada “H” harfi birinchi o'rinda nimani bildiradi?",
   "opts": [
    "Yuqori chegara",
    "Balandlik",
@@ -1653,7 +1653,7 @@
  {
   "id": 128,
   "topic": "Signallash va himoya",
-  "q": "Signallash tizimlarida «kvitirlash» deganda nima tushuniladi?",
+  "q": "Signallash tizimlarida “kvitirlash” deganda nima tushuniladi?",
   "opts": [
    "Signallash zanjirini vaqtincha o'chirib qo'yish",
    "Signal qabul qilinganini tasdiqlash",
@@ -1778,12 +1778,12 @@
    "Topshiriq qiymatining o'ziga"
   ],
   "ans": 0,
-  "izoh": "D — «oldindan ko'ruvchi» tashkil etuvchi, tez o'zgarishlarga reaksiya qiladi; P — joriy og'ishga, I — yig'indiga."
+  "izoh": "D — “oldindan ko'ruvchi” tashkil etuvchi, tez o'zgarishlarga reaksiya qiladi; P — joriy og'ishga, I — yig'indiga."
  },
  {
   "id": 138,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «L» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “L” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Uzunlik",
    "Yuklama",
@@ -1952,7 +1952,7 @@
  {
   "id": 151,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «KT» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “KT” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Vaqt relesi",
    "Tok relesi",
@@ -1965,7 +1965,7 @@
  {
   "id": 152,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «SB» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “SB” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Yo'l o'chirgichi",
    "Avtomatik o'chirgich",
@@ -1973,7 +1973,7 @@
    "Tugmali kalit"
   ],
   "ans": 3,
-  "izoh": "SB — tugma (knopka): «Pusk», «Stop»."
+  "izoh": "SB — tugma (knopka): “Pusk”, “Stop”."
  },
  {
   "id": 153,
@@ -1991,7 +1991,7 @@
  {
   "id": 154,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmadagi «TE» harfiy belgisi qanday asbobni bildiradi?",
+  "q": "Funksional chizmadagi “TE” harfiy belgisi qanday asbobni bildiradi?",
   "opts": [
    "Harorat sezgir elementi",
    "Haroratni ko'rsatuvchi asbob",
@@ -2056,7 +2056,7 @@
  {
   "id": 159,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «C» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
+  "q": "Funksional chizmada “C” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
   "opts": [
    "Avtomatik rostlash",
    "Signallash",
@@ -2124,12 +2124,12 @@
   "q": "AutoCAD dasturida qaysi qatlamni o'chirib bo'lmaydi?",
   "opts": [
    "Bo'sh qatlamni",
-   "«0» qatlamini",
+   "“0” qatlamini",
    "Qulflangan qatlamni",
    "O'chirilgan (Off) qatlamni"
   ],
   "ans": 1,
-  "izoh": "«0» va «Defpoints» qatlamlarini, shuningdek joriy qatlamni o'chirib bo'lmaydi."
+  "izoh": "“0” va “Defpoints” qatlamlarini, shuningdek joriy qatlamni o'chirib bo'lmaydi."
  },
  {
   "id": 165,
@@ -2160,7 +2160,7 @@
  {
   "id": 167,
   "topic": "Elektr chizmalar va apparatlar",
-  "q": "Prinsipial elektr chizmalarda «HA» harfiy belgisi nimani bildiradi?",
+  "q": "Prinsipial elektr chizmalarda “HA” harfiy belgisi nimani bildiradi?",
   "opts": [
    "Avtomatik o'chirgich",
    "Tovushli signal asbobi",
@@ -2199,7 +2199,7 @@
  {
   "id": 170,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «T» harfi birinchi o'rinda qaysi kattalikni bildiradi?",
+  "q": "Funksional chizmada “T” harfi birinchi o'rinda qaysi kattalikni bildiradi?",
   "opts": [
    "Harorat",
    "Tezlik",
@@ -2225,7 +2225,7 @@
  {
   "id": 172,
   "topic": "Loyihalash va hujjatlar",
-  "q": "Sxema shifridagi «2» raqami qaysi sxema tipini bildiradi?",
+  "q": "Sxema shifridagi “2” raqami qaysi sxema tipini bildiradi?",
   "opts": [
    "Funksional",
    "Tarkib (strukturaviy)",
@@ -2238,7 +2238,7 @@
  {
   "id": 173,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmadagi «PI» harfiy belgisi qanday asbobni bildiradi?",
+  "q": "Funksional chizmadagi “PI” harfiy belgisi qanday asbobni bildiradi?",
   "opts": [
    "Bosim sezgir elementi",
    "Bosimni rostlovchi asbob",
@@ -2316,7 +2316,7 @@
  {
   "id": 179,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmada «R» harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
+  "q": "Funksional chizmada “R” harfi keyingi o'rinlarda qaysi funksiyani bildiradi?",
   "opts": [
    "Rostlash",
    "Nisbat",
@@ -2397,7 +2397,7 @@
   "q": "Himoya chizmalari qanday holatda ishga tushadi?",
   "opts": [
    "Parametr nominal qiymatga yetganda",
-   "Operator «Pusk» tugmasini bosganda",
+   "Operator “Pusk” tugmasini bosganda",
    "Parametr avariya qiymatiga yetganda",
    "Har smenaning boshida va oxirida"
   ],
@@ -2441,7 +2441,7 @@
    "Ekranlangan mis simlar"
   ],
   "ans": 2,
-  "izoh": "Kompensatsion (uzaytiruvchi) simlar sovuq uchni ikkilamchi asbobgacha «uzaytiradi»."
+  "izoh": "Kompensatsion (uzaytiruvchi) simlar sovuq uchni ikkilamchi asbobgacha “uzaytiradi”."
  },
  {
   "id": 189,
@@ -2493,7 +2493,7 @@
    "Elektr sxemalaridagi elementlarning harfiy belgilariga"
   ],
   "ans": 0,
-  "izoh": "SPDS. «Pravila vipolneniya rabochey dokumentatsii avtomatizatsii texnologicheskix protsessov»."
+  "izoh": "SPDS. “Pravila vipolneniya rabochey dokumentatsii avtomatizatsii texnologicheskix protsessov”."
  },
  {
   "id": 193,
@@ -2532,7 +2532,7 @@
    "CHANGE"
   ],
   "ans": 2,
-  "izoh": "MATCHPROP (MA) — «xossalar mo'yqalami»: rang, qatlam, chiziq turini o'tkazadi."
+  "izoh": "MATCHPROP (MA) — “xossalar mo'yqalami”: rang, qatlam, chiziq turini o'tkazadi."
  },
  {
   "id": 196,
@@ -2576,7 +2576,7 @@
  {
   "id": 199,
   "topic": "Funksional chizma (GOST 21.208)",
-  "q": "Funksional chizmadagi «FQ» harfiy belgisi qanday asbobni bildiradi?",
+  "q": "Funksional chizmadagi “FQ” harfiy belgisi qanday asbobni bildiradi?",
   "opts": [
    "Sarfni ko'rsatuvchi asbob",
    "Sifat analizatori",

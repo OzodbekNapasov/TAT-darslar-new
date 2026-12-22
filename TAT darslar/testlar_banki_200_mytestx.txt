@@ -22,7 +22,7 @@
 +Matnli, sonli, grafik, audio, video
 -Faqat ichki va tashqi
 
-5. Tibbiyotda bemor kardiogrammasi (EKG) tasmisidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?
+5. Tibbiyotda bemor kardiogrammasi (EKG) tasmasidagi chiziqlar qaysi turdagi axborotga misol bo'ladi?
 +Grafik axborot
 -Tovushli axborot
 -Raqamli kodli axborot
@@ -1109,7 +1109,7 @@
 -Fleshkani yashirish
 
 186. Microsoft Word dasturi qanday dastur hisoblanadi?
--Komppyuterni virusdan tozalash dasturi
+-Kompyuterni virusdan tozalash dasturi
 +Matnli hujjatlar yaratish va tahrirlash uchun matn muharriri
 -Internet brauzeri
 -Jadvallar bilan hisob-kitob qilish dasturi

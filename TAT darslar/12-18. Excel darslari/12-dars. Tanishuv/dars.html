@@ -4099,7 +4099,7 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
         document.body.appendChild(toastEl);
       }
       var showLink = !TEST || FROM_PORTAL;
-      toastEl.innerHTML = '<span>Natija «Mening natijalarim»ga saqlandi (' + correct + '/' + total + ')</span>' +
+      toastEl.innerHTML = '<span>Natija “Mening natijalarim”ga saqlandi (' + correct + '/' + total + ')</span>' +
         (showLink ? '<a href="' + esc(portalHref('results')) + '">Ko‘rish →</a>' : '');
       var lnk = toastEl.querySelector('a');
       if (lnk) lnk.addEventListener('click', function () { try { sessionStorage.setItem('tat-return', 'yes'); } catch (e) {} });
@@ -4532,22 +4532,22 @@ html.ios-reduce *, html.ios-reduce *::before, html.ios-reduce *::after {
 <p class="section-desc">Har bir talaba o‘z variantidagi jadvalni Excel’da <strong>aynan namunadagidek</strong> tuzadi. Varaqcha A4 ning yarmida: bitta A4 dan ikki talaba uchun variant chiqadi (qirqish chizig‘i ✂ bo‘yicha). Vaqt: <b>25 daqiqa</b>.</p>
 </div>
 <div class="xp-vars">
-  <div class="xp-var" style="--vc:#22c55e"><div class="xp-num">1</div><div><h4>Terapiya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Palata</p><span class="xp-sheet">Varaq: «Bemorlar»</span></div></div>
-  <div class="xp-var" style="--vc:#38bdf8"><div class="xp-num">2</div><div><h4>Pediatriya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Vazni (kg)</p><span class="xp-sheet">Varaq: «Bolalar»</span></div></div>
-  <div class="xp-var" style="--vc:#f59e0b"><div class="xp-num">3</div><div><h4>Poliklinika xodimlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Lavozimi, Ishga kirgan sana</p><span class="xp-sheet">Varaq: «Xodimlar»</span></div></div>
-  <div class="xp-var" style="--vc:#f43f5e"><div class="xp-num">4</div><div><h4>Emlash ro‘yxati</h4><p>№, F.I.Sh., Tug‘ilgan sana, Vaksina, Emlash sanasi</p><span class="xp-sheet">Varaq: «Emlash»</span></div></div>
+  <div class="xp-var" style="--vc:#22c55e"><div class="xp-num">1</div><div><h4>Terapiya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Palata</p><span class="xp-sheet">Varaq: “Bemorlar”</span></div></div>
+  <div class="xp-var" style="--vc:#38bdf8"><div class="xp-num">2</div><div><h4>Pediatriya bo‘limi bemorlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Jinsi, Vazni (kg)</p><span class="xp-sheet">Varaq: “Bolalar”</span></div></div>
+  <div class="xp-var" style="--vc:#f59e0b"><div class="xp-num">3</div><div><h4>Poliklinika xodimlari</h4><p>№, F.I.Sh., Tug‘ilgan sana, Lavozimi, Ishga kirgan sana</p><span class="xp-sheet">Varaq: “Xodimlar”</span></div></div>
+  <div class="xp-var" style="--vc:#f43f5e"><div class="xp-num">4</div><div><h4>Emlash ro‘yxati</h4><p>№, F.I.Sh., Tug‘ilgan sana, Vaksina, Emlash sanasi</p><span class="xp-sheet">Varaq: “Emlash”</span></div></div>
 </div>
 <div class="var-all"><a href="./12-dars - variantlar (talabaga).pdf" class="nav-btn nav-btn-primary" target="_blank"><span>Variantlar — PDF (chop etish uchun)</span></a><a href="./12-dars - variantlar (talabaga).html" class="nav-btn" target="_blank"><span>Variantlarni brauzerda ochish</span></a><a href="./12-dars - javoblar (o'qituvchi).xlsx" class="nav-btn teacher-only" download><span>O‘qituvchi kaliti (tayyor .xlsx)</span></a></div>
 <h3 class="sub-title">Natija qanday bo‘lishi kerak (1-variant namunasi, haqiqiy Excel)</h3><figure class="xshot"><img src="./images/excel-oyna.png" alt="Tayyor ish: sarlavha A1 da, ustun nomlari 3-qatorda, № 1…8 avtoto‘ldirish bilan, sanalar va sonlar o‘ngga tekislangan, ustunlar kengligi moslangan, varaq nomi <b>Bemorlar</b>." loading="lazy" width="1180" height="700"><figcaption>Tayyor ish: sarlavha A1 da, ustun nomlari 3-qatorda, № 1…8 avtoto‘ldirish bilan, sanalar va sonlar o‘ngga tekislangan, ustunlar kengligi moslangan, varaq nomi <b>Bemorlar</b>.</figcaption></figure>
 <h3 class="sub-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Bajarish tartibi — bajarganingizni belgilang</h3>
 <div class="xp-steps" id="xp-steps">
   <label><input type="checkbox"> <span><b>Excel</b>ni oching → <b>Bo‘sh kitob</b>.</span></label>
-  <label><input type="checkbox"> <span><b>A1</b> katakka sarlavhani yozing (variantingizdagi «…» ichidagi matn).</span></label>
+  <label><input type="checkbox"> <span><b>A1</b> katakka sarlavhani yozing (variantingizdagi “…” ichidagi matn).</span></label>
   <label><input type="checkbox"> <span><b>3-qator</b>ga ustun nomlarini kiriting: A3 dan E3 gacha (<span class="key-cap">Tab</span> bilan o‘ngga yuring).</span></label>
   <label><input type="checkbox"> <span><b>A4</b> ga <b>1</b> yozing, markerni <span class="key-cap">Ctrl</span> bosib turib <b>A11</b> gacha torting — 1…8 chiqsin.</span></label>
   <label><input type="checkbox"> <span>B–E ustunlarini namunadagidek to‘ldiring. Sanani <b>kun.oy.yil</b> ko‘rinishida yozing (05.03.1985). Sana va sonlar o‘ngga tekislanganini tekshiring.</span></label>
   <label><input type="checkbox"> <span>Ustunlar kengligini matnga moslang (chegaraga 2 marta bosish). <b>#####</b> qolmasin.</span></label>
-  <label><input type="checkbox"> <span>Varaq nomini o‘zgartiring: «Bemorlar» / «Bolalar» / «Xodimlar» / «Emlash».</span></label>
+  <label><input type="checkbox"> <span>Varaq nomini o‘zgartiring: “Bemorlar” / “Bolalar” / “Xodimlar” / “Emlash”.</span></label>
   <label><input type="checkbox"> <span>Faylni <b>Familiya_12-dars.xlsx</b> nomi bilan saqlang (<span class="key-cap">Ctrl</span>+<span class="key-cap">S</span>).</span></label>
 </div>
 <div class="xp-progress"><span class="xq-bar"><i id="xp-fill"></i></span><b id="xp-count">0 / 8</b></div>

@@ -49,11 +49,11 @@ SECTIONS.append(("sec-fill", "Marker bilan nusxalash", "Formulani pastga ko‘ch
 
 SECTIONS.append(("sec-total", "Jami", "Jami: yig‘indini hisoblash",
  "Jadval oxiriga yig‘indini ham formula bilan qo‘yamiz.",
- fig("14-jami.png", "D12 katakda <b>=D4+D5+D6+D7+D8+D9+D10+D11</b> formulasi, natija <b>2 277 800</b>. Narx va jami ustunlariga «Числовой» format berilgan (ming ajratilgan).")
+ fig("14-jami.png", "D12 katakda <b>=D4+D5+D6+D7+D8+D9+D10+D11</b> formulasi, natija <b>2 277 800</b>. Narx va jami ustunlariga “Числовой” format berilgan (ming ajratilgan).")
  + callout(("Savol:", "8 ta katakni <code>+</code> bilan qo‘shish uzun. Keyingi darsda bitta funksiya — <b>СУММ</b> — shuni bir yo‘la bajaradi."))))
 
 SECTIONS.append(("sec-show", "Formulalarni ko‘rsatish", "Formulalarni ko‘rish: Ctrl+`",
- "Hamma formulani bir vaqtda ko‘rmoqchi bo‘lsangiz — <b>«Показать формулы»</b>.",
+ "Hamma formulani bir vaqtda ko‘rmoqchi bo‘lsangiz — <b>“Показать формулы”</b>.",
  fig("14-formuly.png", "<b>Формулы › Показать формулы</b> (yoki " + "Ctrl+`" + " — Ё tugmasi) yoqilgan: katakchalarda natija o‘rniga formulalar ko‘rinadi.")
  + grid2(opcard("🔍", "green", "Qanday yoqiladi", [("mouse", "Lenta", "<b>Формулы › Зависимости формул › Показать формулы</b>"),
                                                   ("keys", "Tugma", K("Ctrl") + " + <span class=\"key-cap\">`</span> (klaviaturadagi <b>Ё</b> tugmasi, raqam 1 ning chapida)")]))))
@@ -78,7 +78,7 @@ QUIZ = [
  ["Ko‘paytirish belgisi qaysi?", ["x", "×", "*", "%"], 2, "Shift+8, yulduzcha."],
  ["Markerni pastga tortganda D4 dagi =B4*C4 qanday bo‘ladi (D5 da)?", ["=B4*C4", "=B5*C5", "=B6*C6", "=D5*C5"], 1, "Nisbiy manzil: qator raqami siljiydi."],
  ["Formulani tahrirlash rejimiga qaysi tugma o‘tkazadi?", ["F1", "F2", "F5", "F12"], 1, "F2 — tahrirlash va rangli manzillar."],
- ["Ctrl+` (Ё tugmasi) nima qiladi?", ["Formulalarni ko‘rsatadi/yashiradi", "Faylni saqlaydi", "Chop etadi", "Katakni o‘chiradi"], 0, "«Показать формулы»."],
+ ["Ctrl+` (Ё tugmasi) nima qiladi?", ["Formulalarni ko‘rsatadi/yashiradi", "Faylni saqlaydi", "Chop etadi", "Katakni o‘chiradi"], 0, "“Показать формулы”."],
  ["B4 dagi son o‘zgartirilsa, D4 va Jami…", ["o‘zgarmaydi", "o‘zi qayta hisoblanadi", "o‘chadi", "xato beradi"], 1, "Excel avtomatik qayta hisoblaydi."],
  ["Formula natijasi <b>#####</b> ko‘rinsa, sabab…", ["Formula xato", "Ustun tor", "Son manfiy", "Fayl buzilgan"], 1, "Ustun kengligi yetmaydi."],
  ["<code>=8500*26</code> yozuvi nima uchun yomon?", ["Noto‘g‘ri hisoblaydi", "Sonlar qotib qolgan, narx o‘zgarsa natija o‘zgarmaydi", "Excel qabul qilmaydi", "Uzun"], 1, "Manzil yozing: =B4*C4."],
@@ -92,8 +92,8 @@ PRACTICE = dict(
   steps=["Jadvalni <b>A3:C11</b> ga kiriting (variantdagidek), sarlavha qatori qalin bo‘lsin.",
          "<b>D4</b> ga formulani yozing (masalan <code>=B4*C4</code>) va <span class=\"key-cap\">Enter</span> bosing.",
          "D4 ni belgilab, <b>markerni D11 gacha</b> torting — formula hamma qatorga ko‘chsin.",
-         "<b>C12</b> ga «Jami:» deb yozing, <b>D12</b> ga yig‘indi formulasini yozing.",
-         "<b>B</b> va <b>D</b> ustunlariga «<b>Числовой</b>» format bering (ming ajratilgan, kasrsiz).",
+         "<b>C12</b> ga “Jami:” deb yozing, <b>D12</b> ga yig‘indi formulasini yozing.",
+         "<b>B</b> va <b>D</b> ustunlariga “<b>Числовой</b>” format bering (ming ajratilgan, kasrsiz).",
          "Bitta narxni o‘zgartiring — D ustuni va Jami <b>o‘zi yangilanishini</b> tekshiring.",
          "Faylni <b>Familiya_14-dars.xlsx</b> nomi bilan saqlang."],
   rubric=[["Jadval to‘g‘ri kiritilgan, sarlavha qalin", "1", "A3:C11 ni ko‘z bilan tekshirish"],
@@ -126,7 +126,7 @@ TEACHER = dict(
 QA = [
  ["Nega formula = bilan boshlanadi?", "Shunda Excel yozuvni matn emas, hisoblash deb biladi."],
  ["Marker qaysi joyda turadi?", "Belgilangan katakning o‘ng pastki burchagida kichik kvadrat. Kursor + ga aylanadi."],
- ["Formula nusxalanganda manzil nega o‘zgaradi?", "Bu nisbiy manzil: formula «ikki chap tomondagi katak» deb eslab qoladi. Qotirish ($) keyingi darslarda."],
+ ["Formula nusxalanganda manzil nega o‘zgaradi?", "Bu nisbiy manzil: formula “ikki chap tomondagi katak” deb eslab qoladi. Qotirish ($) keyingi darslarda."],
  ["Ctrl+` bosganimda hech narsa bo‘lmadi?", "Ё tugmasi rus/ingliz klaviaturada ishlashi mumkin. Bo‘lmasa <b>Формулы › Показать формулы</b> tugmasidan foydalaning."],
  ["Formulada yulduzcha qayerda?", "Shift+8 yoki raqam klaviaturasidagi * tugmasi."],
  ["Natija <b>#ДЕЛ/0!</b> chiqdi — nega?", "Nolga bo‘lyapsiz. Bo‘luvchi katak bo‘sh yoki 0."],

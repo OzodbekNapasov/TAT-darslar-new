@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 > nul
-setlocal enabledelayedexpansion
+setlocal
 title [2] GitHub'dan Yangilash (Pull) — TAT Darslari
 color 0B
 
@@ -12,37 +12,55 @@ echo.
 
 cd /d "%~dp0"
 
-:: Step 1: Connecting to GitHub (20%)
-echo   [████░░░░░░░░░░░░░░░░] 20%%  — GitHub serveriga ulanilmoqda...
-timeout /t 1 /nobreak > nul
-
-:: Step 2: Fetching remote data (50%)
-echo   [██████████░░░░░░░░░░] 50%%  — Yangi o'zgarishlar tekshirilmoqda (git fetch)...
-git fetch origin main
-timeout /t 1 /nobreak > nul
-
-:: Step 3: Pulling & Updating local files (80%)
-echo   [████████████████░░░░] 80%%  — Loyiha papkasi yangilanmoqda (git pull)...
-echo.
-git pull --rebase origin main
-
-if %ERRORLEVEL% EQU 0 (
-    color 0A
-    echo.
-    echo   [████████████████████] 100%% — LOYIHA PAPKASI TO'LIQ YANGILANDI!
-    echo ============================================================================
-    echo   Kompyuteringizdagi barcha darslar eng so'nggi versiyaga keltirildi!
-    echo ============================================================================
-) else (
-    color 0E
-    echo.
-    echo   [████████████████░░░░] Mahalliy o'zgarishlar saqlanib yangilanmoqda...
-    git stash > nul 2>&1
-    git pull origin main
-    git stash pop > nul 2>&1
-    color 0A
-    echo   [████████████████████] 100%% — LOYIHA PAPKASI YANGILANDI!
+:: 0. Git o'rnatilganmi?
+where git > nul 2>&1
+if errorlevel 1 (
+    set "REASON=Git dasturi topilmadi. Git for Windows o'rnatilganini tekshiring."
+    goto :fail
 )
 
+:: 1. GitHub bilan aloqa
+echo   [████░░░░░░░░░░░░░░░░] 20%%  — GitHub serveriga ulanilmoqda...
+git fetch origin main
+if errorlevel 1 (
+    set "REASON=GitHub'ga ulanib bo'lmadi. Internet aloqasini yoki GitHub login ma'lumotlarini tekshiring."
+    goto :fail
+)
+
+:: 2. Yangilash. Saqlanmagan mahalliy o'zgarishlar vaqtincha olib qo'yiladi va keyin joyiga qaytariladi (autostash)
+echo   [████████████░░░░░░░░] 60%%  — Loyiha papkasi yangilanmoqda (git pull)...
+echo.
+git pull --rebase --autostash origin main
+if errorlevel 1 (
+    git rebase --abort > nul 2>&1
+    set "REASON=GitHub'dagi va shu kompyuterdagi o'zgarishlar bir xil faylda to'qnashdi. Hech narsa yo'qolmadi, lekin buni qo'lda hal qilish kerak."
+    goto :fail
+)
+
+:: 3. Vaqtincha olib qo'yilgan o'zgarishlar joyiga qaytdimi?
+git ls-files --unmerged | findstr "." > nul
+if not errorlevel 1 (
+    set "REASON=Papka yangilandi, lekin saqlanmagan o'zgarishlaringiz yangi versiya bilan to'qnashdi. Ularning nusxasi 'git stash list' da turibdi."
+    goto :fail
+)
+
+color 0A
+echo.
+echo   [████████████████████] 100%% — LOYIHA PAPKASI TO'LIQ YANGILANDI!
+echo ============================================================================
+echo   Kompyuteringizdagi barcha darslar eng so'nggi versiyaga keltirildi!
+echo ============================================================================
 echo.
 pause
+exit /b 0
+
+:fail
+color 0C
+echo.
+echo   [████████████████████] XATOLIK YUZ BERDI!
+echo ============================================================================
+echo   %REASON%
+echo ============================================================================
+echo.
+pause
+exit /b 1
