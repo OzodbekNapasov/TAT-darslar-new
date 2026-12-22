@@ -511,3 +511,34 @@ window.addEventListener('pageshow',e=>{
  try{sessionStorage.removeItem('tat-return')}catch{}
  if(e.persisted)syncState()
 });
+
+  /* ---------- Probel yoki Enter: ekrandagi "boshlash" tugmasi ----------
+     Yozish maydoni, trenajyor va klaviatura bilan tanlangan tugmalarga tegilmaydi. */
+  (function () {
+    var clicked = null, held = false;
+    function seen(b) {
+      if (!b || b.disabled) return false;
+      var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (!r.width || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+      var top = document.elementFromPoint(x, y);
+      return !!top && (b === top || b.contains(top));
+    }
+    function pick(sel, ok) { return Array.prototype.filter.call(document.querySelectorAll(sel), function (b) { return (!ok || ok(b)) && seen(b); })[0]; }
+    function find() { return pick('.entry-cta, .hero .primary'); }
+    document.addEventListener('click', function (e) { clicked = e.detail ? document.activeElement : null; }, true);
+    window.addEventListener('keyup', function () { held = false; });
+    window.addEventListener('keydown', function (e) {
+      if ((e.key !== ' ' && e.key !== 'Enter') || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing || e.defaultPrevented) return;
+      if (e.repeat) { if (held) e.preventDefault(); return; }
+      var a = e.target, free = a === document.body || a === document.documentElement || a.nodeName === 'DIALOG';
+      /* sichqoncha bilan bosilgan tugmada qolib ketgan fokus boshlashga xalaqit bermasin */
+      var stale = !free && a === clicked && /^(BUTTON|A)$/.test(a.nodeName);
+      if (!free && !stale) return;
+      var b = find(e.key === 'Enter' && free);
+      if (!b || b === a) return;
+      e.preventDefault();
+      held = true;
+      if (stale) a.blur();
+      b.click();
+    });
+  })();

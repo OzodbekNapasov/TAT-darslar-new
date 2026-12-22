@@ -484,6 +484,41 @@
   window.addEventListener('load', function () { fix(); });
   window.TAT_IOS_FIX = fix;
 
+  /* ---------- Probel yoki Enter: ekrandagi "boshlash" tugmasi ----------
+     Yozish maydoni, trenajyor va klaviatura bilan tanlangan tugmalarga tegilmaydi. */
+  (function () {
+    var clicked = null, held = false;
+    function seen(b) {
+      if (!b || b.disabled) return false;
+      var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (!r.width || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+      var top = document.elementFromPoint(x, y);
+      return !!top && (b === top || b.contains(top));
+    }
+    function pick(sel, ok) { return Array.prototype.filter.call(document.querySelectorAll(sel), function (b) { return (!ok || ok(b)) && seen(b); })[0]; }
+    /* Probel sahifani aylantiradi, shuning uchun dars ichidagi havolalarni (masalan "Testni boshlash") faqat Enter ochadi */
+    function find(inner) {
+      return pick('#ios-cover [type="submit"], .ios-lc-go, #go') ||
+        (inner ? pick('a[href], button', function (b) { return /boshlash/i.test(b.textContent) && !/qayta/i.test(b.textContent) && !b.hasAttribute('download'); }) : null);
+    }
+    document.addEventListener('click', function (e) { clicked = e.detail ? document.activeElement : null; }, true);
+    window.addEventListener('keyup', function () { held = false; });
+    window.addEventListener('keydown', function (e) {
+      if ((e.key !== ' ' && e.key !== 'Enter') || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing || e.defaultPrevented) return;
+      if (e.repeat) { if (held) e.preventDefault(); return; }
+      var a = e.target, free = a === document.body || a === document.documentElement || a.nodeName === 'DIALOG';
+      /* sichqoncha bilan bosilgan tugmada qolib ketgan fokus boshlashga xalaqit bermasin */
+      var stale = !free && a === clicked && /^(BUTTON|A)$/.test(a.nodeName);
+      if (!free && !stale) return;
+      var b = find(e.key === 'Enter' && free);
+      if (!b || b === a) return;
+      e.preventDefault();
+      held = true;
+      if (stale) a.blur();
+      b.click();
+    });
+  })();
+
   /* ---------- emoji va belgilar o'rniga SVG ---------- */
   /* React sahifalari buzilmasligi uchun asl matn tuguni joyida qoladi: SVG va qolgan matn uning yoniga qo'yiladi */
   (function () {
